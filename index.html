@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 50/30/20 예산 계산기 · 월 저축 시뮬레이터</title>
+<meta name="description" content="월 수입과 고정비를 넣으면 50/30/20 예산과 12개월 누적 저축액을 바로 계산합니다. 가입 없이 무료. / Free 50/30/20 budget and 12-month savings calculator — no sign-up.">
+<meta property="og:title" content="2027 50/30/20 예산 계산기 · 월 저축 시뮬레이터">
+<meta property="og:description" content="월 수입·고정비만 넣으면 필수지출·여가·저축 권장액과 12개월 누적 저축액이 바로 나옵니다.">
+<style>
+  :root{
+    --bg:#f4f6f8; --card:#fff; --ink:#0f172a; --muted:#64748b; --line:#e2e8f0;
+    --brand:#0d9488; --brand-dk:#0f766e; --brand-soft:#ccfbf1;
+    --indigo:#4f46e5; --amber:#f59e0b; --danger:#ef4444;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Segoe UI",-apple-system,BlinkMacSystemFont,"Noto Sans KR",Roboto,sans-serif;
+    font-size:15px;line-height:1.55}
+  a{color:var(--brand-dk)}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 16px 60px}
+  header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+  header .in{max-width:1000px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .logo{width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg,var(--brand),#38bdf8);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px}
+  .name{font-weight:800;letter-spacing:-.02em}
+  .spacer{flex:1}
+  .seg{display:inline-flex;background:#eef2f6;border-radius:10px;padding:3px;gap:2px}
+  .seg button{border:0;background:transparent;color:var(--muted);padding:5px 10px;border-radius:8px;font-weight:700;font-size:12px;cursor:pointer;font-family:inherit}
+  .seg button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(15,23,42,.12)}
+  h1{font-size:26px;line-height:1.28;letter-spacing:-.03em;margin:26px 0 8px}
+  .lede{color:var(--muted);margin:0 0 18px;font-size:14.5px;max-width:640px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;
+    box-shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px -18px rgba(15,23,42,.3)}
+  h2{font-size:15px;margin:0 0 4px;letter-spacing:-.02em}
+  .sub{font-size:12.5px;color:var(--muted);margin:0 0 14px}
+  label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin:0 0 4px}
+  .f{margin-bottom:12px}
+  input[type=number]{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px;font-family:inherit}
+  input[type=number]:focus{outline:2px solid var(--brand-soft);border-color:var(--brand)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .big{font-size:30px;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums;word-break:break-all}
+  .kpi{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+  .kpi .k{font-size:12px;font-weight:800;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+  .kpi .v{font-size:19px;font-weight:800;letter-spacing:-.03em;margin-top:3px;font-variant-numeric:tabular-nums}
+  .kpi .n{font-size:11.5px;color:var(--muted);margin-top:2px}
+  .kpi.needs{border-left:5px solid #0ea5e9}
+  .kpi.wants{border-left:5px solid var(--amber)}
+  .kpi.saves{border-left:5px solid var(--brand)}
+  .bar{height:12px;border-radius:999px;overflow:hidden;display:flex;background:#eef2f6;margin:6px 0 2px}
+  .bar i{display:block;height:100%}
+  .legend{display:flex;gap:12px;font-size:11px;color:var(--muted);font-weight:700;flex-wrap:wrap}
+  .legend span{display:inline-flex;align-items:center;gap:5px}
+  .dot{width:9px;height:9px;border-radius:3px;display:inline-block}
+  .warn{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:12px;padding:11px 13px;font-size:13px;margin-top:8px}
+  .ok{background:#f0fdfa;border:1px solid #99f6e4;color:#115e59;border-radius:12px;padding:11px 13px;font-size:13px;margin-top:8px}
+  .months{display:flex;align-items:flex-end;gap:6px;height:130px;margin-top:14px}
+  .months .c{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:6px}
+  .months .b{width:100%;max-width:30px;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#2dd4bf,var(--brand));min-height:2px}
+  .months .l{font-size:9.5px;color:var(--muted);font-weight:700}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:12px}
+  th{text-align:left;color:var(--muted);font-size:11px;border-bottom:1px solid var(--line);padding:6px 4px}
+  td{padding:6px 4px;border-bottom:1px solid #f1f5f9;font-variant-numeric:tabular-nums}
+  td.r,th.r{text-align:right}
+  .btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--ink);
+    padding:9px 14px;border-radius:10px;font-weight:700;font-size:13.5px;cursor:pointer;font-family:inherit}
+  .btn:hover{border-color:#cbd5e1;background:#f8fafc}
+  .btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+  .btn.primary:hover{background:var(--brand-dk)}
+  .cta{margin-top:20px;background:linear-gradient(140deg,#0f766e,#0d9488);color:#fff;border-radius:18px;padding:22px}
+  .cta h2{color:#fff;font-size:17px}
+  .cta p{color:#d7fbf3;font-size:13.5px;margin:6px 0 14px}
+  .cta a{display:inline-block;background:#fff;color:#0f766e;font-weight:800;text-decoration:none;
+    padding:10px 16px;border-radius:10px;font-size:13.5px;margin-right:8px;margin-bottom:6px}
+  .cta .ghost{background:transparent;border:1px solid rgba(255,255,255,.5);color:#fff}
+  .explain{margin-top:18px;font-size:13.5px;color:#334155}
+  .explain h3{font-size:14px;margin:16px 0 6px}
+  .explain ul{padding-left:18px;margin:6px 0}
+  footer{margin-top:30px;text-align:center;color:var(--muted);font-size:11.5px;line-height:1.8}
+  .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;
+    padding:10px 16px;border-radius:12px;font-size:13px;font-weight:700;opacity:0;transition:.25s;pointer-events:none;z-index:50}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(-6px)}
+  @media (max-width:820px){
+    .grid{grid-template-columns:1fr}
+    h1{font-size:22px}
+    .big{font-size:26px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="in">
+    <span class="logo">27</span>
+    <span class="name" data-i18n="brand">2027 예산 계산기</span>
+    <span class="spacer"></span>
+    <div class="seg" id="langSeg">
+      <button data-lang="ko" aria-pressed="true">KO</button>
+      <button data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <div class="seg" id="curSeg">
+      <button data-cur="KRW" aria-pressed="true">₩</button>
+      <button data-cur="USD" aria-pressed="false">$</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <h1 data-i18n="h1">내 월급으로 50/30/20 예산, 1년 뒤 얼마가 모일까?</h1>
+  <p class="lede" data-i18n="lede">월 수입과 고정비만 넣어 보세요. 필수지출·여가·저축 권장액과 12개월 누적 저축액을 바로 계산합니다. 가입 없이, 무료입니다.</p>
+
+  <div class="grid">
+    <!-- inputs -->
+    <div class="card">
+      <h2 data-i18n="inTitle">내 숫자 입력</h2>
+      <p class="sub" data-i18n="inSub">세후 월 소득과 매달 고정으로 나가는 돈을 적어 주세요.</p>
+
+      <div class="f">
+        <label for="income" data-i18n="lIncome">월 실수령액</label>
+        <input type="number" id="income" min="0" step="10000" inputmode="numeric" value="3200000">
+      </div>
+
+      <div class="row2">
+        <div class="f">
+          <label for="fRent" data-i18n="lRent">월세 · 관리비</label>
+          <input type="number" id="fRent" min="0" step="10000" inputmode="numeric" value="560000">
+        </div>
+        <div class="f">
+          <label for="fUtils" data-i18n="lUtils">공과금 · 통신</label>
+          <input type="number" id="fUtils" min="0" step="10000" inputmode="numeric" value="95000">
+        </div>
+        <div class="f">
+          <label for="fTransport" data-i18n="lTransport">교통 · 차량</label>
+          <input type="number" id="fTransport" min="0" step="10000" inputmode="numeric" value="60000">
+        </div>
+        <div class="f">
+          <label for="fDebt" data-i18n="lDebt">대출 · 보험 · 구독</label>
+          <input type="number" id="fDebt" min="0" step="10000" inputmode="numeric" value="150000">
+        </div>
+      </div>
+
+      <div class="row2">
+        <div class="f">
+          <label for="saveGoal" data-i18n="lSaveGoal">목표 월 저축액 (선택)</label>
+          <input type="number" id="saveGoal" min="0" step="10000" inputmode="numeric" placeholder="0">
+        </div>
+        <div class="f">
+          <label for="rate" data-i18n="lRate">연 이자율 % (선택)</label>
+          <input type="number" id="rate" min="0" max="20" step="0.1" inputmode="decimal" value="3">
+        </div>
+      </div>
+
+      <div class="legend" style="margin-top:4px">
+        <span><i class="dot" style="background:#0ea5e9"></i><span data-i18n="needs">필수지출 50%</span></span>
+        <span><i class="dot" style="background:#f59e0b"></i><span data-i18n="wants">여가 30%</span></span>
+        <span><i class="dot" style="background:#0d9488"></i><span data-i18n="saves">저축 20%</span></span>
+      </div>
+    </div>
+
+    <!-- results -->
+    <div class="card">
+      <h2 data-i18n="outTitle">이렇게 나눠 보세요</h2>
+      <p class="sub" id="outSub">월 320만 원 기준</p>
+
+      <div class="bar" id="splitBar">
+        <i id="barNeeds" style="width:50%;background:#0ea5e9"></i>
+        <i id="barWants" style="width:30%;background:#f59e0b"></i>
+        <i id="barSaves" style="width:20%;background:#0d9488"></i>
+      </div>
+
+      <div class="kpi needs">
+        <div class="k"><span data-i18n="needs">필수지출 50%</span><span id="pctNeeds">50%</span></div>
+        <div class="v" id="vNeeds">₩1,600,000</div>
+        <div class="n" id="nNeeds">고정비 ₩865,000 제외하면 변동 필수지출 ₩735,000</div>
+      </div>
+      <div class="kpi wants">
+        <div class="k"><span data-i18n="wants">여가 30%</span><span id="pctWants">30%</span></div>
+        <div class="v" id="vWants">₩960,000</div>
+        <div class="n" id="nWants">외식·쇼핑·취미·경조사</div>
+      </div>
+      <div class="kpi saves">
+        <div class="k"><span data-i18n="saves">저축 20%</span><span id="pctSaves">20%</span></div>
+        <div class="v" id="vSaves">₩640,000</div>
+        <div class="n" id="nSaves">비상금 3개월치까지 5.1개월</div>
+      </div>
+
+      <div id="insight"></div>
+
+      <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn primary" id="copyBtn" data-i18n="copy">결과 복사</button>
+        <button class="btn" id="resetBtn" data-i18n="reset">초기화</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 12 month projection -->
+  <div class="card" style="margin-top:16px">
+    <h2 data-i18n="projTitle">12개월 누적 저축</h2>
+    <p class="sub" id="projSub">매달 저축하고 연 3% 이자를 받는다고 가정했을 때</p>
+    <div class="row" style="display:flex;gap:24px;flex-wrap:wrap;align-items:flex-end">
+      <div>
+        <div class="sub" style="margin:0" data-i18n="after12">12개월 뒤</div>
+        <div class="big" id="total12">₩7,680,000</div>
+      </div>
+      <div>
+        <div class="sub" style="margin:0" data-i18n="interest">이자 포함 이득</div>
+        <div class="big" id="interest" style="font-size:22px;color:var(--brand-dk)">+₩120,000</div>
+      </div>
+      <div>
+        <div class="sub" style="margin:0" data-i18n="monthsTo3">비상금 3개월치 도달</div>
+        <div class="big" id="to3" style="font-size:22px">5.1개월</div>
+      </div>
+    </div>
+    <div class="months" id="months"></div>
+    <table id="monthTable">
+      <thead><tr><th data-i18n="thMonth">개월</th><th class="r" data-i18n="thSaved">그달 저축</th><th class="r" data-i18n="thTotal">누적</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta">
+    <h2 data-i18n="ctaTitle">계산은 했으니, 이제 매달 기록만 남기면 됩니다</h2>
+    <p data-i18n="ctaBody">이 계산을 매달 자동으로 해 주는 「2027 가계부 · 올인원 플래너」를 만들었습니다. 오프라인 단일 파일 앱 + 엑셀 시트 + 5분 가이드. 계정도, 구독도 없습니다.</p>
+    <a href="https://leechi40.gumroad.com/l/2027-budget-planner" target="_blank" rel="noopener" id="ctaBuy" data-i18n="ctaBuy">2027 가계부 키트 보기</a>
+    <a href="https://leechi40.gumroad.com/l/2027-budget-planner" target="_blank" rel="noopener" class="ghost" id="ctaSheet" data-i18n="ctaSheet">엑셀 시트만 보기</a>
+  </div>
+
+  <div class="explain">
+    <h3 data-i18n="exTitle">50/30/20이 뭔가요?</h3>
+    <p data-i18n="exBody">미국 상원의원 엘리자베스 워런이 제안한 예산 배분법입니다. 세후 소득을 세 덩어리로 나눕니다. 필요지출 50%, 여가·취미 30%, 저축·부채상환 20%. 숫자를 잘 몰라도 시작할 수 있는 게 장점입니다.</p>
+    <h3 data-i18n="exTitle2">그런데 고정비가 50%를 넘으면?</h3>
+    <p data-i18n="exBody2">위에서 넣은 고정비가 소득의 50%를 넘으면 이 공식은 안 맞습니다. 그럴 땐 60/20/20이나 70/20/10으로 바꾸세요. 중요한 건 비율이 아니라 "저축 20%를 먼저 떼는 습관"입니다.</p>
+    <h3 data-i18n="exTitle3">이 계산기가 기록을 저장하나요?</h3>
+    <p data-i18n="exBody3b" style="font-size:12.5px;color:#64748b">이 계산기는 생활비를 소득의 80%로 가정합니다. 실제 지출 기록이 있으면 「2027 가계부 플래너」 앱이 최근 3개월 평균 지출로 더 정확하게 계산합니다.</p>
+    <p data-i18n="exBody3">아니요. 입력한 값은 브라우저 안에서만 계산되고 어디로도 전송되지 않습니다. 페이지를 닫으면 사라집니다.</p>
+  </div>
+
+  <footer>
+    <span data-i18n="footA">2027 50/30/20 예산 계산기 · 무료</span><br>
+    <span data-i18n="footB">입력값은 서버로 전송되지 않습니다.</span>
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  'use strict';
+  var CUR = { k: 'KRW', sym: '₩' };
+
+  var I18N = {
+    ko: {
+      brand: '2027 예산 계산기',
+      h1: '내 월급으로 50/30/20 예산, 1년 뒤 얼마가 모일까?',
+      lede: '월 수입과 고정비만 넣어 보세요. 필수지출·여가·저축 권장액과 12개월 누적 저축액을 바로 계산합니다. 가입 없이, 무료입니다.',
+      inTitle: '내 숫자 입력', inSub: '세후 월 소득과 매달 고정으로 나가는 돈을 적어 주세요.',
+      lIncome: '월 실수령액', lRent: '월세 · 관리비', lUtils: '공과금 · 통신', lTransport: '교통 · 차량',
+      lDebt: '대출 · 보험 · 구독', lSaveGoal: '목표 월 저축액 (선택)', lRate: '연 이자율 % (선택)',
+      needs: '필수지출 50%', wants: '여가 30%', saves: '저축 20%',
+      outTitle: '이렇게 나눠 보세요', copy: '결과 복사', reset: '초기화',
+      projTitle: '12개월 누적 저축', after12: '12개월 뒤', interest: '이자 포함 이득', monthsTo3: '비상금 3개월치 도달',
+      thMonth: '개월', thSaved: '그달 저축', thTotal: '누적',
+      ctaTitle: '계산은 했으니, 이제 매달 기록만 남기면 됩니다',
+      ctaBody: '이 계산을 매달 자동으로 해 주는 「2027 가계부 · 올인원 플래너」를 만들었습니다. 오프라인 단일 파일 앱 + 엑셀 시트 + 5분 가이드. 계정도, 구독도 없습니다.',
+      ctaBuy: '2027 가계부 키트 보기', ctaSheet: '엑셀 시트만 보기',
+      exTitle: '50/30/20이 뭔가요?',
+      exBody: '미국 상원의원 엘리자베스 워런이 제안한 예산 배분법입니다. 세후 소득을 세 덩어리로 나눕니다. 필요지출 50%, 여가·취미 30%, 저축·부채상환 20%. 숫자를 잘 몰라도 시작할 수 있는 게 장점입니다.',
+      exTitle2: '그런데 고정비가 50%를 넘으면?',
+      exBody2: '위에서 넣은 고정비가 소득의 50%를 넘으면 이 공식은 안 맞습니다. 그럴 땐 60/20/20이나 70/20/10으로 바꾸세요. 중요한 건 비율이 아니라 "저축 20%를 먼저 떼는 습관"입니다.',
+      exTitle3: '이 계산기가 기록을 저장하나요?',
+      exBody3b: '이 계산기는 생활비를 소득의 80%로 가정합니다. 실제 지출 기록이 있으면 「2027 가계부 플래너」 앱이 최근 3개월 평균 지출로 더 정확하게 계산합니다.',
+      exBody3: '아니요. 입력한 값은 브라우저 안에서만 계산되고 어디로도 전송되지 않습니다. 페이지를 닫으면 사라집니다.',
+      footA: '2027 50/30/20 예산 계산기 · 무료', footB: '입력값은 서버로 전송되지 않습니다.',
+      baseOn: '월 {v} 기준',
+      needsNote: '고정비 {f} 제외하면 변동 필수지출 {v}', needsNone: '고정비로 이미 50%를 넘었습니다',
+      wantsNote: '외식·쇼핑·취미·경조사',
+      savesNote: '생활비 3개월치 ≈ {v} · 모으면 {m}',
+      savesReached: '생활비 3개월치 확보',
+      warnFixed: '고정비가 소득의 {p}%입니다. 50/30/20보다 60/20/20이나 70/20/10이 현실적입니다.',
+      okAll: '고정비 비중 {p}% — 50/30/20을 그대로 써도 됩니다.',
+      warnMinus: '고정비만으로 소득의 {p}%를 씁니다. 여가·저축 여력이 없으니 고정비부터 줄여야 합니다.',
+      goalMet: '목표 저축액 {v}을(를) 20% 권장액으로 채울 수 있습니다.',
+      goalShort: '목표 저축액 {v}까지 {gap} 부족합니다. 여가 예산에서 옮겨 보세요.',
+      month: '{n}개월', monthsUnit: '{n}개월', yearsUnit: '{n}년 {m}개월',
+      projSubRate: '매달 저축하고 연 {r}% 이자를 받는다고 가정했을 때',
+      projSubNoRate: '이자 없이 매달 같은 금액을 저축한다고 가정했을 때',
+      needIncome: '월 실수령액을 입력해 주세요.',
+      copied: '결과를 복사했습니다', copyFail: '복사가 안 되면 화면을 직접 선택해 주세요',
+      resetDone: '초기화했습니다',
+      copyHead: '[2027 50/30/20 예산 계산]'
+    },
+    en: {
+      brand: '2027 Budget Calculator',
+      h1: 'What does 50/30/20 look like on your salary — and what will you save in a year?',
+      lede: 'Enter your take-home pay and fixed costs. You get the recommended needs, wants and savings amounts, plus a 12-month savings projection. Free, no sign-up.',
+      inTitle: 'Your numbers', inSub: 'Use monthly take-home pay and what goes out automatically every month.',
+      lIncome: 'Monthly take-home pay', lRent: 'Rent · building fees', lUtils: 'Utilities · phone', lTransport: 'Transport · car',
+      lDebt: 'Loans · insurance · subscriptions', lSaveGoal: 'Monthly savings goal (optional)', lRate: 'Annual interest % (optional)',
+      needs: 'Needs 50%', wants: 'Wants 30%', saves: 'Savings 20%',
+      outTitle: 'Your split', copy: 'Copy result', reset: 'Reset',
+      projTitle: '12-month savings', after12: 'After 12 months', interest: 'Interest earned', monthsTo3: 'Months to a 3-month buffer',
+      thMonth: 'Month', thSaved: 'Saved', thTotal: 'Total',
+      ctaTitle: 'Now keep the record — a minute a day',
+      ctaBody: 'The 2027 Budget Planner does this math every month: an offline single-file app, a formula-driven spreadsheet and a 5-minute guide. No account, no subscription.',
+      ctaBuy: 'See the 2027 Budget Kit', ctaSheet: 'Just the spreadsheet',
+      exTitle: 'What is 50/30/20?',
+      exBody: 'A budgeting rule popularised by Elizabeth Warren: split take-home pay into 50% needs, 30% wants and 20% savings or debt repayment. It works because you can start without knowing exact numbers.',
+      exTitle2: 'What if fixed costs are already over 50%?',
+      exBody2: 'Then the rule does not fit — use 60/20/20 or even 70/20/10. The ratio matters less than taking the 20% savings out first.',
+      exTitle3: 'Does this save my data?',
+      exBody3: 'No. Everything is calculated in your browser and nothing is sent anywhere. Close the page and it is gone.',
+      footA: '2027 50/30/20 Budget Calculator · free', footB: 'Nothing you type leaves your browser.',
+      baseOn: 'Based on {v} a month',
+      needsNote: '{f} of fixed costs, leaving {v} of variable needs', needsNone: 'Fixed costs already pass 50%',
+      wantsNote: 'Eating out, shopping, hobbies, gifts',
+      savesNote: '3 months of expenses ≈ {v} · {m} of saving',
+      savesReached: 'Three months of expenses covered',
+      warnFixed: 'Fixed costs are {p}% of your income. 60/20/20 or 70/20/10 is more realistic than 50/30/20.',
+      okAll: 'Fixed costs are {p}% — the classic 50/30/20 works for you.',
+      warnMinus: 'Fixed costs alone are {p}% of your income. There is no room for wants or savings until those come down.',
+      goalMet: 'Your {v} savings goal fits inside the 20% slice.',
+      goalShort: 'Your {v} goal is {gap} short — move it from the wants slice.',
+      month: 'Month {n}', monthsUnit: '{n} mo', yearsUnit: '{n}y {m}mo',
+      projSubRate: 'Saving monthly and earning {r}% a year',
+      projSubNoRate: 'Saving the same amount monthly with no interest',
+      needIncome: 'Enter your monthly take-home pay.',
+      copied: 'Result copied', copyFail: 'Select the text on screen to copy',
+      resetDone: 'Reset', copyHead: '[2027 50/30/20 budget]'
+    }
+  };
+
+  var state = { lang: 'ko', cur: 'KRW' };
+
+  function t(k, v) {
+    var s = (I18N[state.lang][k] !== undefined ? I18N[state.lang][k] : I18N.ko[k]) || k;
+    if (v) Object.keys(v).forEach(function (key) { s = s.split('{' + key + '}').join(String(v[key])); });
+    return s;
+  }
+  function $(id) { return document.getElementById(id); }
+  function n(id) { var v = Number($(id).value); return isFinite(v) && v > 0 ? v : 0; }
+  function money(v) {
+    if (state.cur === 'USD') return '$' + Math.round(v).toLocaleString('en-US');
+    return '₩' + Math.round(v).toLocaleString('ko-KR');
+  }
+  function pct(x) { return Math.round(x * 100) + '%'; }
+  function fmtMonths(m) {
+    if (!isFinite(m) || m >= 1000) return '∞';
+    var total = Math.max(1, Math.round(m));
+    var y = Math.floor(total / 12), r = total % 12;
+    if (y > 0 && r === 0) return t('yearsUnit', { n: y, m: 0 }).replace(' 0개월', '').replace(' 0mo', '');
+    if (y > 0) return t('yearsUnit', { n: y, m: r });
+    return t('monthsUnit', { n: total });
+  }
+
+  function applyLang() {
+    document.documentElement.lang = state.lang;
+    document.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = t(el.getAttribute('data-i18n')); });
+    $('langSeg').querySelectorAll('button').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === state.lang));
+    });
+    $('curSeg').querySelectorAll('button').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-cur') === state.cur));
+    });
+  }
+
+  function compute() {
+    var income = n('income');
+    var fixed = n('fRent') + n('fUtils') + n('fTransport') + n('fDebt');
+    var ratePct = n('rate');
+    var goal = n('saveGoal');
+
+    var needs = income * 0.5, wants = income * 0.3, saves = income * 0.2;
+    var varNeeds = Math.max(0, needs - fixed);
+    var fixedPct = income > 0 ? fixed / income : 0;
+
+    $('outSub').textContent = income > 0 ? t('baseOn', { v: money(income) }) : t('needIncome');
+
+    // real split for the bar: fixed costs are part of needs
+    var bN = income > 0 ? Math.min(1, fixed / income + Math.max(0, varNeeds) / income) : 0;
+    var bS = income > 0 ? Math.min(1, saves / income) : 0;
+    var bW = Math.max(0, 1 - bN - bS);
+    $('barNeeds').style.width = (bN * 100) + '%';
+    $('barWants').style.width = (bW * 100) + '%';
+    $('barSaves').style.width = (bS * 100) + '%';
+
+    $('vNeeds').textContent = money(needs);
+    $('vWants').textContent = money(wants);
+    $('vSaves').textContent = money(saves);
+    $('pctNeeds').textContent = '50%';
+    $('pctWants').textContent = '30%';
+    $('pctSaves').textContent = '20%';
+
+    $('nNeeds').textContent = fixed >= needs && income > 0
+      ? t('needsNone')
+      : t('needsNote', { f: money(fixed), v: money(varNeeds) });
+    $('nWants').textContent = t('wantsNote');
+
+    // emergencies are covered by living costs, not just fixed costs: assume spending ≈ 80% of take-home
+    var monthlyExpense = income * 0.8;
+    var buffer = monthlyExpense * 3;
+    var monthsToBuffer = saves > 0 ? buffer / saves : 0;
+    $('nSaves').textContent = saves <= 0 ? '—'
+      : (monthsToBuffer <= 0 ? t('savesReached') : t('savesNote', { v: money(buffer), m: fmtMonths(monthsToBuffer) }));
+
+    // insight box
+    var ins = '';
+    if (income > 0) {
+      if (fixedPct > 0.5) {
+        ins = '<div class="warn">' + t('warnFixed', { p: Math.round(fixedPct * 100) }) + '</div>';
+      } else if (fixedPct > 0.42) {
+        ins = '<div class="warn">' + t('warnFixed', { p: Math.round(fixedPct * 100) }) + '</div>';
+      } else {
+        ins = '<div class="ok">' + t('okAll', { p: Math.round(fixedPct * 100) }) + '</div>';
+      }
+      if (fixed >= income) ins += '<div class="warn">' + t('warnMinus', { p: Math.round(fixedPct * 100) }) + '</div>';
+      if (goal > 0) {
+        if (goal <= saves) ins += '<div class="ok">' + t('goalMet', { v: money(goal) }) + '</div>';
+        else ins += '<div class="warn">' + t('goalShort', { v: money(goal), gap: money(goal - saves) }) + '</div>';
+      }
+    } else {
+      ins = '<div class="warn">' + t('needIncome') + '</div>';
+    }
+    $('insight').innerHTML = ins;
+
+    // 12-month projection with monthly compounding
+    var monthlyRate = ratePct / 100 / 12;
+    var total = 0, rows = '', bars = '', maxTotal = 1;
+    var series = [];
+    for (var i = 1; i <= 12; i++) {
+      total = total * (1 + monthlyRate) + saves;
+      series.push(total);
+      if (total > maxTotal) maxTotal = total;
+    }
+    var contributed = saves * 12;
+    $('total12').textContent = money(total);
+    $('interest').textContent = (total - contributed > 0 ? '+' : '') + money(total - contributed);
+    $('to3').textContent = monthsToBuffer > 0 ? fmtMonths(monthsToBuffer) : '—';
+    $('projSub').textContent = ratePct > 0 ? t('projSubRate', { r: ratePct }) : t('projSubNoRate');
+
+    for (var j = 0; j < 12; j++) {
+      bars += '<div class="c"><div class="b" style="height:' + Math.max(2, (series[j] / maxTotal) * 100) + '%" title="' + money(series[j]) + '"></div><div class="l">' + (j + 1) + '</div></div>';
+      rows += '<tr><td>' + (j + 1) + '</td><td class="r">' + money(saves) + '</td><td class="r">' + money(series[j]) + '</td></tr>';
+    }
+    $('months').innerHTML = bars;
+    $('monthTable').querySelector('tbody').innerHTML = rows;
+
+    return { income: income, fixed: fixed, needs: needs, wants: wants, saves: saves, total: total, contributed: contributed };
+  }
+
+  function copyResult() {
+    var r = compute();
+    if (!r.income) { toast(t('needIncome')); return; }
+    var lines = [
+      t('copyHead'),
+      '· ' + t('lIncome') + ': ' + money(r.income),
+      '· ' + t('needs') + ': ' + money(r.needs),
+      '· ' + t('wants') + ': ' + money(r.wants),
+      '· ' + t('saves') + ': ' + money(r.saves),
+      '· ' + t('after12') + ': ' + money(r.total) + ' (' + t('interest') + ' ' + money(r.total - r.contributed) + ')'
+    ];
+    var text = lines.join('\n');
+    var done = function () { toast(t('copied')); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); });
+    } else fallbackCopy(text);
+  }
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      toast(ok ? t('copied') : t('copyFail'));
+    } catch (e) { toast(t('copyFail')); }
+  }
+  var toastT;
+  function toast(msg) {
+    var el = $('toast');
+    el.textContent = msg; el.classList.add('show');
+    clearTimeout(toastT);
+    toastT = setTimeout(function () { el.classList.remove('show'); }, 2200);
+  }
+
+  // wiring
+  ['income', 'fRent', 'fUtils', 'fTransport', 'fDebt', 'saveGoal', 'rate'].forEach(function (id) {
+    $(id).addEventListener('input', compute);
+    $(id).addEventListener('change', compute);
+  });
+  $('langSeg').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-lang]');
+    if (!b) return;
+    state.lang = b.getAttribute('data-lang');
+    applyLang(); compute();
+  });
+  var FX = 1380;  // rough KRW per USD, only to keep the numbers sensible when switching
+  function convertInputs(to) {
+    var ids = ['income', 'fRent', 'fUtils', 'fTransport', 'fDebt', 'saveGoal'];
+    ids.forEach(function (id) {
+      var v = Number($(id).value);
+      if (!isFinite(v) || v === 0) return;
+      if (to === 'USD') { v = Math.round(v / FX / 10) * 10; }
+      else { v = Math.round(v * FX / 10000) * 10000; }
+      $(id).value = v;
+    });
+  }
+  $('curSeg').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-cur]');
+    if (!b) return;
+    var next = b.getAttribute('data-cur');
+    if (next !== state.cur) { convertInputs(next); state.cur = next; }
+    applyLang(); compute();
+  });
+  $('copyBtn').addEventListener('click', copyResult);
+  $('resetBtn').addEventListener('click', function () {
+    $('income').value = state.cur === 'KRW' ? 3200000 : 2500;
+    $('fRent').value = state.cur === 'KRW' ? 560000 : 430;
+    $('fUtils').value = state.cur === 'KRW' ? 95000 : 75;
+    $('fTransport').value = state.cur === 'KRW' ? 60000 : 45;
+    $('fDebt').value = state.cur === 'KRW' ? 150000 : 115;
+    $('saveGoal').value = '';
+    $('rate').value = 3;
+    compute();
+    toast(t('resetDone'));
+  });
+
+  applyLang();
+  compute();
+})();
+</script>
+</body>
+</html>
