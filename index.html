@@ -236,21 +236,26 @@
     <p class="sub" id="projSub">매달 저축하고 연 3% 이자를 받는다고 가정했을 때</p>
     <div class="row" style="display:flex;gap:24px;flex-wrap:wrap;align-items:flex-end">
       <div>
-        <div class="sub" style="margin:0" data-i18n="after12">12개월 뒤</div>
-        <div class="big" id="total12">₩7,680,000</div>
+        <div class="sub" style="margin:0" data-i18n="after12">12개월 뒤 총액 (이자 포함)</div>
+        <div class="big" id="total12">₩7,786,485</div>
       </div>
       <div>
-        <div class="sub" style="margin:0" data-i18n="interest">이자 포함 이득</div>
-        <div class="big" id="interest" style="font-size:22px;color:var(--brand-dk)">+₩120,000</div>
+        <div class="sub" style="margin:0" data-i18n="principal">12개월 원금 합계</div>
+        <div class="big" id="principal" style="font-size:22px">₩7,680,000</div>
+      </div>
+      <div>
+        <div class="sub" style="margin:0" data-i18n="interest">이자 수익</div>
+        <div class="big" id="interest" style="font-size:22px;color:var(--brand-dk)">+₩106,485</div>
       </div>
       <div>
         <div class="sub" style="margin:0" data-i18n="monthsTo3">비상금 3개월치 도달</div>
-        <div class="big" id="to3" style="font-size:22px">5.1개월</div>
+        <div class="big" id="to3" style="font-size:22px">1년</div>
       </div>
     </div>
+    <p class="pnote" id="projBreak">12개월 원금 ₩7,680,000 + 이자 ₩106,485 = 이자 포함 총액 ₩7,786,485</p>
     <div class="months" id="months"></div>
     <table id="monthTable">
-      <thead><tr><th data-i18n="thMonth">개월</th><th class="r" data-i18n="thSaved">그달 저축</th><th class="r" data-i18n="thTotal">누적</th></tr></thead>
+      <thead><tr><th data-i18n="thMonth">개월</th><th class="r" data-i18n="thSaved">그달 저축</th><th class="r" data-i18n="thTotal">누적 (이자 포함)</th></tr></thead>
       <tbody></tbody>
     </table>
   </div>
@@ -322,8 +327,9 @@
       lDebt: '대출 · 보험 · 구독', lSaveGoal: '목표 월 저축액 (선택)', lRate: '연 이자율 % (선택)',
       needs: '필수지출 50%', wants: '여가 30%', saves: '저축 20%',
       outTitle: '이렇게 나눠 보세요', copy: '결과 복사', reset: '초기화',
-      projTitle: '12개월 누적 저축', after12: '12개월 뒤', interest: '이자 포함 이득', monthsTo3: '비상금 3개월치 도달',
-      thMonth: '개월', thSaved: '그달 저축', thTotal: '누적',
+      projTitle: '12개월 누적 저축', after12: '12개월 뒤 총액 (이자 포함)', principal: '12개월 원금 합계', interest: '이자 수익', monthsTo3: '비상금 3개월치 도달',
+      projBreak: '12개월 원금 {p} + 이자 {i} = 이자 포함 총액 {t}',
+      thMonth: '개월', thSaved: '그달 저축', thTotal: '누적 (이자 포함)',
       ctaTitle: '계산은 했으니, 이제 매달 기록만 남기면 됩니다',
       ctaBody: '이 계산을 매달 자동으로 해 주는 「2027 가계부 · 올인원 플래너」를 만들었습니다. 오프라인 단일 파일 앱 + 엑셀 시트 + 5분 가이드. 계정도, 구독도 없습니다.',
       ctaBuy: '2027 가계부 키트 보기 — $7.99 (한 번 결제 · 구독 없음)',
@@ -376,8 +382,9 @@
       lDebt: 'Loans · insurance · subscriptions', lSaveGoal: 'Monthly savings goal (optional)', lRate: 'Annual interest % (optional)',
       needs: 'Needs 50%', wants: 'Wants 30%', saves: 'Savings 20%',
       outTitle: 'Your split', copy: 'Copy result', reset: 'Reset',
-      projTitle: '12-month savings', after12: 'After 12 months', interest: 'Interest earned', monthsTo3: 'Months to a 3-month buffer',
-      thMonth: 'Month', thSaved: 'Saved', thTotal: 'Total',
+      projTitle: '12-month savings', after12: 'Total after 12 months (incl. interest)', principal: 'Principal over 12 months', interest: 'Interest earned', monthsTo3: 'Months to a 3-month buffer',
+      projBreak: 'Principal over 12 months {p} + interest {i} = total with interest {t}',
+      thMonth: 'Month', thSaved: 'Saved', thTotal: 'Total (incl. interest)',
       ctaTitle: 'Now keep the record — a minute a day',
       ctaBody: 'The 2027 Budget Planner does this math every month: an offline single-file app, a formula-driven spreadsheet and a 5-minute guide. No account, no subscription.',
       ctaBuy: 'Get the 2027 Budget Kit — $7.99 (one payment · no subscription)',
@@ -565,8 +572,11 @@
       if (total > maxTotal) maxTotal = total;
     }
     var contributed = saves * 12;
+    var interestGain = total - contributed;
     $('total12').textContent = money(total);
-    $('interest').textContent = (total - contributed > 0 ? '+' : '') + money(total - contributed);
+    $('principal').textContent = money(contributed);
+    $('interest').textContent = (interestGain > 0 ? '+' : '') + money(interestGain);
+    $('projBreak').textContent = t('projBreak', { p: money(contributed), i: money(interestGain), t: money(total) });
     $('to3').textContent = monthsToBuffer > 0 ? fmtMonths(monthsToBuffer) : '—';
     $('projSub').textContent = ratePct > 0 ? t('projSubRate', { r: ratePct }) : t('projSubNoRate');
 
@@ -589,7 +599,9 @@
       '· ' + t('needs') + ': ' + money(r.needs),
       '· ' + t('wants') + ': ' + money(r.wants),
       '· ' + t('saves') + ': ' + money(r.saves),
-      '· ' + t('after12') + ': ' + money(r.total) + ' (' + t('interest') + ' ' + money(r.total - r.contributed) + ')'
+      '· ' + t('principal') + ': ' + money(r.contributed) + ' (' + money(r.saves) + ' × 12)',
+      '· ' + t('after12') + ': ' + money(r.total),
+      '· ' + t('interest') + ': ' + money(r.total - r.contributed)
     ];
     var text = lines.join('\n');
     var done = function () { toast(t('copied')); };
