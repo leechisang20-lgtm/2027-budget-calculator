@@ -429,11 +429,11 @@
     });
     $('sumMonth').textContent = won(total);
     $('sumYear').textContent = '1년이면 ' + won(total * 12);
-    var income = n('income');
+    var pure = n('rent') + n('maint') + n('utility') + n('phone') + n('food') + n('transport') + n('other');
     $('sumText').textContent = cnt === 0
       ? '체크한 항목이 없습니다. 하나씩 눌러 보세요.'
       : cnt + '개 항목으로 월 ' + won(total) + '을 아낄 수 있습니다.' +
-        (income > 0 ? ' 소비 지출의 ' + pct(total / (income || 1)) + '입니다.' : '');
+        (pure > 0 ? ' 지금 소비 지출의 ' + pct(total / pure) + '입니다.' : '');
   }
 
   IDS.forEach(function (id) {
