@@ -157,6 +157,11 @@
         </div>
       </div>
 
+      <label class="chkline" for="emp1" style="display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:#334155;font-weight:600;margin:2px 0 10px;cursor:pointer">
+        <input type="checkbox" id="emp1" style="width:16px;height:16px;margin-top:2px;accent-color:#0d9488;flex:none">
+        <span>2027년 고용보험 인상안(1.0%) 반영 <span style="color:#64748b;font-weight:500">— 시행령 개정·공포 전인데, 공포되면 이 값을 켜세요</span></span>
+      </label>
+
       <div class="legend" style="margin-top:8px">
         <span><i class="dot" style="background:#0d9488"></i>월 실수령액</span>
         <span><i class="dot" style="background:#0ea5e9"></i>4대보험</span>
@@ -245,6 +250,7 @@
             <tr><td class="m">− 자녀세액공제</td><td class="r m" id="rCreditKid">—</td></tr>
             <tr><td class="m">− 월세 세액공제</td><td class="r m" id="rCreditRent">—</td></tr>
             <tr><td class="m">− 연금계좌 세액공제</td><td class="r m" id="rCreditPension">—</td></tr>
+            <tr><td class="m">− 표준세액공제</td><td class="r m" id="rCreditStd">—</td></tr>
             <tr class="total"><td>결정세액 (실제 낼 세금)</td><td class="r" id="rDetermined">—</td></tr>
             <tr><td>기납부 소득세 (12개월)</td><td class="r" id="rPrepaid">—</td></tr>
           </tbody>
@@ -264,7 +270,7 @@
         <tbody>
           <tr><td>국민연금 (근로자)</td><td class="r">5.0%</td><td class="r">4.75%</td><td>국민연금법 §88·부칙 §4 (법률 제20903호, 2026.1.1 시행) — 2026년 9.5%에서 매년 0.5%p씩 올려 2033년 13%</td></tr>
           <tr><td>건강보험 (근로자)</td><td class="r">3.595%</td><td class="r">3.595%</td><td>총 7.19%의 절반. 2027년 요율 동결 — 보건복지부 제15차 건정심 2026.9.8</td></tr>
-          <tr><td>장기요양 (근로자)</td><td class="r">건강보험료의 13.90%</td><td class="r">13.14%</td><td>소득 대비 0.9994%(2026년 0.9448%) — 장기요양위원회 2026.10.30</td></tr>
+          <tr><td>장기요양 (근로자)</td><td class="r">건강보험료의 13.90%</td><td class="r">13.14%</td><td>소득 대비 0.9994%(2026년 0.9448%) — 장기요양위원회 2026.10.30 결정, 시행령 개정 후 시행</td></tr>
           <tr><td>고용보험 (근로자)</td><td class="r">0.9%</td><td class="r">0.9%</td><td>실업급여 1.8%의 절반 — 고용산재보험료징수법 시행령 §12</td></tr>
           <tr><td>기준소득월액 상·하한</td><td class="r">659만 / 41만</td><td class="r">659만 / 41만</td><td>국민연금공단 고시(2026.7 기준). 2027.7에 다시 바뀔 수 있습니다</td></tr>
           <tr><td>소득세</td><td class="r">간이세액표</td><td class="r">간이세액표</td><td>소득세법 시행령 [별표 2] (2026.2.27 개정, 2026.3.1 지급분부터). 2027년 개정 표는 아직 고시 전이라 같은 표를 씁니다</td></tr>
@@ -299,6 +305,7 @@
       <li><b>상여·성과급</b>이 연봉에 포함돼 있는지, 매달 똑같이 나눠 주는지에 따라 매달 세금이 달라집니다. 여기서는 연봉 ÷ 12로 계산합니다.</li>
       <li>간이세액표는 <b>연말정산에서 돌려받을 공제를 미리 일부 반영</b>한 표입니다. 그래서 12월에 정산하면 대개 환급이 생깁니다.</li>
       <li>부양가족이 20세 이하·60세 이상이 아니거나 연 소득이 100만 원을 넘으면 기본공제 대상에서 빠집니다. 여기서는 모두 대상이라고 가정합니다.</li>
+      <li>연말정산 예상액에는 <b>표준세액공제 13만 원</b>까지 넣었습니다. 보장성보험료·의료비·교육비·기부금은 반영하지 않았으므로, 실제 환급액은 이보다 클 수 있습니다.</li>
     </ul>
     <h3>지방소득세는 왜 따로 떼나요</h3>
     <p>소득세의 10%가 지방소득세로 함께 원천징수됩니다. 연말정산 환급도 소득세와 지방소득세가 각각 계산되므로, 실제 통장에 들어오는 환급액은 소득세 기준보다 약 10% 많습니다.</p>
@@ -412,7 +419,7 @@
   }
   function won(v) { return '₩' + Math.round(v).toLocaleString('ko-KR'); }
   function pct(v) { return (Math.round(v * 1000) / 10) + '%'; }
-  function floor10(v) { return Math.floor(v / 10) * 10; }
+  function floor10(v) { return Math.floor(v / 10 + 1e-6) * 10; }
 
   // 세율표 (2023년 개정 이후 8단계)
   var BRACKETS = [
@@ -442,6 +449,7 @@
   // ── 계산 ──────────────────────────────────────────────────────────────
   function compute() {
     var r = RATES[state.year];
+    var empRate = (state.year === 2027 && $('emp1').checked) ? 0.01 : r.emp;
     var annual = n('annual');
     var family = parseInt($('family').value, 10) || 1;
     var kids = parseInt($('kids').value, 10) || 0;
@@ -454,7 +462,7 @@
     var pen = pay > 0 ? floor10(penBase * r.pension) : 0;
     var health = pay > 0 ? floor10(pay * r.health) : 0;
     var ltc = pay > 0 ? floor10(health * r.ltcRatio) : 0;
-    var emp = pay > 0 ? floor10(pay * r.emp) : 0;
+    var emp = pay > 0 ? floor10(pay * empRate) : 0;
     var tax = withholdingTax(pay, family, kids);
     var local = floor10(tax * 0.1);
 
@@ -486,7 +494,7 @@
     $('ltcM').textContent = won(ltc); $('ltcY').textContent = won(ltc * 12);
     $('ltcR').textContent = pct(health > 0 ? ltc / health : 0);
     $('empM').textContent = won(emp); $('empY').textContent = won(emp * 12);
-    $('empR').textContent = pct(r.emp);
+    $('empR').textContent = pct(empRate);
     $('taxM').textContent = won(tax); $('taxY').textContent = won(tax * 12);
     $('localM').textContent = won(local); $('localY').textContent = won(local * 12);
     $('dedM').textContent = won(ded); $('dedY').textContent = won(ded * 12);
@@ -504,7 +512,7 @@
       var penO = pay > 0 ? floor10(Math.min(Math.max(pay, PEN_MIN), PEN_MAX) * other.pension) : 0;
       var healthO = pay > 0 ? floor10(pay * other.health) : 0;
       var ltcO = pay > 0 ? floor10(healthO * other.ltcRatio) : 0;
-      var empO = pay > 0 ? floor10(pay * other.emp) : 0;
+      var empO = pay > 0 ? floor10(pay * other.emp) : 0;   // 비교용은 현행 요율
       var taxO = withholdingTax(pay, family, kids);
       var localO = floor10(taxO * 0.1);
       var dedO = penO + healthO + ltcO + empO + taxO + localO;
@@ -551,7 +559,10 @@
     var pensionSave = n('pensionSave');
     var creditPension = Math.min(pensionSave, 9000000) * (gross <= 55000000 ? 0.165 : 0.132);
 
-    var totalCredit = creditEarned + creditKid + creditRent + creditPension;
+    // 표준세액공제: 월세·연금계좌 등 특별세액공제 합계가 13만 원보다 작으면 13만 원 적용
+    var otherCredits = creditRent + creditPension;
+    var standardCredit = otherCredits < 130000 ? 130000 - otherCredits : 0;
+    var totalCredit = creditEarned + creditKid + creditRent + creditPension + standardCredit;
     var determined = Math.max(0, san - totalCredit);
     var prepaid = tax * 12;
     var refund = prepaid - determined;
@@ -568,6 +579,7 @@
     $('rCreditKid').textContent = won(creditKid);
     $('rCreditRent').textContent = won(creditRent);
     $('rCreditPension').textContent = won(creditPension);
+    $('rCreditStd').textContent = won(standardCredit);
     $('rDetermined').textContent = won(determined);
     $('rPrepaid').textContent = won(prepaid);
 
@@ -618,6 +630,7 @@
       compute();
     });
   });
+  $('emp1').addEventListener('change', compute);
   $('yearSeg').addEventListener('click', function (e) {
     var b = e.target.closest('button[data-year]');
     if (!b) return;
@@ -625,6 +638,7 @@
     $('yearSeg').querySelectorAll('button').forEach(function (x) {
       x.setAttribute('aria-pressed', String(x === b));
     });
+    $('emp1').disabled = (state.year !== 2027);
     compute();
   });
 
