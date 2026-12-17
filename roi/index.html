@@ -298,6 +298,7 @@
       outTitle:'결과', kTime:'연간 반복 업무 시간', kCost:'연간 인건비', kSaved:'자동화로 남는 돈 (연)',
       lgKeep:'남는 반복 업무', lgAuto:'자동화로 사라지는 시간',
       rSetup:'구축 비용 (1회)', rTool:'도구 비용 (연)', rGrossSave:'절감액 (연, 도구 비용 전)', rNet:'첫해 순 절감액', rPayback:'투자 회수 기간',
+      paybackLt1:'1개월 미만',
       chTitle:'12개월 누적 순 절감액', chSub:'구축 비용을 첫 달에 반영한 누적 금액입니다.',
       ctaTitle:'자동화, 어디서부터 시작할지 막막하다면',
       ctaBody:'현실에서 바로 쓰는 자동화 설계도 3종(n8n·Make 두 가지 버전)과 프롬프트 26개를 묶은 팩이 있습니다. 위험한 답장이 혼자 나가지 않도록 승인 단계가 들어 있습니다.',
@@ -346,6 +347,7 @@
       outTitle:'Result', kTime:'Repetitive hours a year', kCost:'Labour cost a year', kSaved:'Value freed a year',
       lgKeep:'Repetitive work left', lgAuto:'Removed by automation',
       rSetup:'Setup cost (one-off)', rTool:'Tool cost (year)', rGrossSave:'Gross saving (year)', rNet:'Net saving, first year', rPayback:'Payback period',
+      paybackLt1:'under 1 month',
       chTitle:'Cumulative net saving, 12 months', chSub:'Setup cost counted in the first month.',
       ctaTitle:'Not sure where automation starts?',
       ctaBody:'A pack with 3 real automations (built twice, for n8n and Make) and 26 prompts. Nothing risky sends itself: replies that are uncertain, complaints and refunds wait for your approval.',
@@ -496,7 +498,8 @@
     $('rTool').textContent = money(toolYear);
     $('rGrossSave').textContent = money(savedGross);
     $('rNet').textContent = money(netFirst);
-    $('rPayback').textContent = !isFinite(payback) ? '—' : (payback < 1 ? '< 1 ' + t('unitMonth') : (Math.round(payback*10)/10) + ' ' + t('unitMonth'));
+    $('rPayback').textContent = !isFinite(payback) ? '—'
+      : (payback < 1 ? t('paybackLt1') : (Math.round(payback*10)/10) + (state.lang === 'en' ? ' months' : '개월'));
 
     var recKey = $('task').value;
     var recText = I18N[state.lang].rec[recKey] || I18N[state.lang].rec.other;
@@ -573,7 +576,9 @@
     // 통화·기본값 전환
     var cur = numVal('rate');
     if (next === 'en') {
-      $('rate').value = group(digits(String(cur > 0 ? Math.round(cur / FX) : (state.mode === 'hourly' ? 35 : 75000))));
+      var hv = cur > 0 ? cur / FX : (state.mode === 'hourly' ? 35 : 75000);
+      if (state.mode === 'hourly') hv = Math.max(5, Math.round(hv / 5) * 5);
+      $('rate').value = group(digits(String(Math.round(hv))));
       $('toolCost').value = '20';
     } else {
       $('rate').value = group(digits(String(cur > 0 ? Math.round(cur * FX) : (state.mode === 'hourly' ? 25000 : 42000000))));
