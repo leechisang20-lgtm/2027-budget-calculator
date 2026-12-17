@@ -454,11 +454,12 @@
     var family = parseInt($('family').value, 10) || 1;
     var kids = parseInt($('kids').value, 10) || 0;
 
-    var monthlyGross = annual / 12;
+    var monthlyGross = Math.floor(annual / 12);   // 원 미만 버림
     var nonTax = Math.min(n('nonTax'), monthlyGross);
     var pay = Math.max(0, monthlyGross - nonTax);       // 과세 보수월액
 
-    var penBase = Math.min(Math.max(pay, PEN_MIN), PEN_MAX);
+    // 기준소득월액은 소득월액에서 천원 미만을 버린 금액(국민연금법 시행령)
+    var penBase = Math.min(Math.max(Math.floor(pay / 1000) * 1000, PEN_MIN), PEN_MAX);
     var pen = pay > 0 ? floor10(penBase * r.pension) : 0;
     var health = pay > 0 ? floor10(pay * r.health) : 0;
     var ltc = pay > 0 ? floor10(health * r.ltcRatio) : 0;
@@ -509,7 +510,7 @@
     }
     if (annual > 0) {
       var other = state.year === 2027 ? RATES[2026] : RATES[2027];
-      var penO = pay > 0 ? floor10(Math.min(Math.max(pay, PEN_MIN), PEN_MAX) * other.pension) : 0;
+      var penO = pay > 0 ? floor10(Math.min(Math.max(Math.floor(pay / 1000) * 1000, PEN_MIN), PEN_MAX) * other.pension) : 0;
       var healthO = pay > 0 ? floor10(pay * other.health) : 0;
       var ltcO = pay > 0 ? floor10(healthO * other.ltcRatio) : 0;
       var empO = pay > 0 ? floor10(pay * other.emp) : 0;   // 비교용은 현행 요율
