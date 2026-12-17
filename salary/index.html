@@ -76,6 +76,19 @@
   .cta a{display:inline-flex;align-items:center;gap:6px;background:#fff;color:#0f766e;font-weight:800;text-decoration:none;
     padding:11px 16px;border-radius:10px;font-size:13.5px;margin-right:8px;margin-bottom:6px}
   .cta .ghost{background:transparent;border:1px solid rgba(255,255,255,.5);color:#fff}
+  .cta .cta-note{display:inline-block;font-size:12.5px;color:#d7fbf3;margin:0 8px 6px 0;line-height:1.5}
+  .more{margin-top:16px}
+  .more-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  .more-grid a{display:block;border:1px solid var(--line);border-radius:12px;padding:11px 13px;text-decoration:none;background:#fbfdfe;color:var(--ink)}
+  .more-grid a:hover{border-color:#99f6e4;background:#f0fdfa}
+  .more-grid a b{display:block;font-size:13.5px;letter-spacing:-.02em}
+  .more-grid a span{font-size:11.5px;color:var(--muted)}
+  .more-grid a[aria-current="page"]{border-color:var(--brand);background:#ecfdf5}
+  .more-grid a[aria-current="page"] b{color:var(--brand-dk)}
+  .faq{margin-top:16px}
+  .faq h2{font-size:15px;color:var(--ink);margin:0 0 6px}
+  .faq h3{font-size:13.5px;color:var(--ink);margin:14px 0 4px}
+  .faq p{margin:0;font-size:13px;color:#334155}
   .explain{margin-top:18px;font-size:13.5px;color:#334155}
   .explain h3{font-size:14px;margin:16px 0 6px}
   .explain ul{padding-left:18px;margin:6px 0}
@@ -94,6 +107,7 @@
     .big{font-size:27px}
     .row3{grid-template-columns:1fr 1fr}
     .tools{width:100%}
+    .more-grid{grid-template-columns:1fr}
   }
 </style>
 </head>
@@ -293,7 +307,8 @@
   <div class="cta">
     <h2>실수령액을 알았으니, 이제 매달 기록만 남기면 됩니다</h2>
     <p>이 계산을 매달 자동으로 해 주는 「2027 가계부 · 올인원 플래너」가 있습니다. 오프라인 단일 파일 앱 + 엑셀 시트 + 5분 가이드. 계정도, 구독도 없습니다.</p>
-    <a href="https://leechi40.gumroad.com/l/2027-budget-planner?utm_source=salary_calc&amp;utm_medium=cta&amp;utm_campaign=2027_newyear" target="_blank" rel="noopener">2027 가계부 올인원 플래너 — $7.99</a>
+    <a href="https://leechi40.gumroad.com/l/2027-budget-planner?utm_source=salary_calc&amp;utm_medium=cta&amp;utm_campaign=2027_newyear" target="_blank" rel="noopener">2027 가계부 올인원 플래너 — Gumroad $7.99</a>
+    <span class="cta-note">크몽 「2027 가계부 · 올인원 플래너」(9,000원~)는 크몽 심사중(오픈 예정)입니다.</span>
     <a href="../" class="ghost">50/30/20 예산 계산기 →</a>
     <a href="../living-cost/" class="ghost">생활비 진단 →</a>
   </div>
@@ -309,6 +324,29 @@
     </ul>
     <h3>지방소득세는 왜 따로 떼나요</h3>
     <p>소득세의 10%가 지방소득세로 함께 원천징수됩니다. 연말정산 환급도 소득세와 지방소득세가 각각 계산되므로, 실제 통장에 들어오는 환급액은 소득세 기준보다 약 10% 많습니다.</p>
+  </div>
+
+  <!-- FAQ (검색 유입용, 접히지 않고 본문 노출) -->
+  <div class="card faq" style="margin-top:16px">
+    <h2>자주 묻는 질문 (FAQ)</h2>
+    <h3>2027년 연봉 실수령액은 어떻게 계산되나요?</h3>
+    <p>세전 연봉을 12개월로 나눈 월 급여에서 비과세액을 뺀 과세급여에 2027년 요율(국민연금 5.0%, 건강보험 3.595%, 장기요양 13.90%, 고용보험 0.9%)을 적용하고, 근로소득 간이세액표의 소득세와 지방소득세(소득세의 10%)를 빼서 계산합니다. 고용보험료율 1.0% 인상안은 시행령 공포 전이라 기본 0.9%로 두었고, 공포되면 체크박스로 반영할 수 있습니다.</p>
+    <h3>비과세액과 부양가족 수는 어떻게 입력하나요?</h3>
+    <p>비과세액은 식대 월 20만 원처럼 회사가 세금·보험료를 매기지 않는 금액입니다. 기본값은 20만 원이고, 급여명세서의 과세 대상 금액을 보고 조정하세요. 부양가족 수는 본인을 포함해 세며, 20세 이하·60세 이상 등 기본공제 대상만 셉니다. 자녀가 8~20세라면 자녀 수에 따로 넣으면 자녀세액공제가 계산에 반영됩니다.</p>
+    <h3>연말정산 예상 환급액은 실제와 얼마나 차이가 나나요?</h3>
+    <p>간이세액표가 표준 수준의 공제를 가정하고 매달 미리 뗀 세금이라, 실제 공제가 더 크면 환급이, 작으면 추가 납부가 됩니다. 이 계산기는 표준세액공제 13만 원을 반영하고 보장성보험료·의료비·교육비·기부금은 넣지 않았으므로 실제 환급액은 이보다 클 수 있습니다. 화면의 금액은 소득세 기준이고, 지방소득세까지 더하면 약 10% 많아집니다.</p>
+  </div>
+
+  <!-- 다른 무료 도구 (내부 순환 링크) -->
+  <div class="card more" style="margin-top:16px">
+    <h2>다른 무료 도구</h2>
+    <p class="sub">가입 없이 무료로 쓰는 계산기 4종입니다.</p>
+    <div class="more-grid">
+      <a href="../"><b>2027 가계부·생활비 계산기</b><span>월급을 50/30/20으로 나누고 1년 저축 계산</span></a>
+      <a href="./" aria-current="page"><b>2027 실수령액 계산기</b><span>지금 보고 있는 도구</span></a>
+      <a href="../roi/"><b>업무 자동화 ROI 계산기</b><span>반복 업무에 새는 시간과 투자 회수 기간</span></a>
+      <a href="../living-cost/"><b>자취 생활비 진단기</b><span>지출 비중 진단과 계절별 절약 체크리스트</span></a>
+    </div>
   </div>
 
   <footer>

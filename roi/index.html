@@ -95,12 +95,32 @@
   .explain li{margin-bottom:5px}
   footer{margin-top:30px;text-align:center;color:var(--muted);font-size:11.5px;line-height:1.8}
   .pnote{font-size:11.5px;color:var(--muted);margin:10px 0 0}
+  .cta .cta-note{display:block;font-size:12px;color:#d7fbf3;margin:4px 0 0}
+  .domestic{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 4px}
+  .domestic a,.domestic .soon{display:flex;flex-direction:column;gap:2px;border-radius:12px;padding:11px 14px;text-decoration:none;font-weight:800;font-size:13.5px;border:1px solid #99f6e4;background:#fff;color:#0f766e;line-height:1.4}
+  .domestic a span,.domestic .soon span{font-weight:600;font-size:11.5px;color:#64748b}
+  .domestic .soon{grid-column:1/-1;background:#f8fafc;border-color:var(--line);color:#64748b;cursor:default}
+  .more{margin-top:16px}
+  .more-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  .more-grid a{display:block;border:1px solid var(--line);border-radius:12px;padding:11px 13px;text-decoration:none;background:#fbfdfe;color:var(--ink)}
+  .more-grid a:hover{border-color:#99f6e4;background:#f0fdfa}
+  .more-grid a b{display:block;font-size:13.5px;letter-spacing:-.02em}
+  .more-grid a span{font-size:11.5px;color:var(--muted)}
+  .more-grid a[aria-current="page"]{border-color:var(--brand);background:#ecfdf5}
+  .more-grid a[aria-current="page"] b{color:var(--brand-dk)}
+  .faq{margin-top:16px}
+  .faq h2{font-size:15px;color:var(--ink);margin:0 0 6px}
+  .faq h3{font-size:13.5px;color:var(--ink);margin:14px 0 4px}
+  .faq p{margin:0;font-size:13px;color:#334155}
+  html[lang="en"] .ko-only{display:none !important}
+  html[lang="ko"] .en-only{display:none !important}
   html[lang="en"] body{font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,"Noto Sans",sans-serif}
   @media (max-width:820px){
     .grid{grid-template-columns:1fr}
     h1{font-size:22px}
     .row3{grid-template-columns:1fr 1fr}
     .tools{width:100%}
+    .more-grid,.domestic{grid-template-columns:1fr}
   }
 </style>
 </head>
@@ -247,16 +267,32 @@
   <div class="cta">
     <h2 data-i18n="ctaTitle">자동화, 어디서부터 시작할지 막막하다면</h2>
     <p data-i18n="ctaBody">현실에서 바로 쓰는 자동화 설계도 3종(n8n·Make 두 가지 버전)과 프롬프트 26개를 묶은 팩이 있습니다. 위험한 답장이 혼자 나가지 않도록 승인 단계가 들어 있습니다.</p>
-    <span class="price" data-i18n="ctaPrice">얼리버드 12/31까지 — Complete $24 (정가 $29) · Pro $34 (정가 $39)</span>
+    <span class="price" data-i18n="ctaPrice">얼리버드 12/31까지 — Complete $24 (정가 $29) · Pro $34 (정가 $39) · 코드 EARLYBIRD 자동 적용</span>
     <a href="https://leechi40.gumroad.com/l/ai-automation-pack?utm_source=roi_calc&amp;utm_medium=cta&amp;utm_campaign=earlybird" target="_blank" rel="noopener" data-i18n="ctaBuy">AI 업무 자동화 실전 팩 보기 →</a>
-    <a href="https://www.fiverr.com/s/AGYkjo3?utm_source=roi_calc&amp;utm_medium=cta" target="_blank" rel="noopener" class="ghost" data-i18n="ctaFiverr">Fiverr 1:1 맞춤 자동화 ($90~) →</a>
+    <a href="https://www.fiverr.com/s/AGYkjo3?utm_source=roi_calc&amp;utm_medium=cta" target="_blank" rel="noopener" class="ghost en-only" data-i18n="ctaFiverr">Fiverr 1:1 맞춤 자동화 ($90~) →</a>
+    <a href="https://soomgo.com/profile/users/19621246" target="_blank" rel="noopener" class="ghost ko-only">숨고에서 1:1 맞춤 제작 상담 →</a>
+    <a href="mailto:leechisang20@gmail.com?subject=%EC%9E%90%EB%8F%99%ED%99%94%201%3A1%20%EB%A7%9E%EC%B6%A4%20%EC%A0%9C%EC%9E%91%20%EB%AC%B8%EC%9D%98" class="ghost ko-only">이메일로 견적 문의 →</a>
   </div>
   <div class="card" style="margin-top:12px;border-color:#99f6e4;background:#f0fdfa">
-    <h2 style="color:#115e59" data-i18n="auditTitle">무료 30분 자동화 진단</h2>
-    <p class="sub" style="margin-bottom:8px;color:#115e59" data-i18n="auditBody">내 업무 흐름을 보여 주면 어디를 자동화할 수 있는지, 어떤 도구가 맞는지 30분 동안 같이 정리해 드립니다. Fiverr 메시지로 신청하시면 됩니다.</p>
-    <a href="https://www.fiverr.com/s/AGYkjo3?utm_source=roi_calc&amp;utm_medium=audit" target="_blank" rel="noopener"
-       style="display:inline-block;background:#0d9488;color:#fff;font-weight:800;text-decoration:none;padding:10px 15px;border-radius:10px;font-size:13.5px" data-i18n="auditBtn">Fiverr에서 무료 진단 신청 →</a>
-    <p class="pnote" data-i18n="auditNote">진단은 무료이고, 맞춤 제작은 $90~$250입니다.</p>
+    <!-- 한국어: 국내 상담·견적 연결 전면 배치 -->
+    <div class="ko-only">
+      <h2 style="color:#115e59">무료 30분 자동화 진단 · 1:1 맞춤 제작</h2>
+      <p class="sub" style="margin-bottom:8px;color:#115e59">내 업무 흐름을 보여 주면 어디를 자동화할 수 있는지, 어떤 도구가 맞는지 30분 동안 같이 정리해 드립니다. 아래 국내 창구로 편하게 신청하거나 견적을 요청하세요.</p>
+      <div class="domestic">
+        <a href="https://soomgo.com/profile/users/19621246" target="_blank" rel="noopener">숨고 고수 프로필에서 상담 신청 →<span>숨고 'AI 업무 자동화 구축' 고수 프로필 · 견적 요청</span></a>
+        <a href="mailto:leechisang20@gmail.com?subject=%EC%9E%90%EB%8F%99%ED%99%94%2030%EB%B6%84%20%EB%AC%B4%EB%A3%8C%20%EC%A7%84%EB%8B%A8%20%EC%8B%A0%EC%B2%AD">이메일로 문의하기 →<span>leechisang20@gmail.com</span></a>
+        <div class="soon">크몽 1:1 맞춤 제작 — 크몽 심사중(오픈 예정)<span>엑셀/구글시트/AI 업무 자동화 맞춤 제작 · 승인되면 크몽 링크로 연결됩니다</span></div>
+      </div>
+      <p class="pnote">진단은 무료입니다. 1:1 맞춤 제작은 숨고·이메일로 상담해 주세요. 크몽 맞춤 제작은 크몽 심사중(오픈 예정)입니다.</p>
+    </div>
+    <!-- English: keep the existing Fiverr route -->
+    <div class="en-only">
+      <h2 style="color:#115e59" data-i18n="auditTitle">Free 30-minute workflow audit</h2>
+      <p class="sub" style="margin-bottom:8px;color:#115e59" data-i18n="auditBody">Show me how your work flows and we will go through what can be automated and which tool fits, in 30 minutes. Ask through Fiverr messages.</p>
+      <a href="https://www.fiverr.com/s/AGYkjo3?utm_source=roi_calc&amp;utm_medium=audit" target="_blank" rel="noopener"
+         style="display:inline-block;background:#0d9488;color:#fff;font-weight:800;text-decoration:none;padding:10px 15px;border-radius:10px;font-size:13.5px" data-i18n="auditBtn">Request the free audit on Fiverr →</a>
+      <p class="pnote" data-i18n="auditNote">The audit is free; custom builds run $90–$250.</p>
+    </div>
   </div>
 
   <div class="explain">
@@ -271,6 +307,52 @@
     <p data-i18n="ex4body">자동화율은 실제로 100%가 되지 않습니다. 검토와 예외 처리에 시간이 남기 때문입니다. 처음에는 50~60%로 잡고, 검토 단계가 줄면 올려 보세요. 인건비는 "그 시간에 다른 일을 했을 때의 가치"이므로, 매출이 직접 늘지 않는 업무라면 시급을 낮게 잡는 편이 현실적입니다.</p>
     <h3 data-i18n="exTitle3">이 계산기가 뭘 저장하나요?</h3>
     <p data-i18n="ex4body2">아무것도 저장하지 않습니다. 입력값은 브라우저 안에서만 계산되고 페이지를 닫으면 사라집니다.</p>
+  </div>
+
+  <!-- FAQ (검색 유입용, 접히지 않고 본문 노출) -->
+  <div class="card faq">
+    <div class="ko-only">
+      <h2>자주 묻는 질문 (FAQ)</h2>
+      <h3>자동화율은 몇 %로 잡는 게 현실적인가요?</h3>
+      <p>검토와 예외 처리가 남기 때문에 실제로는 100%가 되지 않습니다. 처음에는 50~60%로 잡고, 검토 단계가 줄면 올려 보세요.</p>
+      <h3>시급이 아니라 연봉으로도 계산할 수 있나요?</h3>
+      <p>네. '인건비 기준'에서 '연봉으로'를 누르고 연봉을 넣으면 연 2,080시간을 기준으로 시급을 환산해 같은 방식으로 계산합니다.</p>
+      <h3>어떤 반복 업무부터 자동화하는 게 좋나요?</h3>
+      <p>매주 같은 순서로 되풀이되고 입력·판단·출력이 나뉘는 일부터 시작하는 게 좋습니다. 리드 응대, 견적·청구서 입력, 스프레드시트 정리, 회의록 요약이 대표적이고, 작업 종류를 고르면 그 업무에 맞는 접근을 보여 드립니다.</p>
+    </div>
+    <div class="en-only">
+      <h2>Frequently asked questions (FAQ)</h2>
+      <h3>What automation rate is realistic?</h3>
+      <p>Review and exceptions still take time, so automation rarely reaches 100%. Start at 50–60% and raise it as the checking shrinks.</p>
+      <h3>Can I use an annual salary instead of an hourly rate?</h3>
+      <p>Yes. Switch "Cost basis" to "Annual salary" and enter the salary. It converts to an hourly rate using 2,080 working hours a year and calculates the same way.</p>
+      <h3>Which repetitive task should I automate first?</h3>
+      <p>Start with work that repeats in the same order every week and splits into input, judgement and output — lead replies, quote entry, spreadsheet cleanup, meeting notes. Pick the task type above to see a suggestion for it.</p>
+    </div>
+  </div>
+
+  <!-- 다른 무료 도구 (내부 순환 링크) -->
+  <div class="card more">
+    <div class="ko-only">
+      <h2>다른 무료 도구</h2>
+      <p class="sub">가입 없이 무료로 쓰는 계산기 4종입니다.</p>
+      <div class="more-grid">
+        <a href="../"><b>2027 가계부·생활비 계산기</b><span>월급을 50/30/20으로 나누고 1년 저축 계산</span></a>
+        <a href="../salary/"><b>2027 실수령액 계산기</b><span>4대보험·연말정산 환급액까지</span></a>
+        <a href="./" aria-current="page"><b>업무 자동화 ROI 계산기</b><span>지금 보고 있는 도구</span></a>
+        <a href="../living-cost/"><b>자취 생활비 진단기</b><span>지출 비중 진단과 계절별 절약 체크리스트</span></a>
+      </div>
+    </div>
+    <div class="en-only">
+      <h2>More free tools</h2>
+      <p class="sub">Four free calculators — no sign-up.</p>
+      <div class="more-grid">
+        <a href="../"><b>2027 Budget &amp; Living Cost Calculator</b><span>Split pay 50/30/20 and project 12-month savings</span></a>
+        <a href="../salary/"><b>2027 Take-home Pay Calculator</b><span>Korean payroll deductions and tax refund estimate</span></a>
+        <a href="./" aria-current="page"><b>Work Automation ROI Calculator</b><span>Current page</span></a>
+        <a href="../living-cost/"><b>Living Cost Check</b><span>Spending share check and seasonal saving checklist</span></a>
+      </div>
+    </div>
   </div>
 
   <footer>
@@ -302,7 +384,7 @@
       chTitle:'12개월 누적 순 절감액', chSub:'구축 비용을 첫 달에 반영한 누적 금액입니다.',
       ctaTitle:'자동화, 어디서부터 시작할지 막막하다면',
       ctaBody:'현실에서 바로 쓰는 자동화 설계도 3종(n8n·Make 두 가지 버전)과 프롬프트 26개를 묶은 팩이 있습니다. 위험한 답장이 혼자 나가지 않도록 승인 단계가 들어 있습니다.',
-      ctaPrice:'얼리버드 12/31까지 — Complete $24 (정가 $29) · Pro $34 (정가 $39)',
+      ctaPrice:'얼리버드 12/31까지 — Complete $24 (정가 $29) · Pro $34 (정가 $39) · 코드 EARLYBIRD 자동 적용',
       ctaBuy:'AI 업무 자동화 실전 팩 보기 →', ctaFiverr:'Fiverr 1:1 맞춤 자동화 ($90~) →',
       auditTitle:'무료 30분 자동화 진단',
       auditBody:'내 업무 흐름을 보여 주면 어디를 자동화할 수 있는지, 어떤 도구가 맞는지 30분 동안 같이 정리해 드립니다. Fiverr 메시지로 신청하시면 됩니다.',
@@ -351,7 +433,7 @@
       chTitle:'Cumulative net saving, 12 months', chSub:'Setup cost counted in the first month.',
       ctaTitle:'Not sure where automation starts?',
       ctaBody:'A pack with 3 real automations (built twice, for n8n and Make) and 26 prompts. Nothing risky sends itself: replies that are uncertain, complaints and refunds wait for your approval.',
-      ctaPrice:'Early bird until Dec 31 — Complete $24 (reg. $29) · Pro $34 (reg. $39)',
+      ctaPrice:'Early bird until Dec 31 — Complete $24 (reg. $29) · Pro $34 (reg. $39) · code EARLYBIRD applied at checkout',
       ctaBuy:'See the AI Automation Pack →', ctaFiverr:'1:1 custom automation on Fiverr ($90+) →',
       auditTitle:'Free 30-minute workflow audit',
       auditBody:'Show me how your work flows and we will go through what can be automated and which tool fits, in 30 minutes. Ask through Fiverr messages.',
@@ -572,6 +654,14 @@
       applyLang(); compute();
     }
   });
+  function syncURL(){
+    try {
+      var u = new URL(location.href);
+      if (state.lang === 'en') u.searchParams.set('lang', 'en');
+      else u.searchParams.delete('lang');
+      history.replaceState(null, '', u.pathname + u.search + u.hash);
+    } catch (e) {}
+  }
   $('langSeg').addEventListener('click', function(e){
     var b = e.target.closest('button[data-lang]');
     if (!b) return;
@@ -589,8 +679,21 @@
       $('toolCost').value = '30,000';
     }
     state.lang = next;
-    applyLang(); compute();
+    applyLang(); compute(); syncURL();
   });
+
+  // ?lang=en entry: open English UI with USD defaults (same convention as the budget calculator)
+  var initialLang = null;
+  try {
+    var lv = new URLSearchParams(location.search).get('lang');
+    lv = lv ? String(lv).toLowerCase() : '';
+    if (lv === 'en' || lv === 'ko') initialLang = lv;
+  } catch (e) {}
+  if (initialLang === 'en') {
+    state.lang = 'en';
+    $('rate').value = '20';
+    $('toolCost').value = '20';
+  }
 
   applyLang();
   compute();
