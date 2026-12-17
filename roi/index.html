@@ -400,8 +400,12 @@
     return isFinite(v) && v >= 0 ? v : 0;
   }
   function money(v){
-    if (state.lang === 'en') return '$' + Math.round(v).toLocaleString('en-US');
-    return '₩' + Math.round(v).toLocaleString('ko-KR');
+    var neg = v < 0;
+    var a = Math.abs(Math.round(v));
+    var body = (state.lang === 'en')
+      ? '$' + a.toLocaleString('en-US')
+      : '₩' + a.toLocaleString('ko-KR');
+    return (neg ? '-' : '') + body;
   }
   function moneyShort(v){
     if (state.lang === 'en') return '$' + Math.round(v).toLocaleString('en-US');
