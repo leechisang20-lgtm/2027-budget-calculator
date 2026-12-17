@@ -292,21 +292,21 @@
         <span class="nm">하루온 군인핫팩 포켓용 대용량 160g (30개)</span>
         <span class="ds">주머니에 하나면 20시간, 최고 70℃. 난방을 낮추는 대신 몸을 데우는 방식.</span>
         <span class="pr">약 12,660원 (30개 기준)</span>
-        <a href="https://link.coupang.com/a/jxRpcmCE8G" target="_blank" rel="noopener nofollow sponsored">하루꿀템에서 보기 →</a>
+        <a href="https://link.coupang.com/a/jxRpcmCE8G" target="_blank" rel="noopener nofollow sponsored">쿠팡에서 보기(파트너스) →</a>
       </div>
       <div class="prod">
         <span class="no">#09 겨울</span>
         <span class="nm">코멧 국내생산 사계절 우레탄 문풍지 3M (5개)</span>
         <span class="ds">창틀·문틈에 붙이면 외풍 끝, 총 15m. 붙이는 데 10분, 한 겨울 내내 효과.</span>
         <span class="pr">약 5,890원 (5개·15m)</span>
-        <a href="https://link.coupang.com/a/jxRsaTV2SO" target="_blank" rel="noopener nofollow sponsored">하루꿀템에서 보기 →</a>
+        <a href="https://link.coupang.com/a/jxRsaTV2SO" target="_blank" rel="noopener nofollow sponsored">쿠팡에서 보기(파트너스) →</a>
       </div>
       <div class="prod">
         <span class="no">#11 사계절</span>
         <span class="nm">코멧 BPA FREE 밀폐용기 10조 세트</span>
         <span class="ds">전자레인지·식세기 OK. 장본 재료를 소분하면 버리는 음식이 줄어듭니다.</span>
         <span class="pr">약 22,990원 (10조)</span>
-        <a href="https://link.coupang.com/a/jxRwrmlEvQ" target="_blank" rel="noopener nofollow sponsored">하루꿀템에서 보기 →</a>
+        <a href="https://link.coupang.com/a/jxRu4bTtFk" target="_blank" rel="noopener nofollow sponsored">쿠팡에서 보기(파트너스) →</a>
       </div>
     </div>
 
@@ -439,15 +439,23 @@
       if (foodShare > 0.25) {
         msg += '<div class="mid"><b>식비 ' + pct(foodShare) + '</b> — 권장(20~25%)을 넘습니다. 배달·외식 횟수만 세어 봐도 절반은 줄일 수 있습니다.</div>';
       }
-      if (saveShare >= 0.20) {
+      // 순저축률(소득 − 총지출)/소득. 0 이하(적자·저축 여력 0)면 저축 달성 칭찬 문구를 내지 않는다.
+      var netSaving = income - spend;
+      var netSavingRate = netSaving / income;
+      if (netSaving < 0) {
+        msg += '<div class="warn"><b>적자 — 순저축률 ' + pct(netSavingRate) + '</b> · 지출 합계가 소득보다 <b>' + won(-netSaving) + '</b> 많습니다. ' +
+          (debt > 0 ? '저축·대출·보험으로 잡아 둔 ' + won(debt) + '도 소득 안에서 감당되지 않는 상태입니다. ' : '') +
+          '저축 20% 목표는 적자부터 벗어난 뒤에 잡고, 지금은 고정비부터 줄여야 합니다.</div>';
+      } else if (netSaving === 0) {
+        msg += '<div class="warn"><b>순저축률 0%</b> — 지출 합계가 소득과 같아 남는 돈이 없습니다. ' +
+          (debt > 0 ? '저축·대출·보험 ' + won(debt) + '까지 합쳐 소득을 다 쓰는 상태라 실제로 모이는 돈은 없습니다. ' : '') +
+          '저축을 만들려면 고정비부터 줄여야 합니다.</div>';
+      } else if (saveShare >= 0.20) {
         msg += '<div class="ok"><b>저축 ' + pct(saveShare) + '</b> — 20%를 넘겼습니다. 이 속도면 1년에 ' + won(debt * 12) + '이 모입니다.</div>';
       } else if (saveShare > 0) {
         msg += '<div class="mid"><b>저축 ' + pct(saveShare) + '</b> — 20%까지 ' + won(income * 0.2 - debt) + ' 남았습니다. 아래 체크리스트에서 먼저 채워 보세요.</div>';
       } else {
         msg += '<div class="warn"><b>저축 항목이 0원</b> — 지출을 먼저 정리해야 합니다. 체크리스트에서 월 3만 원부터 시작해 보세요.</div>';
-      }
-      if (spend > income) {
-        msg += '<div class="warn">지출 합계가 소득보다 <b>' + won(spend - income) + '</b> 많습니다. 적자 구조이니 고정비부터 손봐야 합니다.</div>';
       }
     }
     $('verdict').innerHTML = msg;

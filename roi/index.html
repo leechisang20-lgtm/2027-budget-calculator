@@ -246,7 +246,7 @@
 
       <table style="margin-top:14px">
         <tbody>
-          <tr><td data-i18n="rSetup">구축 비용 (1회)</td><td class="r" id="rSetup">—</td></tr>
+          <tr><td><span data-i18n="rSetup">구축 비용 (1회)</span> <span class="m" id="rSetupNote">(8시간×시급)</span></td><td class="r" id="rSetup">—</td></tr>
           <tr><td data-i18n="rTool">도구 비용 (연)</td><td class="r" id="rTool">—</td></tr>
           <tr><td data-i18n="rGrossSave">절감액 (연, 도구 비용 전)</td><td class="r" id="rGrossSave">—</td></tr>
           <tr class="total"><td data-i18n="rNet">첫해 순 절감액</td><td class="r" id="rNet">—</td></tr>
@@ -379,7 +379,7 @@
       inNote:'도구 월 비용은 n8n·Make·ChatGPT 같은 구독료입니다. 직접 만들면 0원으로 두세요.',
       outTitle:'결과', kTime:'연간 반복 업무 시간', kCost:'연간 인건비', kSaved:'자동화로 남는 돈 (연)',
       lgKeep:'남는 반복 업무', lgAuto:'자동화로 사라지는 시간',
-      rSetup:'구축 비용 (1회)', rTool:'도구 비용 (연)', rGrossSave:'절감액 (연, 도구 비용 전)', rNet:'첫해 순 절감액', rPayback:'투자 회수 기간',
+      rSetup:'구축 비용 (1회)', rSetupNote:'({h}시간×시급)', rTool:'도구 비용 (연)', rGrossSave:'절감액 (연, 도구 비용 전)', rNet:'첫해 순 절감액', rPayback:'투자 회수 기간',
       paybackLt1:'1개월 미만',
       chTitle:'12개월 누적 순 절감액', chSub:'구축 비용을 첫 달에 반영한 누적 금액입니다.',
       ctaTitle:'자동화, 어디서부터 시작할지 막막하다면',
@@ -428,7 +428,7 @@
       inNote:'Tool cost is the monthly subscription for n8n, Make, ChatGPT and so on. Built by hand? Leave it at 0.',
       outTitle:'Result', kTime:'Repetitive hours a year', kCost:'Labour cost a year', kSaved:'Value freed a year',
       lgKeep:'Repetitive work left', lgAuto:'Removed by automation',
-      rSetup:'Setup cost (one-off)', rTool:'Tool cost (year)', rGrossSave:'Gross saving (year)', rNet:'Net saving, first year', rPayback:'Payback period',
+      rSetup:'Setup cost (one-off)', rSetupNote:'({h} h × hourly rate)', rTool:'Tool cost (year)', rGrossSave:'Gross saving (year)', rNet:'Net saving, first year', rPayback:'Payback period',
       paybackLt1:'under 1 month',
       chTitle:'Cumulative net saving, 12 months', chSub:'Setup cost counted in the first month.',
       ctaTitle:'Not sure where automation starts?',
@@ -468,6 +468,7 @@
 
   var state = { lang:'ko', mode:'hourly' };
   var FX = 1380;
+  var langSnap = null; // KO→EN 전환 직전의 KRW 입력값(왕복 시 원복용)
 
   function $(id){ return document.getElementById(id); }
   function t(k, v){
@@ -546,6 +547,7 @@
     var payback = monthNet > 0 ? (setupCost + toolMonthly) / monthNet : Infinity;
 
     $('autoPct').textContent = Math.round(autoPct*100) + '%';
+    $('rSetupNote').textContent = t('rSetupNote', { h: Math.round(setupHours*10)/10 });
     $('outSub').textContent = weekly > 0
       ? t('outSub', { h: weekly, w: weeks, r: money(rate) })
       : t('noInput');
@@ -635,20 +637,23 @@
     if (!b) return;
     var next = b.getAttribute('data-mode');
     if (next !== state.mode) {
-      // 값이 있으면 환산해서 바꿔 준다 (연 2,080시간 기준)
+      // 값이 있으면 환산해서 바꿔 준다 (연 2,080시간 기준, 통화 단위에 맞게 반올림)
       var cur = numVal('rate');
+      var isEn = state.lang === 'en';
       if (cur > 0) {
         if (next === 'annual') {
-          var a = Math.round(cur * 2080 / 100000) * 100000;
+          var a = isEn ? Math.max(1000, Math.round(cur * 2080 / 1000) * 1000)
+                       : Math.round(cur * 2080 / 100000) * 100000;
           $('rate').value = group(String(a));
         } else {
-          var h = Math.round(cur / 2080 / 100) * 100;
+          var step = isEn ? 5 : 100;
+          var h = Math.max(step, Math.round(cur / 2080 / step) * step);
           $('rate').value = group(String(h));
         }
       } else {
         $('rate').value = next === 'annual'
-          ? (state.lang === 'en' ? '75,000' : '42,000,000')
-          : (state.lang === 'en' ? '35' : '25,000');
+          ? (isEn ? '75,000' : '42,000,000')
+          : (isEn ? '35' : '25,000');
       }
       state.mode = next;
       applyLang(); compute();
@@ -667,16 +672,34 @@
     if (!b) return;
     var next = b.getAttribute('data-lang');
     if (next === state.lang) return;
-    // 통화·기본값 전환
+    // 통화 전환 — KO→EN에서 KRW 값을 기억해 두었다가, EN 값을 건드리지 않았으면 그대로 원복
     var cur = numVal('rate');
     if (next === 'en') {
       var hv = cur > 0 ? cur / FX : (state.mode === 'hourly' ? 35 : 75000);
-      if (state.mode === 'hourly') hv = Math.max(5, Math.round(hv / 5) * 5);
-      $('rate').value = group(digits(String(Math.round(hv))));
+      if (cur > 0) {
+        if (state.mode === 'hourly') hv = Math.max(5, Math.round(hv / 5) * 5);
+        else hv = Math.max(1000, Math.round(hv / 1000) * 1000);
+      }
+      var enRate = group(digits(String(Math.round(hv))));
+      langSnap = { koRate: $('rate').value, koTool: $('toolCost').value, enRate: enRate, enTool: '20', koMode: state.mode };
+      $('rate').value = enRate;
       $('toolCost').value = '20';
     } else {
-      $('rate').value = group(digits(String(cur > 0 ? Math.round(cur * FX) : (state.mode === 'hourly' ? 25000 : 42000000))));
-      $('toolCost').value = '30,000';
+      var rateNow = $('rate').value, toolNow = $('toolCost').value;
+      var rateKept = langSnap && langSnap.enRate === rateNow;
+      var toolKept = langSnap && langSnap.enTool === toolNow;
+      if (rateKept) {
+        $('rate').value = langSnap.koRate;
+        state.mode = langSnap.koMode;
+      } else {
+        $('rate').value = group(String(cur > 0 ? Math.round(cur * FX / 100) * 100 : (state.mode === 'hourly' ? 25000 : 42000000)));
+      }
+      if (toolKept) {
+        $('toolCost').value = langSnap.koTool;
+      } else {
+        $('toolCost').value = group(String(Math.round(numVal('toolCost') * FX / 1000) * 1000));
+      }
+      langSnap = null;
     }
     state.lang = next;
     applyLang(); compute(); syncURL();
