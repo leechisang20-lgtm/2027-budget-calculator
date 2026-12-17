@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>자취·신년 생활비 진단 &amp; 절약템 체크리스트 · 2027</title>
+<meta name="description" content="월세·관리비, 식비, 난방·생활비를 넣으면 지출 비중을 진단하고 계절별 절약 체크리스트와 실제 절약템을 정리해 드립니다. 가입 없이 무료.">
+<meta property="og:title" content="자취·신년 생활비 진단 &amp; 절약템 체크리스트">
+<meta property="og:description" content="내 생활비가 어디로 새는지 한눈에 진단하고, 바로 할 수 있는 절약 체크리스트를 받아 보세요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://leechisang20-lgtm.github.io/2027-budget-calculator/living-cost/">
+<meta property="og:site_name" content="2027 예산 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://leechisang20-lgtm.github.io/2027-budget-calculator/living-cost/">
+<style>
+  :root{
+    --bg:#f4f6f8; --card:#fff; --ink:#0f172a; --muted:#64748b; --line:#e2e8f0;
+    --brand:#0d9488; --brand-dk:#0f766e; --brand-soft:#ccfbf1;
+    --amber:#f59e0b; --danger:#ef4444; --sky:#0ea5e9;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Segoe UI",-apple-system,BlinkMacSystemFont,"Noto Sans KR",Roboto,sans-serif;
+    font-size:15px;line-height:1.55;-webkit-text-size-adjust:100%}
+  a{color:var(--brand-dk)}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 16px 60px}
+  header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+  header .in{max-width:1000px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .logo{width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg,var(--brand),#38bdf8);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px;text-decoration:none}
+  .name{font-weight:800;letter-spacing:-.02em;font-size:14px}
+  .spacer{flex:1}
+  .tools{display:flex;gap:4px;flex-wrap:wrap}
+  .tools a{font-size:12px;font-weight:700;color:var(--muted);text-decoration:none;padding:6px 9px;border-radius:8px;white-space:nowrap}
+  .tools a:hover{background:#f1f5f9;color:var(--ink)}
+  .tools a[aria-current="page"]{background:#ecfdf5;color:var(--brand-dk)}
+  h1{font-size:26px;line-height:1.28;letter-spacing:-.03em;margin:26px 0 8px}
+  .lede{color:var(--muted);margin:0 0 18px;font-size:14.5px;max-width:680px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;
+    box-shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px -18px rgba(15,23,42,.3)}
+  h2{font-size:15px;margin:0 0 4px;letter-spacing:-.02em}
+  h3{font-size:14px;margin:16px 0 8px}
+  .sub{font-size:12.5px;color:var(--muted);margin:0 0 14px}
+  label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin:0 0 4px}
+  .f{margin-bottom:12px}
+  input[type=text], input[type=number]{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px;font-family:inherit;
+    font-variant-numeric:tabular-nums;background:#fff;color:var(--ink);min-height:40px}
+  input:focus{outline:2px solid var(--brand-soft);border-color:var(--brand)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .big{font-size:30px;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums;word-break:break-all;line-height:1.15}
+  .big.accent{color:var(--brand-dk)}
+  .kpi{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+  .kpi .k{font-size:12px;font-weight:800;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+  .kpi .v{font-size:19px;font-weight:800;letter-spacing:-.03em;margin-top:3px;font-variant-numeric:tabular-nums}
+  .kpi .n{font-size:11.5px;color:var(--muted);margin-top:2px}
+  .bar{height:14px;border-radius:999px;overflow:hidden;display:flex;background:#eef2f6;margin:10px 0 6px}
+  .bar i{display:block;height:100%}
+  .legend{display:flex;gap:12px;font-size:11px;color:var(--muted);font-weight:700;flex-wrap:wrap;margin-bottom:8px}
+  .legend span{display:inline-flex;align-items:center;gap:5px}
+  .dot{width:9px;height:9px;border-radius:3px;display:inline-block}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:10px}
+  th{text-align:left;color:var(--muted);font-size:11px;border-bottom:1px solid var(--line);padding:6px 4px;font-weight:700}
+  td{padding:6px 4px;border-bottom:1px solid #f1f5f9;font-variant-numeric:tabular-nums}
+  td.r,th.r{text-align:right}
+  td.m{color:var(--muted);font-size:11.5px}
+  tr.total td{font-weight:800;border-top:2px solid var(--line);border-bottom:0}
+  .mini{height:7px;border-radius:999px;background:#eef2f6;overflow:hidden;min-width:70px}
+  .mini i{display:block;height:100%;border-radius:999px}
+  .warn{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:12px;padding:11px 13px;font-size:13px;margin-top:8px}
+  .ok{background:#f0fdfa;border:1px solid #99f6e4;color:#115e59;border-radius:12px;padding:11px 13px;font-size:13px;margin-top:8px}
+  .mid{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:12px;padding:11px 13px;font-size:13px;margin-top:8px}
+  .seasons{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:6px}
+  .season{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fbfdfe}
+  .season h4{margin:0 0 2px;font-size:13.5px;letter-spacing:-.02em}
+  .season .tag{font-size:11px;color:var(--muted);margin-bottom:10px}
+  .chk{display:flex;gap:9px;align-items:flex-start;padding:7px 0;border-top:1px dashed #e8eef4;cursor:pointer;font-size:12.5px;line-height:1.45}
+  .chk:first-of-type{border-top:0}
+  .chk input{margin:3px 0 0;width:16px;height:16px;accent-color:var(--brand);flex:none}
+  .chk .save{margin-left:auto;color:var(--brand-dk);font-weight:800;font-size:11.5px;white-space:nowrap;padding-left:6px}
+  .chk.on{color:var(--muted)}
+  .chk.on .save{color:#94a3b8;text-decoration:line-through}
+  .sum{margin-top:14px;background:#0f766e;color:#fff;border-radius:14px;padding:14px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .sum .v{font-size:24px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .sum .t{font-size:12.5px;color:#d7fbf3;flex:1;min-width:180px;line-height:1.5}
+  .prods{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px}
+  .prod{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff;display:flex;flex-direction:column;gap:6px}
+  .prod .no{font-size:11px;font-weight:800;color:#0d9488;letter-spacing:.04em}
+  .prod .nm{font-size:13.5px;font-weight:800;letter-spacing:-.02em;line-height:1.35}
+  .prod .ds{font-size:12px;color:var(--muted);line-height:1.45;flex:1}
+  .prod .pr{font-size:12.5px;font-weight:800}
+  .prod a{margin-top:4px;display:inline-block;text-align:center;background:#0d9488;color:#fff;font-weight:800;text-decoration:none;padding:9px 10px;border-radius:9px;font-size:12.5px}
+  .prod a:hover{background:#0f766e}
+  .disc{font-size:11.5px;color:#64748b;background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:12px;line-height:1.6}
+  .cta{margin-top:20px;background:linear-gradient(140deg,#0f766e,#0d9488);color:#fff;border-radius:18px;padding:22px}
+  .cta h2{color:#fff;font-size:17px}
+  .cta p{color:#d7fbf3;font-size:13.5px;margin:6px 0 14px}
+  .cta a{display:inline-flex;align-items:center;gap:6px;background:#fff;color:#0f766e;font-weight:800;text-decoration:none;
+    padding:11px 16px;border-radius:10px;font-size:13.5px;margin-right:8px;margin-bottom:6px}
+  .cta .ghost{background:transparent;border:1px solid rgba(255,255,255,.5);color:#fff}
+  .explain{margin-top:18px;font-size:13.5px;color:#334155}
+  .explain h3{font-size:14px;margin:16px 0 6px}
+  .explain ul{padding-left:18px;margin:6px 0}
+  .explain li{margin-bottom:5px}
+  footer{margin-top:30px;text-align:center;color:var(--muted);font-size:11.5px;line-height:1.8}
+  .pnote{font-size:11.5px;color:var(--muted);margin:10px 0 0}
+  @media (max-width:860px){
+    .grid{grid-template-columns:1fr}
+    .seasons{grid-template-columns:1fr}
+    .prods{grid-template-columns:1fr}
+    h1{font-size:22px}
+    .big{font-size:26px}
+    .tools{width:100%}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="in">
+    <a class="logo" href="../">27</a>
+    <span class="name">2027 예산 계산기</span>
+    <span class="spacer"></span>
+    <nav class="tools">
+      <a href="../">50/30/20 계산기</a>
+      <a href="../salary/">연봉 실수령액</a>
+      <a href="../roi/">업무 자동화 ROI</a>
+      <a href="./" aria-current="page">생활비 진단</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <h1>자취 생활비, 어디로 새고 있나</h1>
+  <p class="lede">월세·관리비부터 식비·난방비까지 넣으면 지출 비중을 진단하고, 계절별로 지금 바로 할 수 있는 절약 체크리스트를 만들어 드립니다. 가입 없이, 무료입니다.</p>
+
+  <div class="grid">
+    <!-- INPUTS -->
+    <div class="card">
+      <h2>이번 달 숫자</h2>
+      <p class="sub">카드 명세서나 가계부에서 한 달 평균을 적어 주세요. 모르면 대략 넣어도 됩니다.</p>
+
+      <div class="f">
+        <label for="income">월 실수령액 (원)</label>
+        <input type="text" id="income" inputmode="numeric" autocomplete="off" value="2,800,000">
+      </div>
+
+      <div class="row2">
+        <div class="f">
+          <label for="rent">월세 (원)</label>
+          <input type="text" id="rent" inputmode="numeric" autocomplete="off" value="500,000">
+        </div>
+        <div class="f">
+          <label for="maint">관리비 (원)</label>
+          <input type="text" id="maint" inputmode="numeric" autocomplete="off" value="90,000">
+        </div>
+        <div class="f">
+          <label for="utility">전기·가스·수도 (원)</label>
+          <input type="text" id="utility" inputmode="numeric" autocomplete="off" value="120,000">
+        </div>
+        <div class="f">
+          <label for="phone">통신비 (원)</label>
+          <input type="text" id="phone" inputmode="numeric" autocomplete="off" value="55,000">
+        </div>
+        <div class="f">
+          <label for="food">식비 (장보기+외식, 원)</label>
+          <input type="text" id="food" inputmode="numeric" autocomplete="off" value="450,000">
+        </div>
+        <div class="f">
+          <label for="transport">교통비 (원)</label>
+          <input type="text" id="transport" inputmode="numeric" autocomplete="off" value="80,000">
+        </div>
+        <div class="f">
+          <label for="other">생활용품·구독·기타 (원)</label>
+          <input type="text" id="other" inputmode="numeric" autocomplete="off" value="180,000">
+        </div>
+        <div class="f">
+          <label for="debt">저축·대출·보험 (원)</label>
+          <input type="text" id="debt" inputmode="numeric" autocomplete="off" value="200,000">
+        </div>
+      </div>
+      <p class="pnote">저축·대출·보험은 지출 비중 진단에서 빼고 따로 계산합니다(저축으로 봅니다).</p>
+    </div>
+
+    <!-- RESULT -->
+    <div class="card">
+      <h2>진단 결과</h2>
+      <p class="sub" id="outSub">월 실수령액 기준</p>
+
+      <div class="big accent" id="spendTotal">—</div>
+      <div class="sub" id="spendPct" style="margin:2px 0 12px">—</div>
+
+      <div class="bar" id="splitBar">
+        <i style="width:21%;background:#4f46e5" title="주거"></i>
+        <i style="width:16%;background:#0ea5e9" title="공과금·통신"></i>
+        <i style="width:16%;background:#f59e0b" title="식비"></i>
+        <i style="width:3%;background:#94a3b8" title="교통"></i>
+        <i style="width:6%;background:#cbd5e1" title="기타"></i>
+        <i style="width:7%;background:#0d9488" title="저축"></i>
+      </div>
+      <div class="legend">
+        <span><i class="dot" style="background:#4f46e5"></i>주거</span>
+        <span><i class="dot" style="background:#0ea5e9"></i>공과금·통신</span>
+        <span><i class="dot" style="background:#f59e0b"></i>식비</span>
+        <span><i class="dot" style="background:#94a3b8"></i>교통</span>
+        <span><i class="dot" style="background:#cbd5e1"></i>기타</span>
+        <span><i class="dot" style="background:#0d9488"></i>저축</span>
+      </div>
+
+      <table id="diagTable">
+        <thead><tr><th>항목</th><th class="r">금액</th><th class="r">비중</th><th class="r">권장</th><th class="r">비교</th></tr></thead>
+        <tbody>
+          <tr><td>주거비 (월세+관리비)</td><td class="r" id="vRent">—</td><td class="r" id="pRent">—</td><td class="r m">25~30%</td><td class="r"><div class="mini"><i id="mRent" style="width:0%;background:#4f46e5"></i></div></td></tr>
+          <tr><td>공과금·통신</td><td class="r" id="vUtil">—</td><td class="r" id="pUtil">—</td><td class="r m">8~15%</td><td class="r"><div class="mini"><i id="mUtil" style="width:0%;background:#0ea5e9"></i></div></td></tr>
+          <tr><td>식비</td><td class="r" id="vFood">—</td><td class="r" id="pFood">—</td><td class="r m">20~25%</td><td class="r"><div class="mini"><i id="mFood" style="width:0%;background:#f59e0b"></i></div></td></tr>
+          <tr><td>교통비</td><td class="r" id="vTrans">—</td><td class="r" id="pTrans">—</td><td class="r m">10% 이하</td><td class="r"><div class="mini"><i id="mTrans" style="width:0%;background:#94a3b8"></i></div></td></tr>
+          <tr><td>생활·구독·기타</td><td class="r" id="vOther">—</td><td class="r" id="pOther">—</td><td class="r m">10~15%</td><td class="r"><div class="mini"><i id="mOther" style="width:0%;background:#cbd5e1"></i></div></td></tr>
+          <tr class="total"><td>저축·대출·보험</td><td class="r" id="vDebt">—</td><td class="r" id="pDebt">—</td><td class="r m">20% 이상</td><td class="r"><div class="mini"><i id="mDebt" style="width:0%;background:#0d9488"></i></div></td></tr>
+        </tbody>
+      </table>
+
+      <div id="verdict"></div>
+      <p class="pnote">권장 비중은 1인 가구 기준 경험치입니다. 소득이 낮을수록 주거비 비중은 올라가는 게 정상이고, 절대 금액이 더 중요할 때도 있습니다.</p>
+    </div>
+  </div>
+
+  <!-- 체크리스트 -->
+  <div class="card" style="margin-top:16px">
+    <h2>계절별 절약 체크리스트</h2>
+    <p class="sub">지금 할 수 있는 것부터 체크해 보세요. 체크한 항목의 예상 절감액을 아래에 합쳐 드립니다.</p>
+
+    <div class="seasons">
+      <div class="season">
+        <h4>겨울 · 난방</h4>
+        <div class="tag">11월~3월, 난방비가 가장 크게 뛰는 구간</div>
+        <label class="chk"><input type="checkbox" data-save="12000"><span>문풍지·창문 단열로 외풍 막기</span><span class="save">-12,000</span></label>
+        <label class="chk"><input type="checkbox" data-save="9000"><span>실내 20℃ 유지, 외출 시 보일러 외출모드</span><span class="save">-9,000</span></label>
+        <label class="chk"><input type="checkbox" data-save="6000"><span>핫팩·온수매트로 국소 보온 (난방 대신)</span><span class="save">-6,000</span></label>
+        <label class="chk"><input type="checkbox" data-save="4000"><span>샤워 시간 줄이고 온수 사용량 줄이기</span><span class="save">-4,000</span></label>
+        <label class="chk"><input type="checkbox" data-save="5000"><span>가습기 대신 빨래 실내 건조 (체감온도 올리기)</span><span class="save">-5,000</span></label>
+      </div>
+      <div class="season">
+        <h4>여름 · 냉방</h4>
+        <div class="tag">6월~9월, 전기요금 누진 구간 주의</div>
+        <label class="chk"><input type="checkbox" data-save="11000"><span>에어컨 26℃ + 선풍기 함께 쓰기</span><span class="save">-11,000</span></label>
+        <label class="chk"><input type="checkbox" data-save="5000"><span>낮 시간 블라인드·커튼으로 직사광선 차단</span><span class="save">-5,000</span></label>
+        <label class="chk"><input type="checkbox" data-save="4000"><span>안 쓰는 대기전력 플러그 뽑기</span><span class="save">-4,000</span></label>
+        <label class="chk"><input type="checkbox" data-save="7000"><span>냉동실 정리로 냉장고 효율 올리기</span><span class="save">-7,000</span></label>
+        <label class="chk"><input type="checkbox" data-save="6000"><span>세탁·설거지를 아침·밤으로 옮기기</span><span class="save">-6,000</span></label>
+      </div>
+      <div class="season">
+        <h4>사계절 · 식비</h4>
+        <div class="tag">가장 크게 줄일 수 있는 항목</div>
+        <label class="chk"><input type="checkbox" data-save="25000"><span>주 1회 외식·배달 줄이기</span><span class="save">-25,000</span></label>
+        <label class="chk"><input type="checkbox" data-save="14000"><span>밀폐용기로 장본 재료 소분·보관 (폐기 줄이기)</span><span class="save">-14,000</span></label>
+        <label class="chk"><input type="checkbox" data-save="12000"><span>장보기 전 냉장고 확인, 장바구니 목록 고정</span><span class="save">-12,000</span></label>
+        <label class="chk"><input type="checkbox" data-save="18000"><span>통신 요금제·알뜰폰 점검</span><span class="save">-18,000</span></label>
+        <label class="chk"><input type="checkbox" data-save="9000"><span>안 쓰는 구독 1개 해지</span><span class="save">-9,000</span></label>
+      </div>
+    </div>
+
+    <div class="sum">
+      <div>
+        <div class="v" id="sumMonth">₩0</div>
+        <div style="font-size:11.5px;color:#a7f3d0" id="sumYear">1년이면 ₩0</div>
+      </div>
+      <div class="t" id="sumText">체크한 항목이 없습니다. 하나씩 눌러 보세요.</div>
+    </div>
+  </div>
+
+  <!-- 절약템 -->
+  <div class="card" style="margin-top:16px">
+    <h2>체크리스트에 바로 쓰는 절약템</h2>
+    <p class="sub">하루꿀템에서 실제로 소개한 생활용품 가운데, 위 체크리스트와 바로 연결되는 세 가지입니다.</p>
+
+    <div class="prods">
+      <div class="prod">
+        <span class="no">#07 겨울</span>
+        <span class="nm">하루온 군인핫팩 포켓용 대용량 160g (30개)</span>
+        <span class="ds">주머니에 하나면 20시간, 최고 70℃. 난방을 낮추는 대신 몸을 데우는 방식.</span>
+        <span class="pr">약 12,660원 (30개 기준)</span>
+        <a href="https://link.coupang.com/a/jxRpcmCE8G" target="_blank" rel="noopener nofollow sponsored">하루꿀템에서 보기 →</a>
+      </div>
+      <div class="prod">
+        <span class="no">#09 겨울</span>
+        <span class="nm">코멧 국내생산 사계절 우레탄 문풍지 3M (5개)</span>
+        <span class="ds">창틀·문틈에 붙이면 외풍 끝, 총 15m. 붙이는 데 10분, 한 겨울 내내 효과.</span>
+        <span class="pr">약 5,890원 (5개·15m)</span>
+        <a href="https://link.coupang.com/a/jxRsaTV2SO" target="_blank" rel="noopener nofollow sponsored">하루꿀템에서 보기 →</a>
+      </div>
+      <div class="prod">
+        <span class="no">#11 사계절</span>
+        <span class="nm">코멧 BPA FREE 밀폐용기 10조 세트</span>
+        <span class="ds">전자레인지·식세기 OK. 장본 재료를 소분하면 버리는 음식이 줄어듭니다.</span>
+        <span class="pr">약 22,990원 (10조)</span>
+        <a href="https://link.coupang.com/a/jxRwrmlEvQ" target="_blank" rel="noopener nofollow sponsored">하루꿀템에서 보기 →</a>
+      </div>
+    </div>
+
+    <div class="disc">
+      이 페이지의 일부 추천 링크는 쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 제공받을 수 있습니다.<br>
+      상품 가격·재고는 쿠팡에서 최종 확인해 주세요. 전체 목록은 <a href="https://harukkltem.github.io/harukkultem-site/" target="_blank" rel="noopener">하루꿀템</a>에서 볼 수 있습니다.
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta">
+    <h2>진단은 했으니, 이제 매달 기록만</h2>
+    <p>이 생활비를 매달 자동으로 집계해 주는 「2027 가계부 · 올인원 플래너」가 있습니다. 오프라인 앱 + 엑셀 + 5분 가이드, 구독 없음.</p>
+    <a href="https://leechi40.gumroad.com/l/2027-budget-planner?utm_source=living_cost&amp;utm_medium=cta&amp;utm_campaign=2027_newyear" target="_blank" rel="noopener">2027 가계부 올인원 플래너 — $7.99</a>
+    <a href="../" class="ghost">50/30/20 예산 계산기 →</a>
+    <a href="../salary/" class="ghost">연봉 실수령액 →</a>
+  </div>
+
+  <div class="explain">
+    <h3>주거비 30%가 왜 기준이 되나요</h3>
+    <p>월 소득의 30%를 넘는 주거비는 다른 지출을 압박합니다. 다만 소득이 낮을수록 절대 금액을 줄이기 어려워 비중이 올라가므로, "30%를 넘었다"보다 "남는 돈으로 3개월을 버틸 수 있는가"를 함께 보는 편이 좋습니다.</p>
+    <h3>식비는 어디까지가 적당한가요</h3>
+    <p>1인 가구 기준 20~25%가 흔합니다. 배달·외식이 주 3회를 넘으면 이 비중이 급격히 올라갑니다. 장보기와 외식을 나눠서 적으면 어디를 줄여야 하는지 보입니다.</p>
+    <h3>이 페이지가 뭘 저장하나요</h3>
+    <p>아무것도 저장하지 않습니다. 체크한 항목도 새로 고치면 초기화됩니다. 입력값은 서버로 전송되지 않습니다.</p>
+  </div>
+
+  <footer>
+    2027 자취·생활비 진단 · 무료<br>
+    이 페이지의 일부 추천 링크는 쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 제공받을 수 있습니다.
+  </footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  function $(id){ return document.getElementById(id); }
+  function digits(s){ return String(s).replace(/[^0-9]/g,''); }
+  function group(d){ return d ? d.replace(/\B(?=(\d{3})+(?!\d))/g, ',') : ''; }
+  function n(id){ var v = parseFloat(digits($(id).value)); return isFinite(v) && v > 0 ? Math.floor(v) : 0; }
+  function won(v){ return '₩' + Math.round(v).toLocaleString('ko-KR'); }
+  function pct(v){ return (Math.round(v*1000)/10) + '%'; }
+
+  var IDS = ['income','rent','maint','utility','phone','food','transport','other','debt'];
+
+  function compute(){
+    var income = n('income');
+    var rent = n('rent') + n('maint');
+    var util = n('utility') + n('phone');
+    var food = n('food');
+    var trans = n('transport');
+    var other = n('other');
+    var debt = n('debt');
+
+    var spend = rent + util + food + trans + other + debt;   // 총지출(저축 포함)
+    var pure = rent + util + food + trans + other;           // 소비 지출
+    var base = income > 0 ? income : spend;
+
+    $('outSub').textContent = income > 0 ? '월 실수령액 ' + won(income) + ' 기준' : '월 실수령액을 입력해 주세요';
+    $('spendTotal').textContent = income > 0 ? won(spend) : '—';
+    $('spendPct').textContent = income > 0
+      ? '소득의 ' + pct(spend / income) + ' · 소비 ' + won(pure) + ' + 저축 ' + won(debt)
+      : '';
+
+    var w = base > 0 ? base : 1;
+    var parts = [
+      ['#4f46e5', rent], ['#0ea5e9', util], ['#f59e0b', food],
+      ['#94a3b8', trans], ['#cbd5e1', other], ['#0d9488', debt]
+    ];
+    var bar = $('splitBar');
+    for (var i = 0; i < bar.children.length; i++) {
+      bar.children[i].style.width = (parts[i][1] / w * 100) + '%';
+    }
+
+    var rows = [
+      ['Rent', rent, 0.275], ['Util', util, 0.115], ['Food', food, 0.225],
+      ['Trans', trans, 0.10], ['Other', other, 0.125], ['Debt', debt, 0.20]
+    ];
+    rows.forEach(function (r) {
+      var key = r[0], val = r[1], target = r[2];
+      var share = base > 0 ? val / base : 0;
+      $('v' + key).textContent = income > 0 ? won(val) : '—';
+      $('p' + key).textContent = income > 0 ? pct(share) : '—';
+      var m = $('m' + key);
+      m.style.width = Math.min(100, share / (target * 2) * 100) + '%';
+      m.style.background = share > target * 1.25 ? '#ef4444' : share > target ? '#f59e0b' : '#0d9488';
+    });
+
+    // 진단 문구
+    var msg = '';
+    if (income <= 0) {
+      msg = '<div class="warn">월 실수령액을 입력하면 비중 진단이 나옵니다.</div>';
+    } else {
+      var rentShare = rent / income;
+      var saveShare = debt / income;
+      var foodShare = food / income;
+      if (rentShare > 0.30) {
+        msg += '<div class="warn"><b>주거비 ' + pct(rentShare) + '</b> — 소득의 30%를 넘습니다. 이사·재계약 시점에 월세 협상이나 관리비 항목 점검을 먼저 해 보세요.</div>';
+      } else if (rentShare > 0.25) {
+        msg += '<div class="mid"><b>주거비 ' + pct(rentShare) + '</b> — 주의 구간입니다. 30%를 넘지 않게 관리비·공과금을 함께 보세요.</div>';
+      } else if (rentShare > 0) {
+        msg += '<div class="ok"><b>주거비 ' + pct(rentShare) + '</b> — 안정 구간입니다. 남는 여력을 저축으로 옮기기 좋습니다.</div>';
+      }
+      if (foodShare > 0.25) {
+        msg += '<div class="mid"><b>식비 ' + pct(foodShare) + '</b> — 권장(20~25%)을 넘습니다. 배달·외식 횟수만 세어 봐도 절반은 줄일 수 있습니다.</div>';
+      }
+      if (saveShare >= 0.20) {
+        msg += '<div class="ok"><b>저축 ' + pct(saveShare) + '</b> — 20%를 넘겼습니다. 이 속도면 1년에 ' + won(debt * 12) + '이 모입니다.</div>';
+      } else if (saveShare > 0) {
+        msg += '<div class="mid"><b>저축 ' + pct(saveShare) + '</b> — 20%까지 ' + won(income * 0.2 - debt) + ' 남았습니다. 아래 체크리스트에서 먼저 채워 보세요.</div>';
+      } else {
+        msg += '<div class="warn"><b>저축 항목이 0원</b> — 지출을 먼저 정리해야 합니다. 체크리스트에서 월 3만 원부터 시작해 보세요.</div>';
+      }
+      if (spend > income) {
+        msg += '<div class="warn">지출 합계가 소득보다 <b>' + won(spend - income) + '</b> 많습니다. 적자 구조이니 고정비부터 손봐야 합니다.</div>';
+      }
+    }
+    $('verdict').innerHTML = msg;
+  }
+
+  // 체크리스트 합계
+  function sumChecks(){
+    var total = 0, cnt = 0;
+    document.querySelectorAll('.chk input[type=checkbox]').forEach(function (box) {
+      var lab = box.closest('.chk');
+      if (box.checked) {
+        total += parseInt(box.getAttribute('data-save'), 10) || 0;
+        cnt++;
+        lab.classList.add('on');
+      } else {
+        lab.classList.remove('on');
+      }
+    });
+    $('sumMonth').textContent = won(total);
+    $('sumYear').textContent = '1년이면 ' + won(total * 12);
+    var income = n('income');
+    $('sumText').textContent = cnt === 0
+      ? '체크한 항목이 없습니다. 하나씩 눌러 보세요.'
+      : cnt + '개 항목으로 월 ' + won(total) + '을 아낄 수 있습니다.' +
+        (income > 0 ? ' 소비 지출의 ' + pct(total / (income || 1)) + '입니다.' : '');
+  }
+
+  IDS.forEach(function (id) {
+    var el = $(id);
+    el.addEventListener('input', function () {
+      var pos = el.selectionStart, before = digits(el.value.slice(0, pos)).length;
+      el.value = group(digits(el.value));
+      var c = 0, i = 0;
+      if (before <= 0) { try { el.setSelectionRange(0, 0); } catch (e) {} }
+      else {
+        for (; i < el.value.length; i++) {
+          if (/[0-9]/.test(el.value.charAt(i))) { c++; if (c === before) { i++; break; } }
+        }
+        try { el.setSelectionRange(i, i); } catch (e) {}
+      }
+      compute(); sumChecks();
+    });
+    el.addEventListener('blur', function () { el.value = group(digits(el.value)); compute(); });
+  });
+
+  document.querySelectorAll('.chk input[type=checkbox]').forEach(function (box) {
+    box.addEventListener('change', sumChecks);
+  });
+
+  compute();
+  sumChecks();
+})();
+</script>
+</body>
+</html>

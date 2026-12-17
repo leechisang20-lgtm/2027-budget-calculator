@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>반복 업무 자동화 시간·ROI 계산기 · 2027</title>
+<meta name="description" content="주당 반복 업무 시간과 시급을 넣으면 연간 낭비되는 시간과 인건비, 자동화했을 때의 절감액·투자 회수 기간을 계산합니다. 한국어/English. 가입 없이 무료.">
+<meta property="og:title" content="반복 업무 자동화 시간·ROI 계산기">
+<meta property="og:description" content="반복 업무에 새는 시간과 돈을 숫자로 확인하고, 자동화 회수 기간까지 계산해 보세요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://leechisang20-lgtm.github.io/2027-budget-calculator/roi/">
+<meta property="og:site_name" content="2027 예산 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://leechisang20-lgtm.github.io/2027-budget-calculator/roi/">
+<style>
+  :root{
+    --bg:#f4f6f8; --card:#fff; --ink:#0f172a; --muted:#64748b; --line:#e2e8f0;
+    --brand:#0d9488; --brand-dk:#0f766e; --brand-soft:#ccfbf1;
+    --indigo:#4f46e5; --amber:#f59e0b; --danger:#ef4444;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Segoe UI",-apple-system,BlinkMacSystemFont,"Noto Sans KR",Roboto,sans-serif;
+    font-size:15px;line-height:1.55;-webkit-text-size-adjust:100%}
+  a{color:var(--brand-dk)}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 16px 60px}
+  header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+  header .in{max-width:1000px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .logo{width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg,var(--brand),#38bdf8);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px;text-decoration:none}
+  .name{font-weight:800;letter-spacing:-.02em;font-size:14px}
+  .spacer{flex:1}
+  .tools{display:flex;gap:4px;flex-wrap:wrap}
+  .tools a{font-size:12px;font-weight:700;color:var(--muted);text-decoration:none;padding:6px 9px;border-radius:8px;white-space:nowrap}
+  .tools a:hover{background:#f1f5f9;color:var(--ink)}
+  .tools a[aria-current="page"]{background:#ecfdf5;color:var(--brand-dk)}
+  .seg{display:inline-flex;background:#eef2f6;border-radius:10px;padding:3px;gap:2px}
+  .seg button{border:0;background:transparent;color:var(--muted);padding:5px 10px;border-radius:8px;font-weight:700;font-size:12px;cursor:pointer;font-family:inherit}
+  .seg button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(15,23,42,.12)}
+  h1{font-size:26px;line-height:1.28;letter-spacing:-.03em;margin:26px 0 8px}
+  .lede{color:var(--muted);margin:0 0 18px;font-size:14.5px;max-width:680px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;
+    box-shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px -18px rgba(15,23,42,.3)}
+  h2{font-size:15px;margin:0 0 4px;letter-spacing:-.02em}
+  .sub{font-size:12.5px;color:var(--muted);margin:0 0 14px}
+  label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin:0 0 4px}
+  .f{margin-bottom:12px}
+  input[type=text], input[type=number], select{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px;font-family:inherit;
+    font-variant-numeric:tabular-nums;background:#fff;color:var(--ink);min-height:40px}
+  input:focus,select:focus{outline:2px solid var(--brand-soft);border-color:var(--brand)}
+  input[type=range]{width:100%;accent-color:var(--brand)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+  .big{font-size:30px;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums;word-break:break-all;line-height:1.15}
+  .big.accent{color:var(--brand-dk)}
+  .kpi{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+  .kpi .k{font-size:12px;font-weight:800;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+  .kpi .v{font-size:19px;font-weight:800;letter-spacing:-.03em;margin-top:3px;font-variant-numeric:tabular-nums}
+  .kpi .n{font-size:11.5px;color:var(--muted);margin-top:2px}
+  .kpi.waste{border-left:5px solid var(--danger)}
+  .kpi.save{border-left:5px solid var(--brand)}
+  .kpi.time{border-left:5px solid #0ea5e9}
+  .hbar{display:flex;height:26px;border-radius:8px;overflow:hidden;background:#eef2f6;margin:12px 0 6px}
+  .hbar i{display:block;height:100%}
+  .hbar .lbl{font-size:10.5px;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}
+  .legend{display:flex;gap:12px;font-size:11px;color:var(--muted);font-weight:700;flex-wrap:wrap;margin-bottom:4px}
+  .legend span{display:inline-flex;align-items:center;gap:5px}
+  .dot{width:9px;height:9px;border-radius:3px;display:inline-block}
+  .months{display:flex;align-items:flex-end;gap:5px;height:130px;margin-top:14px}
+  .months .c{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:5px}
+  .months .b{width:100%;max-width:26px;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#2dd4bf,var(--brand));min-height:2px}
+  .months .b.neg{background:linear-gradient(180deg,#fca5a5,#ef4444)}
+  .months .l{font-size:9.5px;color:var(--muted);font-weight:700}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:10px}
+  th{text-align:left;color:var(--muted);font-size:11px;border-bottom:1px solid var(--line);padding:6px 4px;font-weight:700}
+  td{padding:6px 4px;border-bottom:1px solid #f1f5f9;font-variant-numeric:tabular-nums}
+  td.r,th.r{text-align:right}
+  td.m{color:var(--muted);font-size:11.5px}
+  tr.total td{font-weight:800;border-top:2px solid var(--line);border-bottom:0}
+  .warn{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:12px;padding:11px 13px;font-size:13px;margin-top:8px}
+  .ok{background:#f0fdfa;border:1px solid #99f6e4;color:#115e59;border-radius:12px;padding:11px 13px;font-size:13px;margin-top:8px}
+  .rec{margin-top:12px;background:#eef2ff;border:1px solid #c7d2fe;color:#312e81;border-radius:12px;padding:12px 14px;font-size:13px}
+  .rec b{color:#1e1b4b}
+  .cta{margin-top:20px;background:linear-gradient(140deg,#0f766e,#0d9488);color:#fff;border-radius:18px;padding:22px}
+  .cta h2{color:#fff;font-size:17px}
+  .cta p{color:#d7fbf3;font-size:13.5px;margin:6px 0 14px}
+  .cta a{display:inline-flex;align-items:center;gap:6px;background:#fff;color:#0f766e;font-weight:800;text-decoration:none;
+    padding:11px 16px;border-radius:10px;font-size:13.5px;margin-right:8px;margin-bottom:6px}
+  .cta .ghost{background:transparent;border:1px solid rgba(255,255,255,.5);color:#fff}
+  .cta .price{display:block;font-size:12.5px;color:#d7fbf3;margin:0 0 12px}
+  .explain{margin-top:18px;font-size:13.5px;color:#334155}
+  .explain h3{font-size:14px;margin:16px 0 6px}
+  .explain ul{padding-left:18px;margin:6px 0}
+  .explain li{margin-bottom:5px}
+  footer{margin-top:30px;text-align:center;color:var(--muted);font-size:11.5px;line-height:1.8}
+  .pnote{font-size:11.5px;color:var(--muted);margin:10px 0 0}
+  html[lang="en"] body{font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,"Noto Sans",sans-serif}
+  @media (max-width:820px){
+    .grid{grid-template-columns:1fr}
+    h1{font-size:22px}
+    .row3{grid-template-columns:1fr 1fr}
+    .tools{width:100%}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="in">
+    <a class="logo" href="../">27</a>
+    <span class="name" data-i18n="brand">2027 예산 계산기</span>
+    <span class="spacer"></span>
+    <div class="seg" id="langSeg">
+      <button data-lang="ko" aria-pressed="true">KO</button>
+      <button data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+  <div class="in" style="padding-top:0">
+    <nav class="tools">
+      <a href="../" data-i18n="navHome">50/30/20 계산기</a>
+      <a href="../salary/" data-i18n="navSalary">연봉 실수령액</a>
+      <a href="./" aria-current="page" data-i18n="navRoi">업무 자동화 ROI</a>
+      <a href="../living-cost/" data-i18n="navLiving">생활비 진단</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <h1 data-i18n="h1">반복 업무에 쓰는 시간, 돈으로 얼마일까</h1>
+  <p class="lede" data-i18n="lede">매주 되풀이하는 일에 드는 시간과 인건비를 계산하고, 자동화했을 때 줄어드는 몫과 투자 회수 기간을 보여 줍니다. 가입 없이, 무료입니다.</p>
+
+  <div class="grid">
+    <!-- INPUTS -->
+    <div class="card">
+      <h2 data-i18n="inTitle">내 반복 업무</h2>
+      <p class="sub" data-i18n="inSub">"매주 하는데 매번 똑같은 일"을 떠올려 보세요.</p>
+
+      <div class="f">
+        <label for="hours" data-i18n="lHours">주당 반복 업무 시간</label>
+        <input type="text" id="hours" inputmode="decimal" autocomplete="off" value="6">
+      </div>
+
+      <div class="f">
+        <label data-i18n="lPayMode">인건비 기준</label>
+        <div class="seg" id="modeSeg" style="width:100%;display:flex">
+          <button data-mode="hourly" aria-pressed="true" style="flex:1" data-i18n="modeHourly">시급으로</button>
+          <button data-mode="annual" aria-pressed="false" style="flex:1" data-i18n="modeAnnual">연봉으로</button>
+        </div>
+      </div>
+
+      <div class="f">
+        <label for="rate" id="rateLabel" data-i18n="lHourly">시급</label>
+        <input type="text" id="rate" inputmode="numeric" autocomplete="off" value="25,000">
+      </div>
+
+      <div class="f">
+        <label for="task" data-i18n="lTask">작업 종류</label>
+        <select id="task">
+          <option value="lead" data-i18n="taskLead">리드·문의 응대</option>
+          <option value="invoice" data-i18n="taskInvoice">견적·청구서 입력</option>
+          <option value="content" data-i18n="taskContent">콘텐츠 작성</option>
+          <option value="sheet" data-i18n="taskSheet">스프레드시트 정리</option>
+          <option value="report" data-i18n="taskReport">보고서·회의록</option>
+          <option value="booking" data-i18n="taskBooking">예약·일정 조율</option>
+          <option value="other" data-i18n="taskOther">기타</option>
+        </select>
+      </div>
+
+      <div class="f">
+        <label for="autoRate"><span data-i18n="lAuto">자동화로 줄어드는 비율</span> — <b id="autoPct">65%</b></label>
+        <input type="range" id="autoRate" min="10" max="95" step="5" value="65" data-default-ko="65" data-default-en="65">
+      </div>
+
+      <div class="row3">
+        <div class="f">
+          <label for="weeks" data-i18n="lWeeks">연간 근무 주</label>
+          <input type="text" id="weeks" inputmode="numeric" autocomplete="off" value="48">
+        </div>
+        <div class="f">
+          <label for="toolCost" data-i18n="lTool">도구 월 비용</label>
+          <input type="text" id="toolCost" inputmode="numeric" autocomplete="off" value="30,000">
+        </div>
+        <div class="f">
+          <label for="setup" data-i18n="lSetup">구축 시간 (1회)</label>
+          <input type="text" id="setup" inputmode="decimal" autocomplete="off" value="8">
+        </div>
+      </div>
+      <p class="pnote" data-i18n="inNote">도구 월 비용은 n8n·Make·ChatGPT 같은 구독료입니다. 직접 만들면 0원으로 두세요.</p>
+    </div>
+
+    <!-- RESULT -->
+    <div class="card">
+      <h2 data-i18n="outTitle">결과</h2>
+      <p class="sub" id="outSub">—</p>
+
+      <div class="big accent" id="netYear">—</div>
+      <div class="sub" id="netYearSub" style="margin:2px 0 12px">—</div>
+
+      <div class="kpi waste">
+        <div class="k"><span data-i18n="kTime">연간 반복 업무 시간</span><span id="kTimePct"></span></div>
+        <div class="v" id="kTime">—</div>
+        <div class="n" id="kTimeNote">—</div>
+      </div>
+      <div class="kpi time">
+        <div class="k"><span data-i18n="kCost">연간 인건비</span></div>
+        <div class="v" id="kCost">—</div>
+        <div class="n" id="kCostNote">—</div>
+      </div>
+      <div class="kpi save">
+        <div class="k"><span data-i18n="kSaved">자동화로 남는 돈 (연)</span></div>
+        <div class="v" id="kSaved">—</div>
+        <div class="n" id="kSavedNote">—</div>
+      </div>
+
+      <div class="legend" style="margin-top:14px">
+        <span><i class="dot" style="background:#0d9488"></i><span data-i18n="lgKeep">남는 반복 업무</span></span>
+        <span><i class="dot" style="background:#94a3b8"></i><span data-i18n="lgAuto">자동화로 사라지는 시간</span></span>
+      </div>
+      <div class="hbar" id="timeBar">
+        <i id="barAfter" style="width:35%;background:#0d9488"></i>
+        <i id="barAuto" style="width:65%;background:#94a3b8" class="lbl"></i>
+      </div>
+      <p class="pnote" id="barNote">—</p>
+
+      <div class="rec" id="rec">—</div>
+
+      <table style="margin-top:14px">
+        <tbody>
+          <tr><td data-i18n="rSetup">구축 비용 (1회)</td><td class="r" id="rSetup">—</td></tr>
+          <tr><td data-i18n="rTool">도구 비용 (연)</td><td class="r" id="rTool">—</td></tr>
+          <tr><td data-i18n="rGrossSave">절감액 (연, 도구 비용 전)</td><td class="r" id="rGrossSave">—</td></tr>
+          <tr class="total"><td data-i18n="rNet">첫해 순 절감액</td><td class="r" id="rNet">—</td></tr>
+          <tr><td data-i18n="rPayback">투자 회수 기간</td><td class="r" id="rPayback">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 12개월 누적 -->
+  <div class="card" style="margin-top:16px">
+    <h2 data-i18n="chTitle">12개월 누적 순 절감액</h2>
+    <p class="sub" id="chSub">—</p>
+    <div class="months" id="months"></div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta">
+    <h2 data-i18n="ctaTitle">자동화, 어디서부터 시작할지 막막하다면</h2>
+    <p data-i18n="ctaBody">현실에서 바로 쓰는 자동화 설계도 3종(n8n·Make 두 가지 버전)과 프롬프트 26개를 묶은 팩이 있습니다. 위험한 답장이 혼자 나가지 않도록 승인 단계가 들어 있습니다.</p>
+    <span class="price" data-i18n="ctaPrice">얼리버드 12/31까지 — Complete $24 (정가 $29) · Pro $34 (정가 $39)</span>
+    <a href="https://leechi40.gumroad.com/l/ai-automation-pack?utm_source=roi_calc&amp;utm_medium=cta&amp;utm_campaign=earlybird" target="_blank" rel="noopener" data-i18n="ctaBuy">AI 업무 자동화 실전 팩 보기 →</a>
+    <a href="https://www.fiverr.com/s/AGYkjo3?utm_source=roi_calc&amp;utm_medium=cta" target="_blank" rel="noopener" class="ghost" data-i18n="ctaFiverr">Fiverr 1:1 맞춤 자동화 ($90~) →</a>
+  </div>
+  <div class="card" style="margin-top:12px;border-color:#99f6e4;background:#f0fdfa">
+    <h2 style="color:#115e59" data-i18n="auditTitle">무료 30분 자동화 진단</h2>
+    <p class="sub" style="margin-bottom:8px;color:#115e59" data-i18n="auditBody">내 업무 흐름을 보여 주면 어디를 자동화할 수 있는지, 어떤 도구가 맞는지 30분 동안 같이 정리해 드립니다. Fiverr 메시지로 신청하시면 됩니다.</p>
+    <a href="https://www.fiverr.com/s/AGYkjo3?utm_source=roi_calc&amp;utm_medium=audit" target="_blank" rel="noopener"
+       style="display:inline-block;background:#0d9488;color:#fff;font-weight:800;text-decoration:none;padding:10px 15px;border-radius:10px;font-size:13.5px" data-i18n="auditBtn">Fiverr에서 무료 진단 신청 →</a>
+    <p class="pnote" data-i18n="auditNote">진단은 무료이고, 맞춤 제작은 $90~$250입니다.</p>
+  </div>
+
+  <div class="explain">
+    <h3 data-i18n="exTitle">계산 방식</h3>
+    <ul>
+      <li data-i18n="ex1">연간 반복 업무 시간 = 주당 시간 × 연간 근무 주</li>
+      <li data-i18n="ex2">연간 인건비 = 연간 시간 × 시급 (연봉 모드에서는 연봉 ÷ 2,080시간으로 시급 환산)</li>
+      <li data-i18n="ex3">절감액 = 연간 인건비 × 자동화율 − 도구 비용(연) − 구축 비용(첫해만)</li>
+      <li data-i18n="ex4">투자 회수 기간 = (구축 비용 + 도구 월 비용) ÷ 월 순 절감액</li>
+    </ul>
+    <h3 data-i18n="exTitle2">숫자를 넣을 때 주의할 점</h3>
+    <p data-i18n="ex4body">자동화율은 실제로 100%가 되지 않습니다. 검토와 예외 처리에 시간이 남기 때문입니다. 처음에는 50~60%로 잡고, 검토 단계가 줄면 올려 보세요. 인건비는 "그 시간에 다른 일을 했을 때의 가치"이므로, 매출이 직접 늘지 않는 업무라면 시급을 낮게 잡는 편이 현실적입니다.</p>
+    <h3 data-i18n="exTitle3">이 계산기가 뭘 저장하나요?</h3>
+    <p data-i18n="ex4body2">아무것도 저장하지 않습니다. 입력값은 브라우저 안에서만 계산되고 페이지를 닫으면 사라집니다.</p>
+  </div>
+
+  <footer>
+    <span data-i18n="footA">반복 업무 자동화 시간·ROI 계산기 · 무료</span><br>
+    <span data-i18n="footB">입력값은 서버로 전송되지 않습니다.</span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var I18N = {
+    ko: {
+      brand:'2027 예산 계산기', navHome:'50/30/20 계산기', navSalary:'연봉 실수령액', navRoi:'업무 자동화 ROI', navLiving:'생활비 진단',
+      h1:'반복 업무에 쓰는 시간, 돈으로 얼마일까',
+      lede:'매주 되풀이하는 일에 드는 시간과 인건비를 계산하고, 자동화했을 때 줄어드는 몫과 투자 회수 기간을 보여 줍니다. 가입 없이, 무료입니다.',
+      inTitle:'내 반복 업무', inSub:'"매주 하는데 매번 똑같은 일"을 떠올려 보세요.',
+      lHours:'주당 반복 업무 시간', lPayMode:'인건비 기준', modeHourly:'시급으로', modeAnnual:'연봉으로',
+      lHourly:'시급', lAnnual:'연봉', lTask:'작업 종류',
+      taskLead:'리드·문의 응대', taskInvoice:'견적·청구서 입력', taskContent:'콘텐츠 작성', taskSheet:'스프레드시트 정리',
+      taskReport:'보고서·회의록', taskBooking:'예약·일정 조율', taskOther:'기타',
+      lAuto:'자동화로 줄어드는 비율', lWeeks:'연간 근무 주', lTool:'도구 월 비용', lSetup:'구축 시간 (1회)',
+      inNote:'도구 월 비용은 n8n·Make·ChatGPT 같은 구독료입니다. 직접 만들면 0원으로 두세요.',
+      outTitle:'결과', kTime:'연간 반복 업무 시간', kCost:'연간 인건비', kSaved:'자동화로 남는 돈 (연)',
+      lgKeep:'남는 반복 업무', lgAuto:'자동화로 사라지는 시간',
+      rSetup:'구축 비용 (1회)', rTool:'도구 비용 (연)', rGrossSave:'절감액 (연, 도구 비용 전)', rNet:'첫해 순 절감액', rPayback:'투자 회수 기간',
+      chTitle:'12개월 누적 순 절감액', chSub:'구축 비용을 첫 달에 반영한 누적 금액입니다.',
+      ctaTitle:'자동화, 어디서부터 시작할지 막막하다면',
+      ctaBody:'현실에서 바로 쓰는 자동화 설계도 3종(n8n·Make 두 가지 버전)과 프롬프트 26개를 묶은 팩이 있습니다. 위험한 답장이 혼자 나가지 않도록 승인 단계가 들어 있습니다.',
+      ctaPrice:'얼리버드 12/31까지 — Complete $24 (정가 $29) · Pro $34 (정가 $39)',
+      ctaBuy:'AI 업무 자동화 실전 팩 보기 →', ctaFiverr:'Fiverr 1:1 맞춤 자동화 ($90~) →',
+      auditTitle:'무료 30분 자동화 진단',
+      auditBody:'내 업무 흐름을 보여 주면 어디를 자동화할 수 있는지, 어떤 도구가 맞는지 30분 동안 같이 정리해 드립니다. Fiverr 메시지로 신청하시면 됩니다.',
+      auditBtn:'Fiverr에서 무료 진단 신청 →', auditNote:'진단은 무료이고, 맞춤 제작은 $90~$250입니다.',
+      exTitle:'계산 방식',
+      ex1:'연간 반복 업무 시간 = 주당 시간 × 연간 근무 주',
+      ex2:'연간 인건비 = 연간 시간 × 시급 (연봉 모드에서는 연봉 ÷ 2,080시간으로 시급 환산)',
+      ex3:'절감액 = 연간 인건비 × 자동화율 − 도구 비용(연) − 구축 비용(첫해만)',
+      ex4:'투자 회수 기간 = (구축 비용 + 도구 월 비용) ÷ 월 순 절감액',
+      exTitle2:'숫자를 넣을 때 주의할 점',
+      ex4body:'자동화율은 실제로 100%가 되지 않습니다. 검토와 예외 처리에 시간이 남기 때문입니다. 처음에는 50~60%로 잡고, 검토 단계가 줄면 올려 보세요. 인건비는 "그 시간에 다른 일을 했을 때의 가치"이므로, 매출이 직접 늘지 않는 업무라면 시급을 낮게 잡는 편이 현실적입니다.',
+      exTitle3:'이 계산기가 뭘 저장하나요?', ex4body2:'아무것도 저장하지 않습니다. 입력값은 브라우저 안에서만 계산되고 페이지를 닫으면 사라집니다.',
+      footA:'반복 업무 자동화 시간·ROI 계산기 · 무료', footB:'입력값은 서버로 전송되지 않습니다.',
+      outSub:'주 {h}시간 × {w}주 · 시급 {r}',
+      unitHour:'시간', unitHours:'시간', unitMonth:'개월', unitDay:'일', unitWeek:'주',
+      kTimePct:'전체 근무의 {p}%', kTimeNote:'주 {h}시간 · 1년이면 근무 {d}일치입니다.',
+      kCostNote:'시급 {r} 기준. 같은 시간을 다른 일에 썼다면의 값입니다.',
+      kSavedNote:'연간 인건비의 {p}% · 자동화 후 남는 시간 주 {h}시간',
+      barNote:'자동화하면 주 {a}시간이 남고 {b}시간이 사라집니다.',
+      netYearSub:'첫해 순 절감액 (구축·도구 비용 차감 후)',
+      rec:{lead:'리드·문의 응대는 분류와 초안 작성이 반복입니다. AI가 분류하고 답장 초안을 만들되, 확신이 낮거나 컴플레인·환불 요청은 사람이 승인하는 구조가 안전합니다.',
+           invoice:'청구서·영수증은 OCR과 표 입력이 핵심입니다. 금액·거래처가 불확실한 건은 조용히 장부에 넣지 말고 검토 탭으로 보내는 규칙을 두세요.',
+           content:'콘텐츠는 주제 하나에서 훅·스크립트·캡션을 뽑는 방식이 효율적입니다. 초안까지 자동, 최종 선택은 사람이 합니다.',
+           sheet:'스프레드시트 정리는 정해진 규칙(중복 제거·형식 통일·월별 집계)이면 대부분 자동화됩니다. 예외 행만 사람이 보면 됩니다.',
+           report:'회의록·보고서는 녹음 전사 → 요약 → 할 일 추출 순서로 묶으면 30분이 5분이 됩니다.',
+           booking:'예약·일정 조율은 캘린더 연동과 템플릿 답장으로 대부분 해결됩니다. 취소·변경만 사람이 확인하세요.',
+           other:'반복되는 순서가 있다면 자동화 후보입니다. "입력 → 판단 → 출력"으로 나눠 보고, 판단이 필요한 곳에만 사람을 남기세요.'},
+      recHead:'이 작업에는 이렇게',
+      noInput:'주당 반복 업무 시간을 입력해 주세요.'
+    },
+    en: {
+      brand:'2027 Budget Calculator', navHome:'50/30/20 calculator', navSalary:'Take-home pay', navRoi:'Automation ROI', navLiving:'Living cost check',
+      h1:'What is your repetitive work actually costing you?',
+      lede:'Enter the hours you repeat every week and your rate. You get the yearly hours and labour cost, what automation gives back, and how fast it pays for itself. Free, no sign-up.',
+      inTitle:'Your repetitive work', inSub:'Think of the task you redo every week, the same way each time.',
+      lHours:'Repetitive hours per week', lPayMode:'Cost basis', modeHourly:'Hourly rate', modeAnnual:'Annual salary',
+      lHourly:'Hourly rate', lAnnual:'Annual salary', lTask:'Type of work',
+      taskLead:'Leads & enquiries', taskInvoice:'Quotes & invoices', taskContent:'Content writing', taskSheet:'Spreadsheet cleanup',
+      taskReport:'Reports & minutes', taskBooking:'Scheduling', taskOther:'Something else',
+      lAuto:'Share automation removes', lWeeks:'Working weeks per year', lTool:'Tool cost per month', lSetup:'Setup time (one-off)',
+      inNote:'Tool cost is the monthly subscription for n8n, Make, ChatGPT and so on. Built by hand? Leave it at 0.',
+      outTitle:'Result', kTime:'Repetitive hours a year', kCost:'Labour cost a year', kSaved:'Value freed a year',
+      lgKeep:'Repetitive work left', lgAuto:'Removed by automation',
+      rSetup:'Setup cost (one-off)', rTool:'Tool cost (year)', rGrossSave:'Gross saving (year)', rNet:'Net saving, first year', rPayback:'Payback period',
+      chTitle:'Cumulative net saving, 12 months', chSub:'Setup cost counted in the first month.',
+      ctaTitle:'Not sure where automation starts?',
+      ctaBody:'A pack with 3 real automations (built twice, for n8n and Make) and 26 prompts. Nothing risky sends itself: replies that are uncertain, complaints and refunds wait for your approval.',
+      ctaPrice:'Early bird until Dec 31 — Complete $24 (reg. $29) · Pro $34 (reg. $39)',
+      ctaBuy:'See the AI Automation Pack →', ctaFiverr:'1:1 custom automation on Fiverr ($90+) →',
+      auditTitle:'Free 30-minute workflow audit',
+      auditBody:'Show me how your work flows and we will go through what can be automated and which tool fits, in 30 minutes. Ask through Fiverr messages.',
+      auditBtn:'Request the free audit on Fiverr →', auditNote:'The audit is free; custom builds run $90–$250.',
+      exTitle:'How it is calculated',
+      ex1:'Yearly hours = weekly hours × working weeks',
+      ex2:'Yearly labour cost = yearly hours × rate (annual mode divides salary by 2,080 hours)',
+      ex3:'Saving = labour cost × automation share − tool cost (year) − setup cost (first year only)',
+      ex4:'Payback = (setup cost + monthly tool cost) ÷ monthly net saving',
+      exTitle2:'Two things to keep in mind',
+      ex4body:'Automation rarely reaches 100%: review and exceptions still take time. Start at 50–60% and raise it as the checking shrinks. The labour cost is the value of that time elsewhere, so for work that does not directly earn revenue, a lower rate is more honest.',
+      exTitle3:'Does this save my data?', ex4body2:'No. Everything is calculated in your browser and nothing is sent anywhere. Close the page and it is gone.',
+      footA:'Repetitive work & automation ROI calculator · free', footB:'Nothing you type leaves your browser.',
+      outSub:'{h} h/week × {w} weeks · rate {r}',
+      unitHour:'h', unitHours:'h', unitMonth:'months', unitDay:'days', unitWeek:'weeks',
+      kTimePct:'{p}% of your working time', kTimeNote:'{h} h a week — {d} working days a year.',
+      kCostNote:'At {r} an hour, i.e. what those hours would be worth elsewhere.',
+      kSavedNote:'{p}% of the labour cost · {h} h a week still left on repeat',
+      barNote:'Automation leaves {a} h a week and removes {b} h.',
+      netYearSub:'Net saving in the first year, after setup and tools',
+      rec:{lead:'Lead replies are mostly classification plus a draft. Let AI classify and draft, and keep a human approval step for low-confidence, complaint and refund cases.',
+           invoice:'Invoices and receipts come down to OCR plus table entry. Route unclear vendors or amounts to a review tab instead of booking them silently.',
+           content:'Content works best as one topic in, hooks and script out. Automate the draft; keep the final pick human.',
+           sheet:'Spreadsheet cleanup follows fixed rules (dedupe, normalise, monthly totals), so most of it automates. Only exceptions need eyes.',
+           report:'Minutes and reports chain nicely: transcribe, summarise, extract actions. Thirty minutes becomes five.',
+           booking:'Scheduling is mostly calendar links and template replies. Keep cancellations and changes with a human.',
+           other:'If it has a repeating order, it is a candidate. Split it into input, judgement and output, and keep people only where judgement lives.'},
+      recHead:'For this kind of work',
+      noInput:'Enter your repetitive hours per week.'
+    }
+  };
+
+  var state = { lang:'ko', mode:'hourly' };
+  var FX = 1380;
+
+  function $(id){ return document.getElementById(id); }
+  function t(k, v){
+    var s = (I18N[state.lang][k] !== undefined ? I18N[state.lang][k] : I18N.ko[k]) || k;
+    if (v) Object.keys(v).forEach(function(key){ s = s.split('{'+key+'}').join(String(v[key])); });
+    return s;
+  }
+  function digits(s){ return String(s).replace(/[^0-9]/g,''); }
+  function group(d){ return d ? d.replace(/\B(?=(\d{3})+(?!\d))/g, ',') : ''; }
+  function numVal(id){
+    var v = parseFloat(String($(id).value).replace(/[^0-9.]/g,''));
+    return isFinite(v) && v >= 0 ? v : 0;
+  }
+  function money(v){
+    if (state.lang === 'en') return '$' + Math.round(v).toLocaleString('en-US');
+    return '₩' + Math.round(v).toLocaleString('ko-KR');
+  }
+  function moneyShort(v){
+    if (state.lang === 'en') return '$' + Math.round(v).toLocaleString('en-US');
+    var a = Math.abs(v);
+    if (a >= 100000000) return '₩' + (v/100000000).toFixed(2) + '억';
+    if (a >= 10000) return '₩' + Math.round(v/10000).toLocaleString('ko-KR') + '만';
+    return '₩' + Math.round(v).toLocaleString('ko-KR');
+  }
+  function hours(v){
+    var r = Math.round(v*10)/10;
+    return r.toLocaleString(state.lang==='en'?'en-US':'ko-KR') + ' ' + (state.lang==='en' ? 'h' : '시간');
+  }
+
+  // 시급 ↔ 연봉 (연 2,080시간 기준)
+  function hourlyRate(){
+    if (state.mode === 'hourly') return numVal('rate');
+    return numVal('rate') / 2080;
+  }
+
+  function applyLang(){
+    document.documentElement.lang = state.lang;
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var key = el.getAttribute('data-i18n');
+      // <option> 안의 문구는 textContent로 바꿔도 안전
+      if (I18N[state.lang][key] !== undefined) el.textContent = I18N[state.lang][key];
+    });
+    document.title = state.lang === 'en'
+      ? 'Repetitive Work & Automation ROI Calculator · 2027'
+      : '반복 업무 자동화 시간·ROI 계산기 · 2027';
+    $('langSeg').querySelectorAll('button').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === state.lang));
+    });
+    $('rateLabel').textContent = state.mode === 'hourly' ? t('lHourly') : t('lAnnual');
+    $('modeSeg').querySelectorAll('button').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-mode') === state.mode));
+    });
+  }
+
+  function compute(){
+    var rate = hourlyRate();
+    var weeks = Math.max(1, Math.min(52, numVal('weeks') || 48));
+    var weekly = numVal('hours');
+    var autoPct = parseInt($('autoRate').value, 10) / 100;
+    var toolMonthly = numVal('toolCost');
+    var setupHours = numVal('setup');
+    var setupCost = setupHours * rate;
+
+    var yearHours = weekly * weeks;
+    var autoHours = yearHours * autoPct;
+    var leftHours = yearHours - autoHours;
+    var labour = yearHours * rate;
+    var savedGross = autoHours * rate;
+    var toolYear = toolMonthly * 12;
+    var netFirst = savedGross - toolYear - setupCost;
+    var monthNet = savedGross/12 - toolMonthly;
+    var payback = monthNet > 0 ? (setupCost + toolMonthly) / monthNet : Infinity;
+
+    $('autoPct').textContent = Math.round(autoPct*100) + '%';
+    $('outSub').textContent = weekly > 0
+      ? t('outSub', { h: weekly, w: weeks, r: money(rate) })
+      : t('noInput');
+
+    if (weekly <= 0) {
+      ['netYear','kTime','kCost','kSaved','rSetup','rTool','rGrossSave','rNet','rPayback'].forEach(function(id){ $(id).textContent = '—'; });
+      $('kTimeNote').textContent = '—'; $('kCostNote').textContent = '—'; $('kSavedNote').textContent = '—';
+      $('kTimePct').textContent = ''; $('barNote').textContent = '—';
+      $('netYearSub').textContent = t('netYearSub');
+      $('rec').textContent = t('noInput');
+      $('months').innerHTML = '';
+      $('barAfter').style.width = '100%'; $('barAuto').style.width = '0%';
+      return;
+    }
+
+    $('netYear').textContent = money(netFirst);
+    $('netYearSub').textContent = t('netYearSub');
+
+    $('kTime').textContent = hours(yearHours);
+    $('kTimePct').textContent = t('kTimePct', { p: Math.round(yearHours / 2080 * 100) });
+    $('kTimeNote').textContent = t('kTimeNote', { h: Math.round(weekly*10)/10, d: Math.round(yearHours/8) });
+
+    $('kCost').textContent = money(labour);
+    $('kCostNote').textContent = t('kCostNote', { r: money(rate) });
+
+    $('kSaved').textContent = money(savedGross);
+    $('kSavedNote').textContent = t('kSavedNote', { p: Math.round(autoPct*100), h: Math.round(leftHours/weeks*10)/10 });
+
+    var total = yearHours || 1;
+    $('barAfter').style.width = (leftHours/total*100) + '%';
+    $('barAuto').style.width = (autoHours/total*100) + '%';
+    $('barAuto').textContent = Math.round(autoPct*100) >= 30 ? Math.round(autoPct*100) + '%' : '';
+    $('barNote').textContent = t('barNote', { a: Math.round(leftHours/weeks*10)/10, b: Math.round(autoHours/weeks*10)/10 });
+
+    $('rSetup').textContent = money(setupCost);
+    $('rTool').textContent = money(toolYear);
+    $('rGrossSave').textContent = money(savedGross);
+    $('rNet').textContent = money(netFirst);
+    $('rPayback').textContent = !isFinite(payback) ? '—' : (payback < 1 ? '< 1 ' + t('unitMonth') : (Math.round(payback*10)/10) + ' ' + t('unitMonth'));
+
+    var recKey = $('task').value;
+    var recText = I18N[state.lang].rec[recKey] || I18N[state.lang].rec.other;
+    $('rec').innerHTML = '<b>' + t('recHead') + '</b> — ' + recText;
+
+    // 12개월 누적
+    var series = [];
+    for (var m = 1; m <= 12; m++) {
+      series.push(savedGross/12*m - toolMonthly*m - setupCost);
+    }
+    var maxAbs = Math.max.apply(null, series.map(function(v){ return Math.abs(v); }).concat([1]));
+    var html = '';
+    for (var i = 0; i < 12; i++) {
+      var v = series[i];
+      var hpx = Math.max(2, Math.abs(v)/maxAbs*100);
+      html += '<div class="c" title="' + money(v) + '"><div class="b' + (v<0?' neg':'') + '" style="height:' + hpx + '%"></div><div class="l">' + (i+1) + '</div></div>';
+    }
+    $('months').innerHTML = html;
+    $('chSub').textContent = t('chSub') + ' (12' + (state.lang==='en'?' mo':'개월') + ': ' + money(series[11]) + ')';
+  }
+
+  // 입력 배선
+  ['rate','toolCost','weeks'].forEach(function(id){
+    var el = $(id);
+    el.addEventListener('input', function(){
+      if (id !== 'weeks') {
+        var pos = el.selectionStart, before = digits(el.value.slice(0,pos)).length;
+        el.value = group(digits(el.value));
+        var c=0, i=0;
+        if (before <= 0) { try{ el.setSelectionRange(0,0); }catch(e){} }
+        else {
+          for (; i < el.value.length; i++) { if (/[0-9]/.test(el.value.charAt(i))) { c++; if (c===before) { i++; break; } } }
+          try{ el.setSelectionRange(i,i); }catch(e){}
+        }
+      }
+      compute();
+    });
+    el.addEventListener('blur', function(){ if (id !== 'weeks') { el.value = group(digits(el.value)); } compute(); });
+  });
+  ['hours','setup'].forEach(function(id){
+    $(id).addEventListener('input', function(){ compute(); });
+  });
+  $('autoRate').addEventListener('input', compute);
+  $('task').addEventListener('change', compute);
+  $('modeSeg').addEventListener('click', function(e){
+    var b = e.target.closest('button[data-mode]');
+    if (!b) return;
+    var next = b.getAttribute('data-mode');
+    if (next !== state.mode) {
+      // 값이 있으면 환산해서 바꿔 준다 (연 2,080시간 기준)
+      var cur = numVal('rate');
+      if (cur > 0) {
+        if (next === 'annual') {
+          var a = Math.round(cur * 2080 / 100000) * 100000;
+          $('rate').value = group(String(a));
+        } else {
+          var h = Math.round(cur / 2080 / 100) * 100;
+          $('rate').value = group(String(h));
+        }
+      } else {
+        $('rate').value = next === 'annual'
+          ? (state.lang === 'en' ? '75,000' : '42,000,000')
+          : (state.lang === 'en' ? '35' : '25,000');
+      }
+      state.mode = next;
+      applyLang(); compute();
+    }
+  });
+  $('langSeg').addEventListener('click', function(e){
+    var b = e.target.closest('button[data-lang]');
+    if (!b) return;
+    var next = b.getAttribute('data-lang');
+    if (next === state.lang) return;
+    // 통화·기본값 전환
+    var cur = numVal('rate');
+    if (next === 'en') {
+      $('rate').value = group(digits(String(cur > 0 ? Math.round(cur / FX) : (state.mode === 'hourly' ? 35 : 75000))));
+      $('toolCost').value = '20';
+    } else {
+      $('rate').value = group(digits(String(cur > 0 ? Math.round(cur * FX) : (state.mode === 'hourly' ? 25000 : 42000000))));
+      $('toolCost').value = '30,000';
+    }
+    state.lang = next;
+    applyLang(); compute();
+  });
+
+  applyLang();
+  compute();
+})();
+</script>
+</body>
+</html>
