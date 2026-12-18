@@ -3626,7 +3626,7 @@
 
     if (s.netWorth !== before.netWorth) res.deltas.push({ ico: '💰', label: '순자산', text: fmtSigned(s.netWorth - before.netWorth), tone: s.netWorth > before.netWorth ? 'up' : 'down' });
     if (s.cashflow !== before.cashflow) res.deltas.push({ ico: '💸', label: '월 현금흐름', text: fmtSigned(s.cashflow - before.cashflow), tone: s.cashflow > before.cashflow ? 'up' : 'down' });
-    if (s.salary !== before.salary) res.deltas.push({ ico: '💼', label: '월급', text: fmtSigned(s.salary - before.salary) + ' → ' + fmtShort(s.salary) + '만', tone: s.salary > before.salary ? 'up' : 'down' });
+    if (s.salary !== before.salary) res.deltas.push({ ico: '💼', label: '월급', text: fmtSigned(s.salary - before.salary) + ' → ' + fmtShort(s.salary), tone: s.salary > before.salary ? 'up' : 'down' });
     if (s.knowledge !== before.knowledge) res.deltas.push({ ico: '📚', label: '금융지식', text: (s.knowledge > before.knowledge ? '+' : '-') + Math.abs(s.knowledge - before.knowledge), tone: s.knowledge > before.knowledge ? 'up' : 'down' });
     if (s.mental !== before.mental) res.deltas.push({ ico: '🔥', label: '멘탈', text: (s.mental > before.mental ? '+' : '-') + Math.abs(s.mental - before.mental), tone: s.mental > before.mental ? 'up' : 'down' });
     if (s.luck !== before.luck) res.deltas.push({ ico: '🍀', label: '운', text: (s.luck > before.luck ? '+' : '-') + Math.abs(s.luck - before.luck), tone: s.luck > before.luck ? 'up' : 'down' });
