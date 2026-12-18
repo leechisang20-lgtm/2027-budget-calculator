@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>옥탑방에서 펜트하우스까지 : 2027 재테크 커리어 시뮬레이터</title>
-<meta name="description" content="옥탑방에서 펜트하우스까지 : 2027 재테크 커리어 시뮬레이터 — 2027년 옥탑방에서 시작해 펜트하우스까지! 상·하반기 연 2턴, 총 20턴의 선택과 턴 사이 도면 집꾸미기·개인용품 쇼핑·직업 관리로 10년 재테크 커리어와 살 집을 키우는 무료 웹 시뮬레이터. 엔딩 8종 수집과 결과 카드 공유까지.">
+<meta name="description" content="옥탑방에서 펜트하우스까지 : 2027 재테크 커리어 시뮬레이터 — 2027년 옥탑방에서 시작해 펜트하우스까지! 직업과 성격을 고르고, 월세·관리비·식비·통신비 고정지출을 빼며 보내는 상·하반기 총 20턴의 선택. 도면 집꾸미기·개인용품 쇼핑·엔딩 8종 수집과 결과 카드 공유까지.">
 <meta name="theme-color" content="#0f766e">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://leechisang20-lgtm.github.io/2027-budget-calculator/game/">
 <meta property="og:title" content="옥탑방에서 펜트하우스까지 : 2027 재테크 커리어 시뮬레이터">
-<meta property="og:description" content="옥탑방에서 펜트하우스까지 — 10년, 20번의 선택. 옥탑방에서 시작해 직업을 키우고, 도면 위에 집을 꾸미고, 당신의 통장과 집은 어디까지 갈까? 지금 무료로 플레이하고 결과 카드를 공유해 보세요.">
+<meta property="og:description" content="옥탑방에서 펜트하우스까지 — 10년, 20번의 선택. 직업과 성격을 고르고, 현실적인 고정지출을 빼며 도면 위에 집을 꾸미고, 당신의 통장과 집은 어디까지 갈까? 지금 무료로 플레이하고 결과 카드를 공유해 보세요.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://leechisang20-lgtm.github.io/2027-budget-calculator/game/">
 <meta property="og:site_name" content="옥탑방에서 펜트하우스까지 : 2027 재테크 커리어 시뮬레이터">
@@ -116,7 +116,7 @@
   .trait-desc{font-size:12.5px; color:var(--muted); line-height:1.5; margin-top:1px}
   #btnStart{margin-top:14px}
   .start-meta{text-align:center; font-size:12px; color:var(--muted); margin-top:10px; font-weight:700}
-  .info-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:16px}
+  .info-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-top:16px}
   .info-card{background:#fff; border:1px solid var(--line); border-radius:14px; padding:10px 6px; text-align:center}
   .info-card .ii{font-size:19px; line-height:1.2}
   .info-card b{display:block; font-size:12px; letter-spacing:-.02em; margin-top:3px}
@@ -230,9 +230,9 @@
   .quick-btn{border:1.5px solid var(--line); background:#fff; border-radius:12px; padding:8px 2px; font-size:10.5px; font-weight:800; cursor:pointer; min-height:46px; color:#334155; line-height:1.25}
   .quick-btn:hover{border-color:#5eead4; color:var(--brand-dk)}
 
-  /* ---------- tab bar (6 tabs) ---------- */
+  /* ---------- tab bar (5 tabs) ---------- */
   .tabbar{position:fixed; left:0; right:0; bottom:0; margin:0 auto; max-width:480px; z-index:45;
-    display:grid; grid-template-columns:repeat(6,1fr); gap:1px; padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+    display:grid; grid-template-columns:repeat(5,1fr); gap:1px; padding:6px 4px calc(6px + env(safe-area-inset-bottom));
     background:rgba(255,255,255,.96); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
     border-top:1px solid var(--line); box-shadow:0 -10px 30px -22px rgba(15,23,42,.55)}
   .tabbtn{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; border:0; background:transparent;
@@ -584,6 +584,47 @@
     .job-opt .jo-meta{font-size:8.4px; letter-spacing:-.03em}
     .career-num b{font-size:11.5px}
   }
+
+  /* ========== v3.1 additions ========== */
+  .pers-grid .job-opt[aria-checked="true"]{border-color:#4f46e5; background:#eef2ff; box-shadow:0 0 0 2px rgba(79,70,229,.15)}
+  .pers-grid .job-opt[aria-checked="true"] .jo-emoji{background:#e0e7ff}
+  .pers-grid .job-opt .jo-meta{font-size:9.5px; line-height:1.3}
+  .jd-chips{display:flex; flex-wrap:wrap; gap:5px; margin-top:6px}
+  .jd-chip.neg{background:#fee2e2; color:#b91c1c; border-color:#fecaca}
+  .jd-chip.pos{background:#ccfbf1; color:#0f766e}
+  .hud-id{display:flex; gap:5px; margin-top:6px}
+  .hud-badge{flex:1 1 0; min-width:0; font-size:10.5px; font-weight:900; padding:3px 7px; border-radius:999px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; line-height:1.5}
+  .hud-job{background:#fdf2f8; color:#9d174d; border:1px solid #fbcfe8}
+  .hud-pers{background:#eef2ff; color:#3730a3; border:1px solid #c7d2fe; text-align:right}
+  .money-btn{display:block; width:100%; text-align:left; cursor:pointer; font-family:inherit; background:#fff; color:var(--ink); transition:border-color .12s}
+  .money-btn:hover{border-color:#5eead4}
+  .money-btn:focus-visible{outline:3px solid #14b8a6; outline-offset:2px}
+  .mf-toggle{font-size:9.5px; font-weight:800; color:var(--brand-dk); float:right; margin-top:1px}
+  .hud-flow{display:flex; align-items:center; justify-content:space-between; gap:4px; margin-top:8px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:6px 9px; cursor:pointer; width:100%; font-family:inherit; color:var(--ink); text-align:left; min-height:38px; transition:border-color .12s}
+  .hud-flow:hover{border-color:#5eead4}
+  .hud-flow:focus-visible{outline:3px solid #14b8a6; outline-offset:2px}
+  .hf-item{display:flex; flex-direction:column; min-width:0; line-height:1.25; flex:1 1 0}
+  .hf-item:nth-child(2){flex:1.15 1 0}
+  .hf-item i{font-style:normal; font-size:9.5px; font-weight:800; color:var(--muted); white-space:nowrap}
+  .hf-item b{font-size:11.5px; font-weight:900; letter-spacing:-.02em; font-variant-numeric:tabular-nums; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .hf-item b.neg{color:#dc2626}.hf-item b.pos{color:#0f766e}
+  .hf-more{flex:none; font-size:9.5px; font-weight:900; color:var(--brand-dk); background:#ccfbf1; border-radius:999px; padding:3px 6px; white-space:nowrap}
+  .fixed-panel{margin-top:7px; background:#0f172a; color:#e2e8f0; border-radius:14px; padding:10px 12px 11px; font-size:11.5px; line-height:1.5}
+  .fixed-panel .fp-title{font-size:11px; font-weight:900; color:#5eead4; margin-bottom:4px; letter-spacing:.02em}
+  .fp-row{display:flex; justify-content:space-between; align-items:baseline; gap:8px; padding:2px 0; color:#cbd5e1}
+  .fp-row span{min-width:0}
+  .fp-row em{font-style:normal; font-size:9.5px; color:#94a3b8; margin-left:4px}
+  .fp-row b{font-weight:800; color:#f1f5f9; white-space:nowrap; font-variant-numeric:tabular-nums}
+  .fp-row.sum{border-top:1px solid rgba(255,255,255,.14); margin-top:5px; padding-top:6px; color:#f8fafc; font-weight:800}
+  .fp-row.sum b{color:#fde68a}
+  .fp-row.minus b{color:#fca5a5}
+  .fp-row.plus b{color:#5eead4}
+  .fixed-panel .fp-note{margin:5px 0 0; font-size:10px; color:#94a3b8; line-height:1.45}
+  @media (max-width: 374px){
+    .hf-item b{font-size:10.5px}
+    .hf-more{display:none}
+    .hud-badge{font-size:9.5px; padding:2px 6px}
+  }
 </style>
 </head>
 <body>
@@ -601,8 +642,8 @@
     <div class="hero">
       <span class="hero-kicker">2027 재테크 커리어 시뮬레이터</span>
       <h1 class="hero-title">옥탑방에서<br><span class="gold">펜트하우스</span>까지</h1>
-      <p class="hero-sub">2027년 1월, 서울. 옥상 옥탑방에 사는 흙수저 사회초년생.<br>통장 잔고 50만~150만 원, 옥탑방에서 시작하는 10년.<br>스무 번의 선택이 당신의 직업, 순자산, 그리고 살 집을 바꿉니다.</p>
-      <div class="hero-chips"><span>🕐 10년 · 20턴</span><span>📐 도면 집꾸미기</span><span>💼 직업·전직</span><span>🎭 엔딩 8종</span><span>⚡ 약 5분</span></div>
+      <p class="hero-sub">2027년 1월, 서울. 옥상 옥탑방에 사는 흙수저 사회초년생.<br>통장 잔고 50만~150만 원, 옥탑방에서 시작하는 10년.<br>월급에서 월세·관리비·식비·통신비를 빼고, 스무 번의 선택이 당신의 직업과 살 집을 바꿉니다.</p>
+      <div class="hero-chips"><span>🕐 10년 · 20턴</span><span>🧾 현실 고정지출</span><span>💼 직업 6 · 성격 6</span><span>📐 도면 집꾸미기</span><span>🎭 엔딩 8종</span><span>⚡ 약 5분</span></div>
     </div>
 
     <div class="card job-card">
@@ -616,16 +657,11 @@
 
     <div class="card trait-card">
       <div class="trait-head">
-        <span class="label">2027년 내 초기 특성</span>
-        <button class="linkbtn" id="btnReroll" type="button">🎲 다시 뽑기</button>
+        <span class="label">2027년 나의 성격</span>
+        <button class="linkbtn" id="btnReroll" type="button">🎲 랜덤으로 뽑기</button>
       </div>
-      <div class="trait-body">
-        <div class="trait-emoji" id="traitEmoji" aria-hidden="true">🧮</div>
-        <div>
-          <div class="trait-name" id="traitName">절약 본능</div>
-          <div class="trait-desc" id="traitDesc">월 현금흐름 +8만 원. 새는 돈이 눈에 보인다.</div>
-        </div>
-      </div>
+      <div class="job-grid pers-grid" id="persGrid" role="radiogroup" aria-label="2027년 성격 선택"></div>
+      <div class="job-detail" id="persDetail"></div>
     </div>
 
     <button class="btn primary big" id="btnStart" type="button">옥탑방에서 2027년 시작하기 <span aria-hidden="true">→</span></button>
@@ -633,8 +669,9 @@
 
     <div class="info-grid">
       <div class="info-card"><div class="ii">🎯</div><b>매년 선택 2개</b><span class="it">상·하반기 스무 번의 선택</span></div>
+      <div class="info-card"><div class="ii">🧾</div><b>현실 고정지출</b><span class="it">월세·관리비·식비·통신비</span></div>
       <div class="info-card"><div class="ii">📐</div><b>도면 집꾸미기</b><span class="it">탑다운 평면도에 가구 배치</span></div>
-      <div class="info-card"><div class="ii">💼</div><b>직업·전직</b><span class="it">승진·이직·1인 사업가까지</span></div>
+      <div class="info-card"><div class="ii">💼</div><b>직업·성격 분기</b><span class="it">승진·이직·성과·실직까지</span></div>
     </div>
 
     <footer class="fineprint">재미로 즐기는 시뮬레이션입니다. 실제 투자 권유나 수익 보장이 아닙니다.<br>기록은 이 브라우저에만 저장됩니다.</footer>
@@ -651,9 +688,24 @@
         <span class="hud-rank" id="hudRank">옥탑방 새내기</span>
         <button class="hud-collect" id="hudCollect" type="button" aria-label="엔딩 도감 열기">📖 <span id="hudCollectCount">0/8</span></button>
       </div>
+      <div class="hud-id">
+        <span class="hud-badge hud-job" id="hudJob">💼 중소기업 사원 Lv.1</span>
+        <span class="hud-badge hud-pers" id="hudPers">📐 꼼꼼한 원칙주의자</span>
+      </div>
       <div class="hud-money">
         <div class="money-cell"><div class="money-label">순자산</div><div class="money-val" id="hudNetWorth">1,000,000원</div></div>
-        <div class="money-cell"><div class="money-label">월 현금흐름</div><div class="money-val pos" id="hudCashflow">+750,000원</div></div>
+        <button class="money-cell money-btn" id="hudFlowBtn" type="button" aria-expanded="false" aria-controls="hudFixedPanel"><div class="money-label">월 순저축 <span class="mf-toggle">내역 ▾</span></div><div class="money-val pos" id="hudCashflow">+750,000원</div></button>
+      </div>
+      <button class="hud-flow" id="hudFlow" type="button" aria-expanded="false" aria-controls="hudFixedPanel" aria-label="월급·고정지출·월 순저축 내역 펼치기">
+        <span class="hf-item"><i>💼 월급</i><b id="hudSalary">0원</b></span>
+        <span class="hf-item"><i>🧾 고정지출</i><b class="neg" id="hudFixed">0원</b></span>
+        <span class="hf-item"><i>💰 월 순저축</i><b class="pos" id="hudSaving">0원</b></span>
+        <span class="hf-more" id="hudFlowMore">내역 ▾</span>
+      </button>
+      <div class="fixed-panel" id="hudFixedPanel" hidden>
+        <div class="fp-title">🧾 월 수입 · 고정지출 내역</div>
+        <div id="hudFixedRows"></div>
+        <p class="fp-note" id="hudFixedNote"></p>
       </div>
       <div class="hud-stats">
         <div class="mini-stat"><div class="ms-top"><span>📚 금융지식</span><b id="hudKnowledge">25</b></div><span class="bar bar-k"><i id="barKnowledge" style="width:25%"></i></span></div>
@@ -677,7 +729,7 @@
           </div>
           <div class="choices-label">이번 반기의 선택 <span>하나를 고르세요</span></div>
           <div id="choices" class="choices"></div>
-          <p class="play-tip">💡 선택 전후 자유롭게 아래 <b>집 · 꾸미기 · 용품 · 직업 · 연도</b> 탭을 둘러볼 수 있어요.</p>
+          <p class="play-tip">💡 선택 전후 자유롭게 아래 <b>집 · 꾸미기 · 용품 · 연도</b> 탭을 둘러볼 수 있어요. HUD의 <b>고정지출 내역</b>을 누르면 월세·관리비·식비·통신비를 확인할 수 있어요.</p>
         </div>
         <div id="playBetween" hidden>
           <div class="done-card">
@@ -688,7 +740,7 @@
             <div class="done-quick">
               <button type="button" class="quick-btn" data-goto="house">🏠 현재 집</button>
               <button type="button" class="quick-btn" data-goto="decor">🛋️ 집꾸미기</button>
-              <button type="button" class="quick-btn" data-goto="career">💼 직업</button>
+              <button type="button" class="quick-btn" data-goto="year">📅 연도</button>
               <button type="button" class="quick-btn" data-goto="items">🎒 개인용품</button>
             </div>
             <button class="btn primary big" id="btnAdvance" type="button">2027년 하반기 시작 →</button>
@@ -750,20 +802,7 @@
         <div class="shop-list" id="itemsShop"></div>
       </section>
 
-      <!-- ⑤ 직업 -->
-      <section id="pane-career" class="tabpane" hidden>
-        <div class="pane-head">
-          <div>
-            <div class="pane-kicker">CAREER</div>
-            <h2 class="pane-title">💼 직업 · 커리어</h2>
-          </div>
-          <button type="button" class="mini-return" data-goto="play">← 진행</button>
-        </div>
-        <p class="pane-sub">월급과 연봉을 확인하고 <b>승진 · 이직 · 전직 · 부업</b>에 도전하세요. 반기마다 커리어 도전은 1회! 실패하면 <b>실직 → 알바 강등</b> 위험도 있어요.</p>
-        <div id="careerBody"></div>
-      </section>
-
-      <!-- ⑥ 연도 탭 -->
+      <!-- ⑤ 연도 탭 -->
       <section id="pane-year" class="tabpane" hidden>
         <div class="pane-head">
           <div>
@@ -782,7 +821,6 @@
       <button class="tabbtn" type="button" data-tab="house" id="tabHouse"><span class="tb-ico" aria-hidden="true">🏠</span><span class="tb-label">집</span></button>
       <button class="tabbtn" type="button" data-tab="decor" id="tabDecor"><span class="tb-ico" aria-hidden="true">🛋️</span><span class="tb-label">꾸미기</span></button>
       <button class="tabbtn" type="button" data-tab="items" id="tabItems"><span class="tb-ico" aria-hidden="true">🎒</span><span class="tb-label">용품</span></button>
-      <button class="tabbtn" type="button" data-tab="career" id="tabCareer"><span class="tb-ico" aria-hidden="true">💼</span><span class="tb-label">직업</span></button>
       <button class="tabbtn" type="button" data-tab="year" id="tabYear"><span class="tb-ico" aria-hidden="true">📅</span><span class="tb-label">연도</span></button>
     </nav>
   </section>
@@ -986,16 +1024,36 @@
   }
 
   /* =========================================================
-     TRAITS
+     PERSONALITIES (성격 6종) — 시작 화면에서 직접 선택 또는 랜덤
      ========================================================= */
-  var TRAITS = [
-    { id: 'saving', emoji: '🧮', name: '절약 본능', desc: '월 현금흐름 +8만 원. 새는 돈이 눈에 보인다.', mods: { cashflow: 80000 } },
-    { id: 'knowledge', emoji: '📚', name: '재테크 덕후', desc: '금융지식 +12. 남들보다 한 발 앞서 계산한다.', mods: { knowledge: 12 } },
-    { id: 'mental', emoji: '🔥', name: '체력왕', desc: '멘탈 +12. 출근도 운동도 거뜬하다.', mods: { mental: 12 } },
-    { id: 'luck', emoji: '🍀', name: '행운아', desc: '운 +15. 인생은 타이밍이다.', mods: { luck: 15 } },
-    { id: 'side', emoji: '🛵', name: '부업러', desc: '월 현금흐름 +5만 원, 멘탈 +4. 두 번째 월급을 만든다.', mods: { cashflow: 50000, mental: 4 } },
-    { id: 'plain', emoji: '🌱', name: '평범한 사회초년생', desc: '추가 자금 +30만 원. 무난한 게 제일 무섭다.', mods: { netWorth: 300000 } }
+  var PERSONALITIES = [
+    { id: 'gambler', emoji: '🎲', name: '대담한 승부사', tag: '운을 믿고 크게 건다',
+      desc: '승부·투자 판정의 성공 확률이 오르고 성공 보상도 커진다. 대신 멘탈 소모가 크고, 실패하면 손실이 조금 더 아프다.',
+      mods: { luck: 6, mental: -4 },
+      chips: [{ t: '승부 확률 상승', neg: false }, { t: '성공 보상 상승', neg: false }, { t: '멘탈 소모 큼', neg: true }, { t: '실패 손실 증가', neg: true }] },
+    { id: 'planner', emoji: '📐', name: '꼼꼼한 원칙주의자', tag: '계획대로 쌓는 타입',
+      desc: '고정지출을 줄이는 선택이 더 크게 작용하고, 지식 습득과 승진·절세에 유리하다.',
+      mods: { knowledge: 8 },
+      chips: [{ t: '고정비 절감 효과 상승', neg: false }, { t: '지식 습득 상승', neg: false }, { t: '승진 확률 상승', neg: false }] },
+    { id: 'optimist', emoji: '🌈', name: '유연한 낙천가', tag: '어떻게든 웃으며 넘긴다',
+      desc: '멘탈 회복이 빠르고 나쁜 일에 덜 흔들린다. 위기·실직 위험도 낮아진다.',
+      mods: { mental: 8, luck: 3 },
+      chips: [{ t: '멘탈 회복 상승', neg: false }, { t: '멘탈 타격 완화', neg: false }, { t: '실직 위험 완화', neg: false }] },
+    { id: 'workaholic', emoji: '🔥', name: '열정적 워커홀릭', tag: '일이 곧 삶이다',
+      desc: '승진과 성과에 유리하고 성과 보상이 커진다. 대신 멘탈이 빨리 닳는다.',
+      mods: { mental: 4, knowledge: 2 },
+      chips: [{ t: '승진 확률 상승', neg: false }, { t: '성과 보상 상승', neg: false }, { t: '멘탈 소모 증가', neg: true }] },
+    { id: 'realist', emoji: '🛡️', name: '신중한 현실주의자', tag: '새는 돈부터 막는다',
+      desc: '기본 생활비를 아끼고 투자 실패의 충격을 완화한다. 대신 큰 승부의 성공 확률은 낮다.',
+      mods: { knowledge: 4 },
+      chips: [{ t: '기본 고정지출 절감', neg: false }, { t: '실패 손실 완화', neg: false }, { t: '승부 확률 하락', neg: true }] },
+    { id: 'climber', emoji: '💼', name: '야심찬 커리어리스트', tag: '더 높은 곳만 본다',
+      desc: '이직과 협상에서 유리하고 커리어 성장이 빠르다. 승진 확률도 조금 오른다.',
+      mods: { luck: 4, knowledge: 4 },
+      chips: [{ t: '이직 확률 상승', neg: false }, { t: '협상 확률 상승', neg: false }, { t: '승진 확률 소폭 상승', neg: false }] }
   ];
+  var PERS_MAP = {};
+  PERSONALITIES.forEach(function (it) { PERS_MAP[it.id] = it; });
 
   /* =========================================================
      JOBS (시작 직업 6종 + 전직 2종)
@@ -1008,37 +1066,37 @@
     { k: 80, m: 55, ten: 3, name: 'Lv.5 승진' }
   ];
   var JOBS = {
-    part: { id: 'part', emoji: '🧋', name: '편의점·카페 알바', baseSalary: 1700000, startCash: 500000, cfBase: 420000,
+    part: { id: 'part', emoji: '🧋', name: '편의점·카페 알바', baseSalary: 1700000, startCash: 500000, negoGain: 80000,
       stats: { k: 15, m: 65, l: 50 }, maxLevel: 3, lvNames: ['', '알바생', '시니어 알바', '점장 대행'],
       perk: '해고·구조조정 없음 · 승진은 빠르지만 연봉 천장이 낮아요',
-      desc: '시급으로 버티는 하루. 시작 자금이 가장 적지만 멘탈은 단단하다. 경력을 쌓아 이직이 정답.' },
-    civil: { id: 'civil', emoji: '🏛️', name: '공무원', baseSalary: 2100000, startCash: 600000, cfBase: 520000,
+      desc: '시급으로 버티는 하루. 시작 월급이 가장 낮지만 멘탈은 단단하다. 승진과 이직 선택으로 판을 키워야 한다.' },
+    civil: { id: 'civil', emoji: '🏛️', name: '공무원', baseSalary: 2100000, startCash: 600000, negoGain: 80000,
       stats: { k: 30, m: 70, l: 40 }, maxLevel: 4, lvNames: ['', '9급 공무원', '8급 주무관', '7급 주무관', '6급 팀장'],
-      perk: '철밥통 — 해고·구조조정 없음 · 승진이 느림',
+      perk: '철밥통 — 구조조정·실직 없음 · 승진이 느림',
       desc: '안정적인 급여와 단단한 멘탈. 큰돈을 모으긴 어렵지만 흔들리지 않는다.' },
-    sales: { id: 'sales', emoji: '📞', name: '영업직', baseSalary: 2300000, startCash: 800000, cfBase: 600000,
+    sales: { id: 'sales', emoji: '📞', name: '영업직', baseSalary: 2300000, startCash: 800000, negoGain: 180000,
       stats: { k: 20, m: 55, l: 60 }, maxLevel: 5, lvNames: ['', '영업사원', '주임', '대리', '과장', '영업팀장'],
       perk: '연말 성과급 — 매년 12월 결산에 월급 1개월분 추가',
       desc: '실적이 곧 연봉. 운이 좋고 멘탈이 강하면 성과급이 쏠쏠하다.' },
-    free: { id: 'free', emoji: '🧑‍💻', name: '프리랜서', baseSalary: 2600000, startCash: 700000, cfBase: 620000,
+    free: { id: 'free', emoji: '🧑‍💻', name: '프리랜서', baseSalary: 2600000, startCash: 700000, negoGain: 200000,
       stats: { k: 30, m: 70, l: 55 }, maxLevel: 4, lvNames: ['', '신입 프리랜서', '주니어 프리랜서', '시니어 프리랜서', '에이전시 대표'],
-      perk: '전직·이직 조건 완화 — 필요 지식 -10',
-      desc: '프로젝트 단위로 일하는 자유인. 멘탈이 좋고 이직 문턱이 낮다.' },
-    sme: { id: 'sme', emoji: '🏢', name: '중소기업 사원', baseSalary: 2400000, startCash: 900000, cfBase: 680000,
+      perk: '프로젝트 단가 협상이 강해요 — 협상 성공 시 인상 폭이 커요',
+      desc: '프로젝트 단위로 일하는 자유인. 멘탈이 좋고 협상에 강하다.' },
+    sme: { id: 'sme', emoji: '🏢', name: '중소기업 사원', baseSalary: 2400000, startCash: 900000, negoGain: 150000,
       stats: { k: 25, m: 60, l: 45 }, maxLevel: 5, lvNames: ['', '신입 사원', '주임', '대리', '과장', '팀장'],
       perk: '안정적 고용 — 구조조정 위험 낮음',
       desc: '무난한 시작. 꾸준히 경력을 쌓으면 중간 관리자까지 오를 수 있다.' },
-    it: { id: 'it', emoji: '💻', name: 'IT 개발자·디자이너', baseSalary: 3000000, startCash: 1200000, cfBase: 820000,
+    it: { id: 'it', emoji: '💻', name: 'IT 개발자·디자이너', baseSalary: 3000000, startCash: 1200000, negoGain: 180000,
       stats: { k: 35, m: 55, l: 45 }, maxLevel: 5, lvNames: ['', '주니어 개발자', '개발자', '선임', '책임', '테크리드'],
-      perk: '역량 성장 보너스 — 역량 강화 지식 +1 추가',
+      perk: '역량 성장 보너스 — 지식 습득과 승진에 유리',
       desc: '초봉이 가장 높지만 시작 자금이 넉넉한 편은 아니다. 지식이 곧 연봉.' },
-    founder: { id: 'founder', emoji: '🚀', name: '1인 사업가', baseSalary: 4500000, startCash: 0,
+    founder: { id: 'founder', emoji: '🚀', name: '1인 사업가', baseSalary: 4500000, startCash: 0, negoGain: 0,
       stats: { k: 0, m: 0, l: 0 }, maxLevel: 3, lvNames: ['', '1인 사업가', '확장 준비', '시리즈 A'],
-      perk: '사업 소득 — 구조조정 없음 · 전직 조건: 지식 75+(노트북 시 65+) · 멘탈 50+ · 순자산 5,000만+',
+      perk: '사업 소득 — 구조조정 없음 · 월급 상한이 높아요',
       desc: '내 이름으로 버는 사람. 안정된 월급 대신 더 큰 성장을 노린다.', special: true },
-    proinvestor: { id: 'proinvestor', emoji: '📊', name: '전업 투자자', baseSalary: 4000000, startCash: 0,
+    proinvestor: { id: 'proinvestor', emoji: '📊', name: '전업 투자자', baseSalary: 4000000, startCash: 0, negoGain: 0,
       stats: { k: 0, m: 0, l: 0 }, maxLevel: 3, lvNames: ['', '전업 투자자', '프로 투자자', '운용사 대표'],
-      perk: '전직 시 연 수익률 +1.5%p — 조건: 금융지식 80+ · 순자산 3억+ · 멘탈 55+',
+      perk: '전환 시 연 수익률 +1.5%p — 자본이 클수록 강해요',
       desc: '돈이 돈을 버는 삶. 자본이 클수록 강하지만 수익률이 곧 실력이다.', special: true }
   };
   var START_JOB_IDS = ['part', 'civil', 'sales', 'free', 'sme', 'it'];
@@ -1080,7 +1138,76 @@
   function chanceT3B(s) { return clamp(chanceT3(s) + 0.08, 0.2, 0.8); }
   function chanceT8(s)  { return clamp((s.luck * 0.8 + s.knowledge * 0.5) / 100, 0.2, 0.75); }
   function chanceT10(s) { return clamp((s.luck * 0.8 + s.knowledge * 0.4 + 5) / 100, 0.2, 0.75); }
-  function chanceNego(s) { return clamp(0.35 + s.luck * 0.004 + s.knowledge * 0.004 + itemChance(s, 'nego'), 0.2, 0.92); }
+  function gambleChance(s, fn) {
+    var p = fn(s);
+    if (s.pers === 'gambler') p += 0.09;
+    else if (s.pers === 'realist') p -= 0.05;
+    else if (s.pers === 'optimist') p += 0.02;
+    return clamp(p, 0.12, 0.9);
+  }
+  function gambleWinMult(s, mult) {
+    var m = mult;
+    if (s.pers === 'gambler') m = Math.round((m + 0.05) * 1000) / 1000;
+    return m;
+  }
+  function gambleLoseMult(s, mult) {
+    if (s.pers === 'gambler') return Math.max(0.05, Math.round((mult - 0.04) * 1000) / 1000);
+    if (s.pers === 'realist') return Math.round((1 - (1 - mult) * 0.85) * 1000) / 1000;
+    if (s.pers === 'optimist') return Math.round((1 - (1 - mult) * 0.9) * 1000) / 1000;
+    return mult;
+  }
+  function chanceNego(s) {
+    var p = 0.35 + s.luck * 0.004 + s.knowledge * 0.004 + itemChance(s, 'nego');
+    if (s.pers === 'climber') p += 0.10;
+    else if (s.pers === 'planner') p += 0.04;
+    else if (s.pers === 'gambler') p += 0.04;
+    else if (s.pers === 'workaholic') p += 0.03;
+    return clamp(p, 0.2, 0.92);
+  }
+  function persPromoBonus(s) {
+    if (s.pers === 'planner') return 0.15;
+    if (s.pers === 'workaholic') return 0.10;
+    if (s.pers === 'climber') return 0.05;
+    return 0;
+  }
+  function promoChance(s) {
+    var base = 0.48 + (s.knowledge - 30) * 0.004 + (s.luck - 45) * 0.002 + (s.mental - 50) * 0.001 + itemChance(s, 'nego') * 0.5 + persPromoBonus(s);
+    if (s.jobId === 'civil') base -= 0.08;
+    if (s.jobId === 'part') base += 0.08;
+    if (s.jobId === 'sales') base += 0.03;
+    if (s.jobId === 'it') base += 0.04;
+    if (s.jobId === 'founder' || s.jobId === 'proinvestor') base += 0.03;
+    return clamp(base, 0.2, 0.93);
+  }
+  function switchChance(s) {
+    var p = 0.42 + (s.knowledge - 30) * 0.004 + (s.luck - 45) * 0.002 + itemChance(s, 'nego') * 0.8;
+    if (s.pers === 'climber') p += 0.12;
+    else if (s.pers === 'planner') p += 0.03;
+    else if (s.pers === 'gambler') p += 0.02;
+    return clamp(p, 0.2, 0.93);
+  }
+  function mGain(s, n) {
+    var g = n;
+    if (s.pers === 'optimist') g = Math.round(g * 1.35);
+    else if (s.pers === 'workaholic') g = Math.round(g * 0.85);
+    else if (s.pers === 'gambler') g = Math.round(g * 0.9);
+    s.mental = clamp((s.mental || 0) + g, 0, 100);
+  }
+  function mLoss(s, n) {
+    var g = n;
+    if (s.pers === 'optimist') g = Math.round(g * 0.7);
+    else if (s.pers === 'gambler') g = Math.round(g * 1.2);
+    else if (s.pers === 'workaholic') g = Math.round(g * 1.15);
+    else if (s.pers === 'realist') g = Math.round(g * 0.85);
+    s.mental = clamp((s.mental || 0) - g, 0, 100);
+  }
+  function kGain(s, n) {
+    var g = n;
+    if (s.pers === 'planner') g = Math.round(g * 1.2);
+    s.knowledge = clamp((s.knowledge || 0) + g, 0, 100);
+  }
+  function lGain(s, n) { s.luck = clamp((s.luck || 0) + n, 0, 100); }
+  function isSecureJob(s) { return s.jobId === 'civil' || s.jobId === 'part' || s.jobId === 'founder' || s.jobId === 'proinvestor'; }
 
   /* =========================================================
      TURNS — 20 halves (2027 상 ~ 2036 하)
@@ -1093,26 +1220,26 @@
       scene: '2027년 1월. 옥상 위 옥탑방. 겨울이면 물탱크 옆 바람이 문틈으로 들어오고, 보일러는 자주 잠긴다. 그래도 통장에 첫 월급이 찍혔다. 옥상 계단을 내려가며 생각한다. "10년 뒤엔 여기가 아니라, 저 위에 있어야지."',
       choices: [
         { id: 't1a', cat: '재테크', icon: '📊', label: '50/30/20 가계부로 고정비 점검', desc: '종이 한 장에 고정비부터 적는다. 새는 돈을 먼저 막는다.', impact: 7,
-          hints: function () { return [{ text: '월 현금흐름 +8만', tone: 'up' }, { text: '금융지식 +4', tone: 'up' }]; },
-          apply: function (s, r) { s.cashflow += 80000; s.knowledge += 4; s.mental -= 1;
-            r.comment = '월급은 들어오는 순간 이미 남의 돈이다. 먼저 떼는 사람이 결국 이긴다.';
+          hints: function () { return [{ text: '꾸준히 쌓이는 선택', tone: 'up' }, { text: '생활비가 조금 가벼워진다', tone: 'ok' }]; },
+          apply: function (s, r) { cutFixed(s, 'food', 30000); kGain(s, 4); mLoss(s, 1);
+            r.comment = '월급은 들어오는 순간 이미 남의 돈이다. 먼저 떼고 줄일 사람이 결국 이긴다.';
             r.summary = '50/30/20 가계부로 새는 고정비부터 잡았다.'; } },
         { id: 't1b', cat: '소비', icon: '🍖', label: '첫 월급 기념 고기 파티', desc: '오늘만 산다. 내일의 나는 내일이 걱정하겠지.', impact: 3,
-          hints: function () { return [{ text: '멘탈 +6', tone: 'up' }, { text: '순자산 -20만', tone: 'down' }]; },
-          apply: function (s, r) { s.netWorth -= 200000; s.mental += 6;
+          hints: function () { return [{ text: '소소한 행복', tone: 'up' }, { text: '지갑이 가벼워진다', tone: 'warn' }]; },
+          apply: function (s, r) { s.netWorth -= 200000; mGain(s, 6);
             r.comment = '고기 한 점으로 위로받았다. 내일의 통장이 조금 얇아졌을 뿐이다.';
             r.summary = '첫 월급은 고기 파티로 세상에 알렸다.'; } },
         { id: 't1c', cat: '부업', icon: '🛵', label: '주말 배달 알바 시작', desc: '잠은 줄고 통장은 두꺼워진다. 허리는 조금씩.', impact: 5,
-          hints: function () { return [{ text: '월 현금흐름 +12만', tone: 'up' }, { text: '멘탈 -6', tone: 'down' }]; },
-          apply: function (s, r) { s.cashflow += 120000; s.mental -= 6; s.luck += 2;
+          hints: function () { return [{ text: '통장이 두툼해진다', tone: 'up' }, { text: '체력 소모 주의', tone: 'down' }]; },
+          apply: function (s, r) { addSide(s, 120000); mLoss(s, 6); lGain(s, 2);
             r.comment = '오토바이 위에서 2027년이 시작됐다. 통장은 빠르게, 허리는 천천히 망가진다.';
-            r.summary = '주말 배달 알바로 월 현금흐름을 키웠다.'; } },
-        { id: 't1d', cat: '소비', icon: '📱', label: '신형 스마트폰으로 교체 — 24개월 할부', desc: '통신사가 "지금 바꾸면 공짜"라며 반겨 준다. 할부는 "공짜"의 다른 이름이다.', impact: 2,
-          hints: function () { return [{ text: '멘탈 +7', tone: 'up' }, { text: '순자산 -60만', tone: 'down' }, { text: '월 CF -4만 (할부)', tone: 'danger' }]; },
-          apply: function (s, r) { s.netWorth -= 600000; s.cashflow -= 40000; s.mental += 7;
+            r.summary = '주말 배달 알바로 부업 수입을 키웠다.'; } },
+        { id: 't1d', cat: '소비', icon: '📱', label: '신형 스마트폰으로 교체 — 할부의 유혹', desc: '통신사가 "지금 바꾸면 공짜"라며 반겨 준다. 할부는 "공짜"의 다른 이름이다.', impact: 2,
+          hints: function () { return [{ text: '당장의 기분은 좋다', tone: 'up' }, { text: '매달 나가는 돈이 늘어난다', tone: 'danger' }]; },
+          apply: function (s, r) { s.netWorth -= 600000; addFixed(s, 40000); mGain(s, 7);
             r.tag = '💳 할부의 시작…';
             r.comment = '새 폰은 반짝였다. 할부금은 24개월 동안 조용히 따라다닌다.';
-            r.summary = '신형 스마트폰을 24개월 할부로 질러 순자산이 줄었다.'; } }
+            r.summary = '신형 스마트폰을 할부로 질러 순자산이 줄고 매달 할부금이 붙었다.'; } }
       ]
     },
     /* ---------- T2 · 2027 하반기 ---------- */
@@ -1122,19 +1249,19 @@
       scene: '2027년 하반기, 밤 11시. 문자 한 통이 왔다. "[국민안심지원금] 신청 마감 임박! 아래 링크에서 계좌 인증" — 주소가 낯설다. 손가락이 링크 위에서 멈췄다.',
       choices: [
         { id: 't2a', cat: '재테크', icon: '🗑️', label: '의심하고 삭제, 금융감독원에 신고', desc: '의심스러운 링크는 누르지 않는다. 기본 중의 기본.', impact: 5,
-          hints: function () { return [{ text: '금융지식 +3', tone: 'up' }, { text: '멘탈 +1', tone: 'up' }]; },
-          apply: function (s, r) { s.knowledge += 3; s.mental += 1;
+          hints: function () { return [{ text: '현명한 판단', tone: 'ok' }, { text: '마음이 편안해진다', tone: 'up' }]; },
+          apply: function (s, r) { kGain(s, 3); mGain(s, 1);
             r.comment = '안 누르면 아무 일도 일어나지 않는다. 그게 돈을 지키는 첫 번째 기술이다.';
             r.summary = '의심스러운 스미싱 문자를 삭제하고 신고했다.'; } },
         { id: 't2b', cat: '사기', icon: '🔗', label: '링크를 눌러 앱 설치 — 계좌·비밀번호 입력', desc: '화면은 그럴듯했다. "마감 10분 전"이라는 문구에 손이 먼저 움직였다.', impact: 1,
-          hints: function () { return [{ text: '순자산 -80만 (사기 피해)', tone: 'danger' }, { text: '멘탈 -10', tone: 'down' }]; },
-          apply: function (s, r) { s.netWorth -= 800000; s.mental -= 10;
+          hints: function () { return [{ text: '대박 아니면 쪽박', tone: 'luck' }, { text: '통장이 위태롭다', tone: 'danger' }]; },
+          apply: function (s, r) { s.netWorth -= 800000; mLoss(s, 10);
             r.tag = '🚨 보이스피싱 피해!';
             r.comment = '통장에서 80만 원이 빠져나갔다. 마감 압박은 사기꾼의 가장 오래된 도구다.';
             r.summary = '스미싱 링크에 계좌를 입력해 80만 원을 잃었다.'; } },
         { id: 't2c', cat: '재테크', icon: '📚', label: '은행 앱에서 직접 확인하고 가족에게 공유', desc: '공식 앱으로 확인하니 그런 지원금은 없었다. 가족 단톡방에도 알렸다.', impact: 5,
-          hints: function () { return [{ text: '금융지식 +2', tone: 'up' }, { text: '멘탈 +2', tone: 'up' }, { text: '운 +2', tone: 'up' }]; },
-          apply: function (s, r) { s.knowledge += 2; s.mental += 2; s.luck += 2;
+          hints: function () { return [{ text: '괜찮은 선택', tone: 'up' }, { text: '주변까지 지킨다', tone: 'ok' }]; },
+          apply: function (s, r) { kGain(s, 2); mGain(s, 2); lGain(s, 2);
             r.comment = '공식 앱에서 직접 확인하는 습관. 가족까지 지켰으니 오늘은 이겼다.';
             r.summary = '공식 앱으로 확인하고 가족에게 스미싱을 경고했다.'; } }
       ]
@@ -1146,30 +1273,34 @@
       scene: '2028년 2월. 연봉 협상 시즌이 돌아왔다. 통장에는 아직 쥐꼬리만 한 잔고. "월급을 쪼개는 사람은 통장이 세 개"라는 말이 문득 떠오른다.',
       choices: [
         { id: 't3a', cat: '재테크', icon: '🏦', label: '통장 3개로 쪼개기: 생활·비상금·투자', desc: '월급 들어오는 날, 저축과 비상금부터 자동으로 떼어 놓는다.', impact: 6,
-          hints: function () { return [{ text: '월 현금흐름 +5만', tone: 'up' }, { text: '금융지식 +3', tone: 'up' }, { text: '멘탈 -1', tone: 'down' }]; },
-          apply: function (s, r) { s.cashflow += 50000; s.knowledge += 3; s.mental -= 1;
+          hints: function () { return [{ text: '꾸준히 쌓이는 선택', tone: 'up' }, { text: '생활비가 조금 가벼워진다', tone: 'ok' }]; },
+          apply: function (s, r) { cutFixed(s, 'food', 20000); kGain(s, 3); mLoss(s, 1);
             r.comment = '통장을 나눈 순간 "쓸 돈"과 "남는 돈"이 갈라졌다. 돈은 이름을 붙여주면 말을 잘 듣는다.';
             r.summary = '통장을 생활·비상금·투자 세 개로 쪼개 자동 저축을 시작했다.'; } },
-        { id: 't3b', cat: '커리어', icon: '🤝', label: '연봉 협상 도전', desc: '성과 자료를 들고 팀장 방에 들어간다. 운과 지식, 그리고 준비된 옷차림이 성공률을 바꾼다.', impact: 8,
-          hints: function (s) {
-            var h = [{ text: '운 판정', tone: 'luck' }, { text: '성공 확률 ' + Math.round(chanceNego(s) * 100) + '%', tone: 'luck' }, { text: '성공 월급 +15만', tone: 'up' }, { text: '실패 월급 +3만', tone: 'warn' }];
-            if (itemChance(s, 'nego') > 0) h.push({ text: '👔 용품 보정 +' + Math.round(itemChance(s, 'nego') * 100) + '%p', tone: 'ok' });
-            return h;
-          },
+        { id: 't3b', cat: '커리어', icon: '🤝', label: '연봉 협상 도전', desc: '성과 자료를 들고 팀장 방에 들어간다. 운과 지식, 그리고 준비된 옷차림이 결과를 바꾼다.', impact: 8,
+          hints: function () { return [{ text: '운에 맡겨본다', tone: 'luck' }, { text: '잘되면 월급이 오른다', tone: 'up' }, { text: '말로 풀어야 한다', tone: 'warn' }]; },
           apply: function (s, r) {
             var win = Math.random() < chanceNego(s);
-            if (win) { raiseSalary(s, 150000); s.knowledge += 2; s.mental -= 2;
+            var gain = (JOBS[s.jobId].negoGain || 150000);
+            if (s.pers === 'climber') gain = Math.round(gain * 1.2 / 10000) * 10000;
+            if (s.pers === 'workaholic') gain = Math.round(gain * 1.1 / 10000) * 10000;
+            if (win) { raiseSalary(s, gain); kGain(s, 2); mLoss(s, 2);
               r.tag = '🤝 연봉 협상 성공!';
               r.comment = '숫자로 증명한 사람이 이긴다. 통장이 조용히 웃었다.';
-              r.summary = '준비한 성과 자료로 연봉 협상에 성공해 월급을 올렸다.';
-            } else { raiseSalary(s, 30000); s.knowledge += 1; s.mental -= 4;
+              r.summary = '준비한 성과 자료로 연봉 협상에 성공해 월급이 올랐다.';
+            } else { raiseSalary(s, 30000); kGain(s, 1); mLoss(s, 4);
               r.tag = '😶 연봉 협상 아쉬움…';
               r.comment = '자료가 반 걸음 부족했다. 그래도 먼저 말을 꺼낸 사람이 다음엔 더 받는다.';
               r.summary = '연봉 협상에 나섰지만 아쉽게 물러났다.'; }
           } },
-        { id: 't3c', cat: '재테크', icon: '♻️', label: '안 쓰는 물건 중고거래로 정리', desc: '안 입는 옷, 안 쓰는 가전. 사진 찍어 올리면 용돈이 된다.', impact: 4,
-          hints: function () { return [{ text: '순자산 +30만', tone: 'up' }, { text: '멘탈 +2', tone: 'up' }, { text: '금융지식 +1', tone: 'up' }]; },
-          apply: function (s, r) { s.netWorth += 300000; s.mental += 2; s.knowledge += 1;
+        { id: 't3c', cat: '재테크', icon: '📵', label: '알뜰폰 갈아타기 + 자취 도시락', desc: '통신비를 줄이고 도시락을 싸 들고 다닌다. 매달 새는 고정비를 직접 깎는다.', impact: 6,
+          hints: function () { return [{ text: '고정비가 가벼워진다', tone: 'ok' }, { text: '꾸준한 절약', tone: 'up' }]; },
+          apply: function (s, r) { cutFixed(s, 'comm', 20000); cutFixed(s, 'food', 50000); kGain(s, 1); mLoss(s, 1);
+            r.comment = '알뜰폰 한 장과 도시락 하나. 매달 나가는 돈을 깎는 일은 월급을 올리는 일만큼 강력하다.';
+            r.summary = '알뜰폰과 자취 도시락으로 매달 고정지출을 줄였다.'; } },
+        { id: 't3d', cat: '재테크', icon: '♻️', label: '안 쓰는 물건 중고거래로 정리', desc: '안 입는 옷, 안 쓰는 가전. 사진 찍어 올리면 용돈이 된다.', impact: 4,
+          hints: function () { return [{ text: '당장 현금이 생긴다', tone: 'up' }, { text: '소소한 행복', tone: 'up' }]; },
+          apply: function (s, r) { s.netWorth += 300000; mGain(s, 2); kGain(s, 1);
             r.comment = '집 안 구석에는 잊힌 돈이 잠들어 있었다. 정리의 끝은 현금이다.';
             r.summary = '안 쓰는 물건을 중고거래로 정리해 목돈 30만 원을 만들었다.'; } }
       ]
@@ -1181,29 +1312,29 @@
       scene: '2028년 하반기. 고등학교 동창이 급등주 이야기를 들고 왔다. "이번엔 진짜다. 두 배는 간대." 통장에는 2년 치 목돈이 쌓였고, 메신저에는 "리딩방" 초대 링크까지 와 있다.',
       choices: [
         { id: 't4a', cat: '투자', icon: '🎲', label: '전 재산 급등주 올인', desc: '두 배 아니면 반토막. 운에 맡긴다.', impact: 9,
-          hints: function (s) { return [{ text: '운 판정', tone: 'luck' }, { text: '성공 확률 ' + Math.round(chanceT3(s) * 100) + '%', tone: 'luck' }, { text: '성공 ×1.9', tone: 'up' }, { text: '실패 ×0.4', tone: 'down' }]; },
+          hints: function () { return [{ text: '대박 아니면 쪽박', tone: 'luck' }, { text: '운에 맡겨본다', tone: 'luck' }, { text: '심장이 두근거린다', tone: 'warn' }]; },
           apply: function (s, r) {
-            var win = Math.random() < chanceT3(s);
-            s.netWorth = Math.round(s.netWorth * (win ? 1.9 : 0.40)); s.mental -= 10;
+            var win = Math.random() < gambleChance(s, chanceT3);
+            s.netWorth = Math.round(s.netWorth * (win ? gambleWinMult(s, 1.9) : gambleLoseMult(s, 0.40))); mLoss(s, 10);
             r.tag = win ? '🎲 급등주 대박!' : '🎲 급등주 반토막…';
             r.comment = win ? '두 배 가까이 불었다. 하지만 이 돈은 실력이 아니라 운이 준 선물이다.' : '반토막. 급등주는 항상 "이번엔 진짜"라고 말한다.';
             r.summary = win ? '전 재산을 급등주에 걸고 크게 불렸다.' : '전 재산을 급등주에 걸고 반토막을 맞았다.'; } },
-        { id: 't4b', cat: '투자', icon: '💼', label: '목돈의 20%만 베팅', desc: '기회는 잡되, 인생은 걸지 않는다.', impact: 6,
-          hints: function (s) { return [{ text: '운 판정', tone: 'luck' }, { text: '성공 확률 ' + Math.round(chanceT3B(s) * 100) + '%', tone: 'luck' }, { text: '성공 ×1.28', tone: 'up' }, { text: '실패 ×0.86', tone: 'down' }]; },
+        { id: 't4b', cat: '투자', icon: '💼', label: '목돈의 일부만 베팅', desc: '기회는 잡되, 인생은 걸지 않는다.', impact: 6,
+          hints: function () { return [{ text: '리스크가 꽤 크다', tone: 'warn' }, { text: '한 끗 차이 승부', tone: 'luck' }]; },
           apply: function (s, r) {
-            var win = Math.random() < chanceT3B(s);
-            s.netWorth = Math.round(s.netWorth * (win ? 1.28 : 0.86)); s.knowledge += 3; s.mental -= 3;
+            var win = Math.random() < gambleChance(s, chanceT3B);
+            s.netWorth = Math.round(s.netWorth * (win ? gambleWinMult(s, 1.28) : gambleLoseMult(s, 0.86))); kGain(s, 3); mLoss(s, 3);
             r.tag = win ? '💼 소액 베팅 성공!' : '💼 소액 베팅 실패…';
-            r.comment = win ? '20%만 걸었는데도 제법 묵직하다. 리스크 관리는 잃어도 다시 일어날 수 있게 한다.' : '20%만 걸었을 뿐인데도 아프다. 그래도 대부분은 지켰다. 그게 투자의 시작이다.';
-            r.summary = win ? '목돈의 20%만 급등주에 태워 짭짤하게 벌었다.' : '목돈의 20%만 급등주에 태웠다가 손실을 봤다.'; } },
+            r.comment = win ? '일부만 걸었는데도 제법 묵직하다. 리스크 관리는 잃어도 다시 일어날 수 있게 한다.' : '일부만 걸었을 뿐인데도 아프다. 그래도 대부분은 지켰다. 그게 투자의 시작이다.';
+            r.summary = win ? '목돈의 일부만 급등주에 태워 짭짤하게 벌었다.' : '목돈의 일부만 급등주에 태웠다가 손실을 봤다.'; } },
         { id: 't4c', cat: '투자', icon: '🛡️', label: '무시하고 지수 ETF 적립', desc: '급등주는 잊는다. 시장 전체를 산다.', impact: 7,
-          hints: function () { return [{ text: '금융지식 +6', tone: 'up' }, { text: '연 수익률 +0.3%p', tone: 'up' }, { text: '멘탈 +2', tone: 'up' }]; },
-          apply: function (s, r) { s.knowledge += 6; s.mental += 2; s.extraRate += 0.003;
+          hints: function () { return [{ text: '미래를 위한 투자', tone: 'up' }, { text: '꾸준히 쌓이는 선택', tone: 'ok' }]; },
+          apply: function (s, r) { kGain(s, 6); mGain(s, 2); s.extraRate += 0.003;
             r.comment = '아무것도 안 한 것 같지만, 시장 전체를 샀다. 지루함이 복리의 다른 이름이다.';
             r.summary = '급등주 유혹을 뿌리치고 지수 ETF 적립을 시작했다.'; } },
-        { id: 't4d', cat: '사기', icon: '💬', label: '주식 리딩방 유료 멤버십 100만 원 결제', desc: '"수익률 300% 인증" 사진이 가득했다. 결제한 순간 방이 조용해졌다.', impact: 1,
-          hints: function () { return [{ text: '순자산 -100만 (리딩방 사기)', tone: 'danger' }, { text: '멘탈 -6', tone: 'down' }]; },
-          apply: function (s, r) { s.netWorth -= 1000000; s.mental -= 6;
+        { id: 't4d', cat: '사기', icon: '💬', label: '주식 리딩방 유료 멤버십 결제', desc: '"수익률 300% 인증" 사진이 가득했다. 결제한 순간 방이 조용해졌다.', impact: 1,
+          hints: function () { return [{ text: '지출이 꽤 클지도?', tone: 'warn' }, { text: '헛돈이 나갈 듯', tone: 'danger' }]; },
+          apply: function (s, r) { s.netWorth -= 1000000; mLoss(s, 6);
             r.tag = '💬 리딩방 폭파…';
             r.comment = '인증 사진은 캡처였고, 방장은 다음 날 사라졌다. 수익률 300%는 당신의 100만 원으로 만든 숫자였다.';
             r.summary = '주식 리딩방 유료 멤버십에 100만 원을 날렸다.'; } }
@@ -1216,25 +1347,34 @@
       scene: '2029년. 회사에서도 "AI로 일하라"는 말이 나온다. 퇴근 후 두 시간, 뭘 할까?',
       choices: [
         { id: 't5a', cat: '부업', icon: '🤖', label: 'AI 자동화 부업 시작', desc: '밤마다 템플릿을 만들고 판다. 잠은 줄고 수입은 는다.', impact: 8,
-          hints: function (s) {
-            var h = [{ text: '월 현금흐름 +20만', tone: 'up' }, { text: '금융지식 +4', tone: 'up' }, { text: '멘탈 -7', tone: 'down' }];
-            if (hasItem(s, 'laptop')) h.push({ text: '💻 노트북 +8만', tone: 'ok' });
-            return h;
-          },
+          hints: function () { return [{ text: '두 번째 수입?', tone: 'up' }, { text: '체력 소모 주의', tone: 'down' }]; },
           apply: function (s, r) {
             var bonus = hasItem(s, 'laptop') ? 80000 : 0;
-            s.cashflow += 200000 + bonus; s.knowledge += 4; s.mental -= 7; s.sideBiz = true;
+            addSide(s, 200000 + bonus); kGain(s, 4); mLoss(s, 7); s.sideBiz = true;
             r.tag = bonus ? '💻 노트북 효과 발휘!' : '';
             r.comment = '남는 시간을 파는 사람은 월급을 두 번 받는다. 대신 몸이 두 번 일한다.';
-            r.summary = bonus ? '퇴근 후 AI 자동화 부업으로 두 번째 월급을 만들었다. (노트북 보너스 포함)' : '퇴근 후 AI 자동화 부업으로 두 번째 월급을 만들었다.'; } },
-        { id: 't5b', cat: '커리어', icon: '📈', label: '회사에서 AI 성과로 승진', desc: '회사 안에서 정면 돌파. 연봉 인상이 기다린다.', impact: 6,
-          hints: function () { return [{ text: '월급 +15만', tone: 'up' }, { text: '금융지식 +3', tone: 'up' }, { text: '멘탈 -3', tone: 'down' }]; },
-          apply: function (s, r) { raiseSalary(s, 150000); s.knowledge += 3; s.mental -= 3; s.luck += 1;
-            r.comment = '조직에서 인정받는 건 느리지만 확실하다. 연봉은 조용히 올라간다.';
-            r.summary = '회사에서 AI 성과를 내고 승진해 연봉을 올렸다.'; } },
+            r.summary = bonus ? '퇴근 후 AI 자동화 부업으로 두 번째 수입을 만들었다. (노트북 보너스 포함)' : '퇴근 후 AI 자동화 부업으로 두 번째 수입을 만들었다.'; } },
+        { id: 't5b', cat: '커리어', icon: '📈', label: '회사에서 AI 성과로 승진', desc: '회사 안에서 정면 돌파. 성과를 인정받으면 직급과 월급이 함께 오른다.', impact: 6,
+          hints: function () { return [{ text: '슬슬 승진 기회?', tone: 'up' }, { text: '운에 맡겨본다', tone: 'luck' }, { text: '커리어가 한 칸 올라간다', tone: 'ok' }]; },
+          apply: function (s, r) {
+            var win = Math.random() < promoChance(s);
+            if (win) {
+              var beforeLevel = s.jobLevel;
+              var pr = promoteJob(s);
+              kGain(s, 3); mLoss(s, 3); lGain(s, 1);
+              r.tag = '📈 승진 성공!';
+              r.comment = '조직에서 인정받는 건 느리지만 확실하다. 오늘 회의실의 시선이 달라졌다.';
+              r.summary = pr.leveled ? (JOBS[s.jobId].name + ' ' + pr.title + '(으)로 승진해 월급이 ' + fmtShort(pr.delta) + '원 올랐다.') : (JOBS[s.jobId].name + ' 성과를 인정받아 월급이 ' + fmtShort(pr.delta) + '원 올랐다.');
+            } else {
+              raiseSalary(s, 50000); kGain(s, 1); mLoss(s, 4);
+              r.tag = '📈 승진 불발…';
+              r.comment = '성과는 있었지만 자리는 하나뿐이었다. 그래도 다음 인사 때 이름은 올라가 있다.';
+              r.summary = 'AI 성과로 승진을 노렸지만 아쉽게 불발됐다.';
+            }
+          } },
         { id: 't5c', cat: '라이프', icon: '🏃', label: '퇴근 후 러닝·헬스 시작', desc: '돈은 안 늘지만 몸과 멘탈이 회복된다.', impact: 5,
-          hints: function () { return [{ text: '멘탈 +10', tone: 'up' }, { text: '운 +3', tone: 'up' }]; },
-          apply: function (s, r) { s.mental += 10; s.luck += 3;
+          hints: function () { return [{ text: '체력이 회복된다', tone: 'up' }, { text: '소소한 행복', tone: 'up' }]; },
+          apply: function (s, r) { mGain(s, 10); lGain(s, 3);
             r.comment = '통장은 그대로지만 심박수가 정상으로 돌아왔다. 몸도 자산이다.';
             r.summary = '퇴근 후 러닝으로 무너진 체력과 멘탈을 챙겼다.'; } }
       ]
@@ -1245,30 +1385,30 @@
       title: '옥탑방 탈출, 첫 이사',
       scene: '2029년 하반기. 옥탑방 재계약 시즌이다. 겨울엔 성에, 여름엔 냉방기 없는 옥상. 통장에도 제법 목돈이 모였다. 이 옥상에서 내려갈까, 아니면 한 번 더 버틸까?',
       choices: [
-        { id: 't6a', cat: '주거', icon: '🏘️', label: '원룸으로 이사 — 방 하나는 내 것', desc: '작지만 내 공간. 단칸 도면이 넓어지고 외관 꾸미기 자리가 늘어난다.',
+        { id: 't6a', cat: '주거', icon: '🏘️', label: '원룸으로 이사 — 방 하나는 내 것', desc: '작지만 내 공간. 단칸 도면이 넓어지고 외관 꾸미기 자리가 늘어난다. 월세와 관리비, 식비가 함께 오른다.',
           impact: 6,
           locked: function (s) { return s.netWorth < 5000000; },
           lockText: function (s) { return '🔒 순자산 500만 원 이상 필요 (현재 ' + fmtShort(s.netWorth) + '원)'; },
-          hints: function () { return [{ text: '멘탈 +5', tone: 'up' }, { text: '순자산 -60만 (이사비)', tone: 'down' }, { text: '월 CF -15만 (월세↑)', tone: 'warn' }, { text: '주거 → 원룸', tone: 'up' }]; },
-          apply: function (s, r) { s.netWorth -= 600000; s.mental += 5; moveHousing(s, '원룸');
-            r.comment = '첫 이사. 방 하나가 넓어지자 마음의 면적도 조금 넓어졌다. 옥상 계단과는 이제 안녕.';
-            r.summary = '옥탑방을 떠나 원룸으로 첫 이사를 했다.'; } },
-        { id: 't6b', cat: '주거', icon: '🏢', label: '오피스텔로 이사 — 삶의 질 업그레이드', desc: '보안·편의시설까지. 도면이 더 넓어지고 외관 3슬롯이 열린다.',
+          hints: function () { return [{ text: '새로운 시작', tone: 'up' }, { text: '집이 넓어지고 지갑은 얇아진다', tone: 'warn' }, { text: '생활비가 오른다', tone: 'warn' }]; },
+          apply: function (s, r) { s.netWorth -= 600000; mGain(s, 5); moveHousing(s, '원룸');
+            r.comment = '첫 이사. 방 하나가 넓어지자 마음의 면적도 조금 넓어졌다. 다만 월세·관리비가 매달 더 빠져나간다.';
+            r.summary = '옥탑방을 떠나 원룸으로 첫 이사를 했다. (월세·관리비 상승)'; } },
+        { id: 't6b', cat: '주거', icon: '🏢', label: '오피스텔로 이사 — 삶의 질 업그레이드', desc: '보안·편의시설까지. 도면이 더 넓어지고 외관 3슬롯이 열린다. 월세와 관리비, 식비 부담이 크게 늘어난다.',
           impact: 5,
           locked: function (s) { return s.netWorth < 10000000; },
           lockText: function (s) { return '🔒 순자산 1,000만 원 이상 필요 (현재 ' + fmtShort(s.netWorth) + '원)'; },
-          hints: function () { return [{ text: '멘탈 +7', tone: 'up' }, { text: '금융지식 +1', tone: 'up' }, { text: '순자산 -120만 (이사비)', tone: 'down' }, { text: '월 CF -35만 (월세↑)', tone: 'warn' }, { text: '주거 → 오피스텔', tone: 'up' }]; },
-          apply: function (s, r) { s.netWorth -= 1200000; s.mental += 7; s.knowledge += 1; moveHousing(s, '오피스텔');
-            r.comment = '주거는 사치가 아니라 생산 설비다. 다만 월세가 달마다 더 빠져나간다.';
-            r.summary = '오피스텔로 이사해 월세를 더 내고 삶의 질을 올렸다.'; } },
+          hints: function () { return [{ text: '삶의 질이 올라간다', tone: 'up' }, { text: '지출이 꽤 클지도?', tone: 'warn' }, { text: '고정비 부담이 커진다', tone: 'danger' }]; },
+          apply: function (s, r) { s.netWorth -= 1200000; mGain(s, 7); kGain(s, 1); moveHousing(s, '오피스텔');
+            r.comment = '주거는 사치가 아니라 생산 설비다. 다만 월세와 관리비가 달마다 더 빠져나간다.';
+            r.summary = '오피스텔로 이사해 월세·관리비 부담이 늘고 삶의 질을 올렸다.'; } },
         { id: 't6c', cat: '주거', icon: '🏚️', label: '옥탑방에 계속 산다', desc: '가장 싸다. 대신 끝없는 겨울이 온다.', impact: 4,
-          hints: function () { return [{ text: '월 현금흐름 +4만', tone: 'up' }, { text: '멘탈 -3', tone: 'down' }]; },
-          apply: function (s, r) { s.cashflow += 40000; s.mental -= 3;
-            r.comment = '그 옥상은 당신의 자존감보다 당신의 잔고를 더 많이 지켜줬다.';
+          hints: function () { return [{ text: '고정비가 가벼워진다', tone: 'ok' }, { text: '지출이 꽤 줄어든다', tone: 'up' }, { text: '겨울은 춥다', tone: 'warn' }]; },
+          apply: function (s, r) { cutFixed(s, 'food', 40000); mLoss(s, 3);
+            r.comment = '그 옥상은 당신의 자존감보다 당신의 잔고를 더 많이 지켜줬다. 배달도 줄고 장도 아꼈다.';
             r.summary = '가장 싼 옥탑방에 눌러앉아 고정비를 아꼈다.'; } },
-        { id: 't6d', cat: '사기', icon: '🔑', label: '지인 소개 반지하 원룸 — 계약금만 먼저 송금', desc: '시세보다 20만 원 싸다는 말에 계좌로 계약금을 보냈다. 그 뒤 연락이 끊겼다.', impact: 1,
-          hints: function () { return [{ text: '순자산 -80만 (계약금 먹튀)', tone: 'danger' }, { text: '멘탈 -8', tone: 'down' }]; },
-          apply: function (s, r) { s.netWorth -= 800000; s.mental -= 8;
+        { id: 't6d', cat: '사기', icon: '🔑', label: '지인 소개 반지하 원룸 — 계약금만 먼저 송금', desc: '시세보다 싸다는 말에 계좌로 계약금을 보냈다. 그 뒤 연락이 끊겼다.', impact: 1,
+          hints: function () { return [{ text: '대박 아니면 쪽박', tone: 'luck' }, { text: '헛돈이 나갈 듯', tone: 'danger' }]; },
+          apply: function (s, r) { s.netWorth -= 800000; mLoss(s, 8);
             r.tag = '🔑 계약금 먹튀…';
             r.comment = '등기부등본도, 집주인 확인도 없이 보낸 계약금. "지인 소개"라는 말이 경계심을 풀었다.';
             r.summary = '지인 소개라 믿고 보낸 원룸 계약금 80만 원을 먹혔다.'; } }
@@ -1281,65 +1421,109 @@
       scene: '2030년 2월. 연말정산 환급금 62만 원이 입금됐다. 없던 돈이 생기면 사람은 달라진다. 카드사 할부 안내 문자도 때맞춰 도착했다.',
       choices: [
         { id: 't7a', cat: '재테크', icon: '🏦', label: '전액 비상금 통장으로', desc: '3개월치 비상금. 이제 갑자기 일이 생겨도 안 흔들린다.', impact: 6,
-          hints: function () { return [{ text: '순자산 +62만', tone: 'up' }, { text: '비상금 확보', tone: 'ok' }, { text: '멘탈 +2', tone: 'up' }]; },
-          apply: function (s, r) { s.netWorth += 620000; s.emergency = true; s.mental += 2;
+          hints: function () { return [{ text: '든든한 방패', tone: 'ok' }, { text: '미래를 위한 투자', tone: 'up' }]; },
+          apply: function (s, r) { s.netWorth += 620000; s.emergency = true; mGain(s, 2);
             r.comment = '비상금은 쓰라고 있는 게 아니다. 안 써도 되는 날을 위해 있다.';
             r.summary = '연말정산 환급금을 비상금 통장에 그대로 묻었다.'; } },
         { id: 't7b', cat: '재테크', icon: '📚', label: '재테크 강의·책에 투자', desc: '환급금 대부분을 내 머리에 넣는다.', impact: 7,
-          hints: function () { return [{ text: '금융지식 +8', tone: 'up' }, { text: '순자산 +8만', tone: 'up' }]; },
-          apply: function (s, r) { s.netWorth += 80000; s.knowledge += 8;
+          hints: function () { return [{ text: '미래를 위한 투자', tone: 'up' }, { text: '공부가 되는 선택', tone: 'ok' }]; },
+          apply: function (s, r) { s.netWorth += 80000; kGain(s, 8);
             r.comment = '강의료가 아깝다는 사람은 대부분 강의를 안 듣는다. 지식은 배당을 준다.';
             r.summary = '환급금 대부분을 재테크 공부에 투자했다.'; } },
-        { id: 't7c', cat: '소비', icon: '🛍️', label: '환급금에 카드 할부 보태 명품 가방·신형 가전 지름', desc: '환급금은 "공돈"처럼 느껴졌다. 결제 버튼은 너무 쉬웠다.', impact: 2,
-          hints: function () { return [{ text: '멘탈 +8', tone: 'up' }, { text: '순자산 -40만', tone: 'down' }, { text: '월 CF -4만 (할부)', tone: 'danger' }]; },
-          apply: function (s, r) { s.netWorth -= 400000; s.cashflow -= 40000; s.mental += 8;
+        { id: 't7c', cat: '소비', icon: '🛍️', label: '환급금에 할부를 보태 명품 가방·신형 가전 지름', desc: '환급금은 "공돈"처럼 느껴졌다. 결제 버튼은 너무 쉬웠다.', impact: 2,
+          hints: function () { return [{ text: '소소한 행복', tone: 'up' }, { text: '지출이 꽤 클지도?', tone: 'down' }, { text: '매달 나가는 돈이 늘어난다', tone: 'danger' }]; },
+          apply: function (s, r) { s.netWorth -= 400000; addFixed(s, 40000); mGain(s, 8);
             r.tag = '🛍️ 충동구매·할부 늪';
             r.comment = '환급금 62만 원은커녕, 카드 할부만 남았다. 기분은 좋았지만 통장은 더 얇아졌다.';
-            r.summary = '환급금에 할부를 보태 명품과 가전을 질러 빚이 늘었다.'; } }
+            r.summary = '환급금에 할부를 보태 명품과 가전을 질러 빚과 할부금이 늘었다.'; } },
+        { id: 't7d', cat: '소비', icon: '🍿', label: '환급금으로 배달·구독 서비스 결제', desc: '배달 앱과 OTT 구독을 몇 개 더 결제했다. 편리함은 매달 청구서로 돌아온다.', impact: 2,
+          hints: function () { return [{ text: '당장은 즐겁다', tone: 'up' }, { text: '매달 나가는 돈이 늘어난다', tone: 'warn' }]; },
+          apply: function (s, r) { addFixed(s, 70000); mGain(s, 5);
+            r.tag = '📺 배달·구독 늘리기';
+            r.comment = '환급금은 금세 사라지고, 매달 나가는 구독료만 남았다. 편리함의 청구서는 조용히 온다.';
+            r.summary = '환급금으로 배달·구독 서비스를 늘려 매달 고정지출이 늘었다.'; } }
       ]
     },
     /* ---------- T8 · 2030 하반기 ---------- */
     {
       kicker: '위기 분기', icon: '⚠️',
-      title: '비상금 위기: 구조조정',
-      scene: '2030년 하반기. 회사가 구조조정을 발표했다. 3개월 무급휴직 또는 권고사직. 통장 잔고를 보면…',
+      title: function (s) {
+        if (s.jobId === 'civil') return '비상금 위기: 조직 개편';
+        if (s.jobId === 'part') return '비상금 위기: 근무 시간 반토막';
+        if (s.jobId === 'founder' || s.jobId === 'proinvestor') return '비상금 위기: 경기 침체';
+        return '비상금 위기: 구조조정';
+      },
+      scene: function (s) {
+        if (s.jobId === 'civil') return '2030년 하반기. 조직 개편으로 부서가 통째로 바뀔 수 있다는 소문이 돈다. 공무원은 잘리지 않지만, 원치 않는 부서로 전보될 수 있다. 통장 잔고를 보면…';
+        if (s.jobId === 'part') return '2030년 하반기. 매장 인원 감축으로 근무 시간이 반토막 났다. 알바는 해고가 없지만, 버는 돈이 갑자기 줄면 위기다. 통장 잔고를 보면…';
+        if (s.jobId === 'founder' || s.jobId === 'proinvestor') return '2030년 하반기. 경기가 얼어붙으며 수입이 흔들린다. 고용주인 당신은 잘릴 걱정은 없지만, 매출과 수익률이 곧 월급이다. 통장 잔고를 보면…';
+        return '2030년 하반기. 회사가 구조조정을 발표했다. 3개월 무급휴직 또는 권고사직. 통장 잔고를 보면…';
+      },
       choices: [
         { id: 't8a', cat: '위기', icon: '🧯', label: '비상금으로 버틴다', desc: '비상금이 있으면 무사히 넘긴다. 없으면 카드빚으로 메운다.', impact: 7,
-          hints: function (s) { return [s.emergency ? { text: '✅ 비상금 있음', tone: 'ok' } : { text: '⚠ 비상금 없음 · 순자산 -350만', tone: 'danger' }, { text: '멘탈 +2 / -10', tone: 'warn' }]; },
+          hints: function () { return [{ text: '준비됐다면 무사하다', tone: 'ok' }, { text: '빈손이면 뼈아프다', tone: 'warn' }]; },
           apply: function (s, r) {
-            if (s.emergency) { s.mental += 2; s.knowledge += 2;
+            if (isSecureJob(s)) {
+              mGain(s, 2); kGain(s, 1);
+              r.tag = '🛡️ 구조조정 대상 아님';
+              if (s.jobId === 'civil') r.comment = '공무원은 구조조정 명단에 오르지 않는다. 대신 원치 않는 부서로 전보됐다. 그래도 월급은 그대로다.';
+              else if (s.jobId === 'part') r.comment = '알바는 잘리지 않는다. 근무 시간이 줄었지만 회사원처럼 짐을 쌀 일은 없다.';
+              else r.comment = '내가 고용주다. 구조조정은 남의 회사 이야기다. 다만 매출이 줄어든 건 뼈아프다.';
+              r.summary = JOBS[s.jobId].name + '은(는) 구조조정 대상이 아니라 위기를 무사히 넘겼다.';
+            } else if (s.emergency) {
+              mGain(s, 2); kGain(s, 2);
               r.tag = '🧯 비상금 방어 성공';
               r.comment = '비상금의 가치는 위기가 왔을 때만 보인다. 다행히 준비돼 있다.';
               r.summary = '무급휴직 위기를 비상금으로 무사히 넘겼다.';
-            } else { s.netWorth -= 3500000; s.mental -= 10;
+            } else {
+              var loss = (s.pers === 'optimist') ? 3000000 : 3500000;
+              s.netWorth -= loss; mLoss(s, 10);
               r.tag = '⚠ 비상금 없음 · 카드빚 발생';
-              r.comment = '비상금이 없으면 위기가 한 달 만에 빚으로 바뀐다. 350만 원이 순식간에 사라졌다.';
-              r.summary = '비상금 없이 위기를 맞아 카드빚 350만 원을 냈다.'; } } },
-        { id: 't8b', cat: '커리어', icon: '🚀', label: '이직 스퍼트 — 판을 옮긴다', desc: '위기는 기회. 포트폴리오를 들고 판을 옮긴다. 실패하면 실직이다.', impact: 8,
-          hints: function (s) {
-            return [{ text: '운 판정', tone: 'luck' }, { text: '성공 확률 ' + Math.round(chanceNego(s) * 100) + '%', tone: 'luck' }, { text: '성공 월급 +20만', tone: 'up' }, { text: '실패 시 알바로 강등', tone: 'danger' }];
-          },
+              r.comment = '비상금이 없으면 위기가 한 달 만에 빚으로 바뀐다. ' + fmtShort(loss) + '원이 순식간에 사라졌다.';
+              r.summary = '비상금 없이 위기를 맞아 카드빚 ' + fmtShort(loss) + '원을 냈다.';
+            }
+          } },
+        { id: 't8b', cat: '커리어', icon: '🚀', label: '이직 스퍼트 — 판을 옮긴다', desc: '위기는 기회. 포트폴리오를 들고 판을 옮긴다. 실패하면 실직 위험이 있다.', impact: 8,
+          hints: function () { return [{ text: '커리어가 한 칸 올라간다', tone: 'up' }, { text: '운에 맡겨본다', tone: 'luck' }, { text: '실패하면 벼랑 끝', tone: 'warn' }]; },
           apply: function (s, r) {
-            var win = Math.random() < chanceNego(s);
-            if (win) { raiseSalary(s, 200000); s.knowledge += 2; s.luck += 2; s.mental -= 6;
+            var win = Math.random() < switchChance(s);
+            if (win) {
+              var prevJob = s.jobId;
+              var target = switchJobNext(s);
+              var raiseNote = '';
+              if (!target) { var d = Math.round(s.salary * 0.15 / 10000) * 10000; raiseSalary(s, d); raiseNote = '월급이 ' + fmtShort(d) + '원 올랐다.'; }
+              mLoss(s, 6); lGain(s, 2);
               r.tag = '🚀 이직 스퍼트 성공!';
-              r.comment = '구조조정은 무서웠지만, 그 덕에 이력서를 뒤집어썼다. 연봉이 조용히 올랐다.';
-              r.summary = '구조조정을 기회로 삼아 이직해 연봉을 올렸다.';
-            } else { setJob(s, 'part', 1); s.mental -= 12;
+              r.comment = target ? ('구조조정은 무서웠지만, 그 덕에 이력서를 뒤집어썼다. ' + JOBS[prevJob].name + '에서 ' + JOBS[target].name + '(으)로 판을 옮겼다.') : '구조조정은 무서웠지만, 그 덕에 이력서를 뒤집어썼다. ' + raiseNote;
+              r.summary = target ? (JOBS[prevJob].name + '에서 ' + JOBS[target].name + '(으)로 이직해 커리어를 키웠다.') : '이직 스퍼트로 연봉을 끌어올렸다.';
+            } else if (isSecureJob(s)) {
+              mLoss(s, 8); kGain(s, 1);
+              r.tag = '😖 이직 불발…';
+              r.comment = s.jobId === 'part' ? '알바에서 더 좋은 자리로 바로 옮기긴 어려웠다. 그래도 잘릴 걱정은 없다.' : '떠날 자리가 없었다. 원래 자리를 지키는 것도 전략이다.';
+              r.summary = '이직 스퍼트에 나섰지만 자리를 옮기지 못했다.';
+            } else if (Math.random() < ((s.pers === 'optimist') ? 0.15 : 0.30)) {
+              setJob(s, 'part', 1); mLoss(s, 12);
               r.tag = '💥 실직… 알바로 강등';
               r.comment = '옮길 자리가 없었다. 당장의 생계를 위해 편의점 알바부터 시작했다. 커리어는 다시 바닥부터.';
-              r.summary = '이직에 실패해 실직, 편의점 알바로 강등됐다.'; } } },
+              r.summary = '이직에 실패해 실직, 편의점 알바로 강등됐다.';
+            } else {
+              mLoss(s, 8);
+              r.tag = '😖 이직 불발…';
+              r.comment = '마지막 면접에서 고개를 저었다. 다행히 자리는 지켰다. 다음 기회를 노려야 한다.';
+              r.summary = '이직에 도전했지만 불발됐다. 그래도 실직은 면했다.';
+            }
+          } },
         { id: 't8c', cat: '커리어', icon: '🤝', label: '회사에 남아 버틴다', desc: '성과급과 잔류를 약속받았다. 대신 야근이 길어진다.', impact: 4,
-          hints: function () { return [{ text: '월 현금흐름 +3만', tone: 'up' }, { text: '멘탈 -8', tone: 'down' }]; },
-          apply: function (s, r) { s.cashflow += 30000; s.mental -= 8;
+          hints: function () { return [{ text: '자리를 지킨다', tone: 'ok' }, { text: '체력 소모 주의', tone: 'down' }]; },
+          apply: function (s, r) { var amt = (s.pers === 'workaholic') ? 80000 : 50000; raiseSalary(s, amt); mLoss(s, 8);
             r.comment = '살아남았다. 통장은 견뎠고, 마음은 조금 낡았다.';
             r.summary = '구조조정을 야근으로 버텨내며 자리를 지켰다.'; } },
-        { id: 't8d', cat: '위기', icon: '📄', label: '권고사직 수락 — 위로금 받고 나온다', desc: '위로금 200만 원을 받고 짐을 쌌다. 당분간은 알바로 버텨야 한다.',
+        { id: 't8d', cat: '위기', icon: '📄', label: '권고사직 수락 — 위로금 받고 나온다', desc: '위로금을 받고 짐을 쌌다. 당분간은 알바로 버텨야 한다.',
           impact: 3,
-          locked: function (s) { return s.jobId === 'part'; },
-          lockText: function () { return '이미 알바예요 — 받을 위로금이 없습니다'; },
-          hints: function () { return [{ text: '순자산 +200만 (위로금)', tone: 'up' }, { text: '알바로 강등', tone: 'danger' }, { text: '멘탈 -6', tone: 'down' }]; },
-          apply: function (s, r) { s.netWorth += 2000000; setJob(s, 'part', 1); s.mental -= 6;
+          locked: function (s) { return isSecureJob(s); },
+          lockText: function () { return '🔒 구조조정 대상이 아니에요 (공무원·알바·사업가·투자자)'; },
+          hints: function () { return [{ text: '목돈이 생긴다', tone: 'up' }, { text: '커리어는 다시 바닥부터', tone: 'danger' }]; },
+          apply: function (s, r) { s.netWorth += 2000000; setJob(s, 'part', 1); mLoss(s, 6);
             r.tag = '📄 권고사직 수락';
             r.comment = '위로금 200만 원은 잠깐의 숨통이었다. 하지만 직업은 편의점 알바로 돌아갔다.';
             r.summary = '권고사직을 수락해 위로금 200만 원을 받고 알바로 강등됐다.'; } }
@@ -1352,23 +1536,23 @@
       scene: '2031년 상반기. 아침에 일어나는 게 예전 같지 않다. 커피로 시작해 커피로 끝나는 하루. 몸이 먼저 신호를 보낸다.',
       choices: [
         { id: 't9a', cat: '라이프', icon: '🏖️', label: '2주 반차로 재충전', desc: '돈은 나가지만, 꺼진 불씨를 다시 지핀다.', impact: 5,
-          hints: function () { return [{ text: '멘탈 +12', tone: 'up' }, { text: '운 +3', tone: 'up' }, { text: '순자산 -80만', tone: 'down' }]; },
-          apply: function (s, r) { s.netWorth -= 800000; s.mental += 12; s.luck += 3;
+          hints: function () { return [{ text: '마음이 편안해진다', tone: 'up' }, { text: '지출이 꽤 클지도?', tone: 'warn' }]; },
+          apply: function (s, r) { s.netWorth -= 800000; mGain(s, 12); lGain(s, 3);
             r.comment = '쉬는 것도 비용이다. 다만 꺼진 사람은 아무리 빨리 달려도 제자리다.';
             r.summary = '2주 휴가로 번아웃을 끊고 멘탈을 회복했다.'; } },
         { id: 't9b', cat: '부업', icon: '⚡', label: '주말 부업을 더 돌린다', desc: '지금은 멈추면 뒤처진다는 불안이 앞선다.', impact: 5,
-          hints: function () { return [{ text: '월 현금흐름 +12만', tone: 'up' }, { text: '금융지식 +1', tone: 'up' }, { text: '멘탈 -10', tone: 'down' }]; },
-          apply: function (s, r) { s.cashflow += 120000; s.mental -= 10; s.knowledge += 1;
+          hints: function () { return [{ text: '통장이 두툼해진다', tone: 'up' }, { text: '체력 소모 주의', tone: 'danger' }]; },
+          apply: function (s, r) { addSide(s, 120000); mLoss(s, 10); kGain(s, 1);
             r.comment = '통장은 두꺼워졌지만 눈 밑이 더 짙어졌다. 번아웃은 청구서처럼 나중에 온다.';
             r.summary = '번아웃을 참고 주말 부업을 늘려 수입을 더 냈다.'; } },
         { id: 't9c', cat: '라이프', icon: '🧘', label: '운동·식단 챌린지', desc: '매일 30분, 셀프 체력 관리를 시작한다.', impact: 6,
-          hints: function () { return [{ text: '멘탈 +7', tone: 'up' }, { text: '운 +2', tone: 'up' }, { text: '월 CF -2만', tone: 'down' }]; },
-          apply: function (s, r) { s.cashflow -= 20000; s.mental += 7; s.luck += 2; s.knowledge += 1;
+          hints: function () { return [{ text: '체력이 회복된다', tone: 'up' }, { text: '소소한 지출', tone: 'warn' }]; },
+          apply: function (s, r) { addFixed(s, 20000); mGain(s, 7); lGain(s, 2); kGain(s, 1);
             r.comment = '돈이 가장 적게 드는 자기계발은 땀이다. 체력이 멘탈의 인프라다.';
             r.summary = '운동과 식단으로 체력과 멘탈을 함께 끌어올렸다.'; } },
         { id: 't9d', cat: '위기', icon: '🏥', label: '밤샘 야근으로 성과급 노린다', desc: '성과급은 나왔지만, 며칠 뒤 응급실에서 깨어났다. 병원비가 성과급보다 컸다.', impact: 1,
-          hints: function () { return [{ text: '월 CF +10만 (성과급)', tone: 'up' }, { text: '순자산 -200만 (병원비)', tone: 'danger' }, { text: '멘탈 -15', tone: 'down' }]; },
-          apply: function (s, r) { s.cashflow += 100000; s.netWorth -= 2000000; s.mental -= 15;
+          hints: function () { return [{ text: '대박 아니면 쪽박', tone: 'luck' }, { text: '몸이 먼저 신호를 보낸다', tone: 'danger' }]; },
+          apply: function (s, r) { addSide(s, 100000); s.netWorth -= 2000000; mLoss(s, 15);
             r.tag = '🏥 과로로 응급실行';
             r.comment = '성과급 10만 원을 벌려고 병원비 200만 원을 썼다. 건강은 나중에 청구된다.';
             r.summary = '밤샘 야근 끝에 과로로 쓰러져 병원비 200만 원을 냈다.'; } }
@@ -1380,22 +1564,22 @@
       title: '넓히는 삶, 투룸으로?',
       scene: '2031년 하반기. 이제는 침실과 거실을 나눠 쓰고 싶다. 소파에 앉아 TV를 보고 싶다는 사소한 로망이 2년째 머릿속에 산다.',
       choices: [
-        { id: 't10a', cat: '주거', icon: '🚪', label: '투룸으로 이사 — 침실+거실 분리', desc: '드디어 공간이 나뉜다. 평면도에 침실과 거실이 따로 생긴다.',
+        { id: 't10a', cat: '주거', icon: '🚪', label: '투룸으로 이사 — 침실+거실 분리', desc: '드디어 공간이 나뉜다. 평면도에 침실과 거실이 따로 생긴다. 월세와 관리비, 식비가 오른다.',
           impact: 7,
           locked: function (s) { return s.netWorth < 25000000; },
           lockText: function (s) { return '🔒 순자산 2,500만 원 이상 필요 (현재 ' + fmtShort(s.netWorth) + '원)'; },
-          hints: function () { return [{ text: '멘탈 +7', tone: 'up' }, { text: '순자산 -150만 (이사비)', tone: 'down' }, { text: '월 CF -25만 (주거비↑)', tone: 'warn' }, { text: '주거 → 투룸', tone: 'up' }]; },
-          apply: function (s, r) { s.netWorth -= 1500000; s.mental += 7; moveHousing(s, '투룸');
-            r.comment = '문 하나가 공간을 둘로 나눴다. 일하는 자리와 쉬는 자리가 분리되자 하루가 길어졌다.';
+          hints: function () { return [{ text: '새로운 공간', tone: 'up' }, { text: '집이 넓어지고 지갑은 얇아진다', tone: 'warn' }, { text: '고정비 부담이 커진다', tone: 'warn' }]; },
+          apply: function (s, r) { s.netWorth -= 1500000; mGain(s, 7); moveHousing(s, '투룸');
+            r.comment = '문 하나가 공간을 둘로 나눴다. 일하는 자리와 쉬는 자리가 분리되자 하루가 길어졌다. 월세·관리비도 조금 올랐다.';
             r.summary = '투룸으로 이사해 침실과 거실을 따로 가졌다.'; } },
         { id: 't10b', cat: '재테크', icon: '💰', label: '지금 집 유지 + 차액을 투자', desc: '이사 대신 보증금·월세 차액을 투자로 돌린다.', impact: 6,
-          hints: function () { return [{ text: '월 현금흐름 +4만', tone: 'up' }, { text: '연 수익률 +0.25%p', tone: 'up' }, { text: '금융지식 +3', tone: 'up' }]; },
-          apply: function (s, r) { s.cashflow += 40000; s.extraRate += 0.0025; s.knowledge += 3;
+          hints: function () { return [{ text: '미래를 위한 투자', tone: 'up' }, { text: '꾸준히 쌓이는 선택', tone: 'ok' }]; },
+          apply: function (s, r) { addSide(s, 40000); s.extraRate += 0.0025; kGain(s, 3);
             r.comment = '남들이 이사할 때 나는 시장에 투자했다. 남의 현관이 아니라 내 자산을 넓혔다.';
             r.summary = '이사를 미루고 차액을 투자에 보태 복리 씨앗을 심었다.'; } },
         { id: 't10c', cat: '주거', icon: '🛋️', label: '지금 집에 정착해 살림 자랑', desc: '이사 대신 가구와 소품에 투자해 집을 내 취향으로 채운다.', impact: 4,
-          hints: function () { return [{ text: '멘탈 +6', tone: 'up' }, { text: '운 +1', tone: 'up' }, { text: '순자산 -60만', tone: 'down' }]; },
-          apply: function (s, r) { s.netWorth -= 600000; s.mental += 6; s.luck += 1;
+          hints: function () { return [{ text: '소소한 행복', tone: 'up' }, { text: '지갑이 가벼워진다', tone: 'warn' }]; },
+          apply: function (s, r) { s.netWorth -= 600000; mGain(s, 6); lGain(s, 1);
             r.comment = '집이 좁아도 취향을 채우는 데는 충분한 크기였다. 사는 곳이 곧 기분이다.';
             r.summary = '이사 대신 살림을 늘려 지금 집을 더 내 집처럼 꾸몄다.'; } }
       ]
@@ -1407,20 +1591,20 @@
       scene: '2032년 상반기. 이제 통장에 "목돈"이라 부를 만한 숫자가 보인다. 어떻게 굴릴까?',
       choices: [
         { id: 't11a', cat: '투자', icon: '📈', label: '미국 지수 ETF 적립 계속', desc: '사고, 지우고, 잊는다. 10년의 복리를 맡긴다.', impact: 7,
-          hints: function () { return [{ text: '금융지식 +5', tone: 'up' }, { text: '연 수익률 +0.7%p', tone: 'up' }, { text: '멘탈 +2', tone: 'up' }]; },
-          apply: function (s, r) { s.knowledge += 5; s.mental += 2; s.extraRate += 0.007; s.indexETF = true;
+          hints: function () { return [{ text: '미래를 위한 투자', tone: 'up' }, { text: '꾸준히 쌓이는 선택', tone: 'ok' }]; },
+          apply: function (s, r) { kGain(s, 5); mGain(s, 2); s.extraRate += 0.007; s.indexETF = true;
             r.comment = '시장을 이기려 하지 않았다. 시장을 사는 쪽이 결국 이겼다.';
             r.summary = '매달 지수 ETF를 적립하며 복리의 기계를 돌렸다.'; } },
         { id: 't11b', cat: '투자', icon: '🏢', label: '배당주·리츠로 현금흐름 만들기', desc: '주가가 흔들려도 배당은 들어온다.', impact: 6,
-          hints: function () { return [{ text: '월 현금흐름 +10만', tone: 'up' }, { text: '금융지식 +3', tone: 'up' }]; },
-          apply: function (s, r) { s.cashflow += 100000; s.knowledge += 3;
+          hints: function () { return [{ text: '꾸준히 들어오는 돈', tone: 'up' }, { text: '괜찮은 선택', tone: 'ok' }]; },
+          apply: function (s, r) { addSide(s, 100000); kGain(s, 3);
             r.comment = '돈이 일하게 만들었다. 잠 잘 때도 통장에 잔돈이 떨어진다.';
             r.summary = '배당주와 리츠에서 매달 현금흐름을 만들었다.'; } },
         { id: 't11c', cat: '투자', icon: '🪙', label: '코인·레버리지에 승부', desc: '두 배 아니면 반토막. 심장이 먼저 튀어나온다.', impact: 9,
-          hints: function (s) { return [{ text: '운 판정', tone: 'luck' }, { text: '성공 확률 ' + Math.round(chanceT8(s) * 100) + '%', tone: 'luck' }, { text: '성공 ×2.2', tone: 'up' }, { text: '실패 ×0.28 (레버리지 청산)', tone: 'danger' }]; },
+          hints: function () { return [{ text: '대박 아니면 쪽박', tone: 'luck' }, { text: '리스크가 꽤 크다', tone: 'danger' }, { text: '운에 맡겨본다', tone: 'luck' }]; },
           apply: function (s, r) {
-            var win = Math.random() < chanceT8(s);
-            s.netWorth = Math.round(s.netWorth * (win ? 2.2 : 0.28)); s.mental -= 12;
+            var win = Math.random() < gambleChance(s, chanceT8);
+            s.netWorth = Math.round(s.netWorth * (win ? gambleWinMult(s, 2.2) : gambleLoseMult(s, 0.28))); mLoss(s, 12);
             r.tag = win ? '🪙 레버리지 성공!' : '🪙 레버리지 청산…';
             r.comment = win ? '하늘이 도왔다. 다음에는 안 도울 수도 있다는 게 문제다.' : '레버리지는 달콤했다. 청산은 냉정했다. 계좌의 70%가 사라졌다.';
             r.summary = win ? '코인·레버리지에 승부를 걸고 크게 불렸다.' : '코인·레버리지에 승부를 걸었다가 강제 청산당했다.'; } }
@@ -1433,18 +1617,29 @@
       scene: '2032년 하반기. 회사 공지가 떴다. "AI 도구 도입으로 일하는 방식이 바뀝니다." 익숙한 업무는 사라지고, 새 도구는 날마다 낯설다.',
       choices: [
         { id: 't12a', cat: '커리어', icon: '📚', label: 'AI 자격증·재교육에 투자', desc: '퇴근 후 온라인 강의. 배우는 사람이 살아남는다.', impact: 6,
-          hints: function () { return [{ text: '금융지식 +8', tone: 'up' }, { text: '월급 +8만', tone: 'up' }, { text: '순자산 -80만', tone: 'down' }]; },
-          apply: function (s, r) { s.netWorth -= 800000; s.knowledge += 8; raiseSalary(s, 80000);
+          hints: function () { return [{ text: '미래를 위한 투자', tone: 'up' }, { text: '지갑은 가벼워진다', tone: 'warn' }]; },
+          apply: function (s, r) { s.netWorth -= 800000; kGain(s, 8); raiseSalary(s, 80000);
             r.comment = '자격증은 종이 한 장이지만, 배운 사람의 말투는 다르다. 회의실에서 먼저 귀 기울여 듣는 사람이 됐다.';
             r.summary = 'AI 자격증과 재교육에 투자해 일의 판을 새로 짰다.'; } },
         { id: 't12b', cat: '커리어', icon: '⚙️', label: '사내 AI 자동화 도입 리드', desc: '눈에 보이는 반복 업무부터 내가 직접 바꾼다.', impact: 6,
-          hints: function () { return [{ text: '월급 +12만', tone: 'up' }, { text: '금융지식 +4', tone: 'up' }, { text: '멘탈 -4', tone: 'down' }]; },
-          apply: function (s, r) { raiseSalary(s, 120000); s.knowledge += 4; s.mental -= 4;
-            r.comment = '남들이 불안해할 때 첫 테스트를 해본 사람은 귀한 몸이 된다.';
-            r.summary = '사내 AI 자동화 도입을 이끌어 커리어와 수입을 함께 올렸다.'; } },
+          hints: function () { return [{ text: '잘되면 커리어가 한 칸', tone: 'up' }, { text: '운에 맡겨본다', tone: 'luck' }, { text: '체력 소모 주의', tone: 'down' }]; },
+          apply: function (s, r) {
+            var win = Math.random() < clamp(promoChance(s) + 0.05, 0.2, 0.95);
+            if (win) {
+              var pr = promoteJob(s); kGain(s, 4); mLoss(s, 4);
+              r.tag = '⚙️ 자동화 리드 성공!';
+              r.comment = '남들이 불안해할 때 첫 테스트를 해본 사람은 귀한 몸이 된다.';
+              r.summary = pr.leveled ? ('사내 AI 자동화 도입을 이끌어 ' + pr.title + '(으)로 승진했다.') : '사내 AI 자동화 도입을 이끌어 월급이 올랐다.';
+            } else {
+              raiseSalary(s, 50000); kGain(s, 2); mLoss(s, 4);
+              r.tag = '⚙️ 자동화 리드 아쉬움…';
+              r.comment = '시스템은 돌아갔지만 성과가 아직 숫자로 잡히지 않았다. 월급 인상은 소폭에 그쳤다.';
+              r.summary = '사내 AI 자동화 도입을 이끌었지만 승진까지는 이르지 못했다.';
+            }
+          } },
         { id: 't12c', cat: '라이프', icon: '🧘', label: '흐름을 그냥 따라간다', desc: '바뀌는 건 회사 일. 내 마음은 그대로.', impact: 3,
-          hints: function () { return [{ text: '멘탈 +3', tone: 'up' }]; },
-          apply: function (s, r) { s.mental += 3;
+          hints: function () { return [{ text: '마음이 편안해진다', tone: 'up' }, { text: '변화를 지켜본다', tone: 'luck' }]; },
+          apply: function (s, r) { mGain(s, 3);
             r.comment = '변화를 거부한 것은 아니지만, 준비해 둔 사람과는 내일의 풍경이 달라진다.';
             r.summary = 'AI 전환을 지켜보며 마음 편히 흐름에 몸을 맡겼다.'; } }
       ]
@@ -1456,23 +1651,24 @@
       scene: '2033년 상반기. 연말정산 서류를 보다 보면 늘 같은 칸이 아쉽다. "세금, 하나도 안 아깝다"고 말하긴 어렵다. 절세 계좌는 이미 기다리고 있고, 수상한 절세 컨설팅 광고도 눈에 띈다.',
       choices: [
         { id: 't13a', cat: '재테크', icon: '💰', label: '연금저축·IRP로 세액공제 받기', desc: '내 노후에 넣고, 올해 세금은 돌려받는다.', impact: 7,
-          hints: function () { return [{ text: '순자산 +50만', tone: 'up' }, { text: '금융지식 +6', tone: 'up' }, { text: '연 수익률 +0.15%p', tone: 'up' }]; },
-          apply: function (s, r) { s.netWorth += 500000; s.knowledge += 6; s.extraRate += 0.0015;
+          hints: function () { return [{ text: '세금 돌려받는 기분', tone: 'up' }, { text: '미래를 위한 투자', tone: 'up' }]; },
+          apply: function (s, r) { var refund = (s.pers === 'planner') ? 600000 : 500000; s.netWorth += refund; kGain(s, 6); s.extraRate += 0.0015;
+            r.tag = (s.pers === 'planner') ? '🧾 꼼꼼한 절세 성공!' : '';
             r.comment = '세액공제는 나라가 주는 몇 안 되는 즉시 보너스다. 누구나 주는 돈을 안 받으면 손해다.';
-            r.summary = '연금저축·IRP에 납입해 세액공제 50만 원을 돌려받았다.'; } },
+            r.summary = '연금저축·IRP에 납입해 세액공제 ' + fmtShort(refund) + '원을 돌려받았다.'; } },
         { id: 't13b', cat: '재테크', icon: '📊', label: 'ISA·절세 계좌 갈아타기', desc: '비과세 한도를 길게 보고 계좌를 옮긴다.', impact: 6,
-          hints: function () { return [{ text: '연 수익률 +0.4%p', tone: 'up' }, { text: '금융지식 +4', tone: 'up' }, { text: '순자산 +15만', tone: 'up' }]; },
-          apply: function (s, r) { s.extraRate += 0.004; s.knowledge += 4; s.netWorth += 150000;
+          hints: function () { return [{ text: '알뜰한 선택', tone: 'up' }, { text: '공부가 되는 선택', tone: 'ok' }]; },
+          apply: function (s, r) { s.extraRate += (s.pers === 'planner') ? 0.005 : 0.004; kGain(s, 4); s.netWorth += 150000;
             r.comment = '세금을 줄이는 가장 빠른 방법은 "괜찮은 상품"이 아니라 "맞는 계좌"에 사는 것이다.';
             r.summary = 'ISA·절세 계좌로 갈아타 장기 보유의 혜택을 세팅했다.'; } },
         { id: 't13c', cat: '라이프', icon: '☕', label: '현금이 좋다: 그냥 여유 통장에', desc: '묶인 돈보다 언제든 꺼낼 수 있는 돈이 마음을 편하게 한다.', impact: 3,
-          hints: function () { return [{ text: '멘탈 +7', tone: 'up' }, { text: '금융지식 +1', tone: 'up' }]; },
-          apply: function (s, r) { s.mental += 7; s.knowledge += 1;
+          hints: function () { return [{ text: '마음이 편안해진다', tone: 'up' }, { text: '소소한 행복', tone: 'up' }]; },
+          apply: function (s, r) { mGain(s, 7); kGain(s, 1);
             r.comment = '절세도 좋지만, 통장이 편해 보이는 것도 나름의 재테크다. 마음의 여유에는 이자율이 없다.';
             r.summary = '절세보다 현금 여유를 택해 마음의 안정을 챙겼다.'; } },
         { id: 't13d', cat: '사기', icon: '🧨', label: '"고수익 절세 컨설팅" — 탈세 권유에 넘어간다', desc: '"세금 0원 만드는 비법"이라며 수수료를 먼저 받아 갔다. 몇 달 뒤 국세청에서 추징 고지서가 날아왔다.', impact: 1,
-          hints: function () { return [{ text: '순자산 -450만 (수수료+세금 추징)', tone: 'danger' }, { text: '멘탈 -10', tone: 'down' }]; },
-          apply: function (s, r) { s.netWorth -= 4500000; s.mental -= 10;
+          hints: function () { return [{ text: '지출이 꽤 클지도?', tone: 'danger' }, { text: '뒤탈이 클 듯', tone: 'danger' }]; },
+          apply: function (s, r) { s.netWorth -= 4500000; mLoss(s, 10);
             r.tag = '🧨 세금 추징 폭탄';
             r.comment = '컨설턴트는 수수료를 챙기고 사라졌다. 남은 건 가산세가 붙은 추징 고지서 450만 원.';
             r.summary = '가짜 절세 컨설팅에 속아 수수료와 세금 추징 450만 원을 냈다.'; } }
@@ -1484,26 +1680,26 @@
       title: '전세 아파트로 확장',
       scene: '2033년 하반기. 커진 통장만큼 집도 커지고 싶다. 전세 시장은 여전히 어렵지만, 월세를 이자로 바꾸는 계산이 머릿속을 맴돈다. 부동산 앱에는 "시세보다 3천만 원 싼 급매" 배너가 깜빡인다.',
       choices: [
-        { id: 't14a', cat: '주거', icon: '🏠', label: '전세 아파트로 이사 — 월세를 이자로', desc: '전세대출 이자만 내면 월세는 0원. 넓은 아파트 도면과 단지 외관이 따라온다.', impact: 7,
+        { id: 't14a', cat: '주거', icon: '🏠', label: '전세 아파트로 이사 — 월세를 이자로', desc: '전세대출 이자만 내면 월세는 0원. 넓은 아파트 도면과 단지 외관이 따라온다. 관리비와 식비는 오른다.', impact: 7,
           locked: function (s) { return s.netWorth < 60000000; },
           lockText: function (s) { return '🔒 순자산 6,000만 원 이상 필요 (현재 ' + fmtShort(s.netWorth) + '원)'; },
-          hints: function () { return [{ text: '월 CF -20만 (이자·관리비)', tone: 'warn' }, { text: '멘탈 +5', tone: 'up' }, { text: '순자산 -200만 (이사비)', tone: 'down' }, { text: '주거 → 전세 아파트', tone: 'up' }]; },
-          apply: function (s, r) { s.netWorth -= 2000000; s.knowledge += 1; s.mental += 5; moveHousing(s, '전세 아파트');
-            r.comment = '월세를 이자로 바꿨다. 셈만 맞으면 남의 집에 살아도 내 집처럼 산다.';
+          hints: function () { return [{ text: '새로운 공간', tone: 'up' }, { text: '집이 넓어지고 지갑은 얇아진다', tone: 'warn' }, { text: '고정비 부담이 커진다', tone: 'warn' }]; },
+          apply: function (s, r) { s.netWorth -= 2000000; kGain(s, 1); mGain(s, 5); moveHousing(s, '전세 아파트');
+            r.comment = '월세를 이자로 바꿨다. 셈만 맞으면 남의 집에 살아도 내 집처럼 산다. 다만 관리비는 아파트 값이다.';
             r.summary = '전세대출로 아파트에 들어가 월세를 이자로 바꿨다.'; } },
         { id: 't14b', cat: '재테크', icon: '📈', label: '이사 보류 — 전세 자금을 투자로', desc: '지금 집에 남아 차액을 투자로 불린다.', impact: 6,
-          hints: function () { return [{ text: '연 수익률 +0.25%p', tone: 'up' }, { text: '금융지식 +2', tone: 'up' }, { text: '월 CF +3만', tone: 'up' }]; },
-          apply: function (s, r) { s.extraRate += 0.0025; s.knowledge += 2; s.cashflow += 30000;
+          hints: function () { return [{ text: '미래를 위한 투자', tone: 'up' }, { text: '꾸준히 쌓이는 선택', tone: 'ok' }]; },
+          apply: function (s, r) { s.extraRate += 0.0025; kGain(s, 2); addSide(s, 30000);
             r.comment = '집은 나중에 커져도 돈은 먼저 커진다. 남의 집 평수를 내 통장의 평수로 바꿨다.';
             r.summary = '전세 이사를 보류하고 차액을 투자해 복리를 키웠다.'; } },
         { id: 't14c', cat: '주거', icon: '🏚️', label: '지금 집 유지 — 고정비 최소로', desc: '집은 그대로, 월세·관리비를 아껴 현금흐름을 지킨다.', impact: 4,
-          hints: function () { return [{ text: '월 현금흐름 +4만', tone: 'up' }, { text: '멘탈 -2', tone: 'down' }]; },
-          apply: function (s, r) { s.cashflow += 40000; s.mental -= 2;
-            r.comment = '그 집은 당신의 자존감보다 당신의 잔고를 더 많이 지켜줬다.';
+          hints: function () { return [{ text: '고정비가 가벼워진다', tone: 'ok' }, { text: '지출이 꽤 줄어든다', tone: 'up' }]; },
+          apply: function (s, r) { cutFixed(s, 'food', 40000); mLoss(s, 2);
+            r.comment = '그 집은 당신의 자존감보다 당신의 잔고를 더 많이 지켜줬다. 장보는 습관도 알뜰해졌다.';
             r.summary = '이사 대신 현재 집을 유지해 고정비를 아꼈다.'; } },
-        { id: 't14d', cat: '사기', icon: '📄', label: '급매 전세물건 — 등기부 확인 없이 계약금 송금', desc: '시세보다 3천만 원 싸다는 급매. 등기부를 안 떼어 본 채 계약금을 보냈다. 집주인은 잠적했고, 보증금은 절반만 돌아왔다.', impact: 1,
-          hints: function () { return [{ text: '순자산 -300만 (보증금 분쟁)', tone: 'danger' }, { text: '멘탈 -8', tone: 'down' }]; },
-          apply: function (s, r) { s.netWorth -= 3000000; s.mental -= 8;
+        { id: 't14d', cat: '사기', icon: '📄', label: '급매 전세물건 — 등기부 확인 없이 계약금 송금', desc: '시세보다 싸다는 급매. 등기부를 안 떼어 본 채 계약금을 보냈다. 집주인은 잠적했고, 보증금은 절반만 돌아왔다.', impact: 1,
+          hints: function () { return [{ text: '대박 아니면 쪽박', tone: 'luck' }, { text: '헛돈이 나갈 듯', tone: 'danger' }]; },
+          apply: function (s, r) { s.netWorth -= 3000000; mLoss(s, 8);
             r.tag = '📄 보증금 분쟁…';
             r.comment = '근저당이 잔뜩 잡힌 집이었다. 등기부등본 한 장이 300만 원을 지켜 줬을 텐데.';
             r.summary = '등기부 확인 없이 급매 전세 계약금을 보내 보증금 분쟁으로 300만 원을 잃었다.'; } }
@@ -1516,89 +1712,123 @@
       scene: '2034년 상반기. 사회초년생이던 당신도 이제 8년 차. 이대로 버틸까, 판을 바꿀까?',
       choices: [
         { id: 't15a', cat: '커리어', icon: '💼', label: '더 큰 회사로 이직', desc: '연봉 점프. 안정과 돈을 동시에 잡는다.', impact: 6,
-          hints: function (s) { return [{ text: '운 판정', tone: 'luck' }, { text: '성공 확률 ' + Math.round(chanceNego(s) * 100) + '%', tone: 'luck' }, { text: '성공 월급 +30만', tone: 'up' }, { text: '실패 멘탈 -6', tone: 'down' }]; },
+          hints: function () { return [{ text: '커리어가 한 칸 올라간다', tone: 'up' }, { text: '운에 맡겨본다', tone: 'luck' }, { text: '잘되면 월급이 오른다', tone: 'up' }]; },
           apply: function (s, r) {
-            var win = Math.random() < chanceNego(s);
-            if (win) { raiseSalary(s, 300000); s.knowledge += 2; s.mental -= 5;
+            var win = Math.random() < switchChance(s);
+            if (win) {
+              var prevJob = s.jobId;
+              var target = switchJobNext(s);
+              var note = '';
+              if (!target) { var d = Math.round(s.salary * 0.20 / 10000) * 10000; raiseSalary(s, d); note = '이직 대신 사내 처우 개선으로 월급이 ' + fmtShort(d) + '원 올랐다.'; }
+              kGain(s, 2); mLoss(s, 5);
               r.tag = '💼 이직 성공!';
-              r.comment = '직장은 계단이다. 한 칸씩 올라가면 어느새 다른 풍경이 보인다.';
-              r.summary = '더 큰 회사로 이직하며 연봉을 크게 끌어올렸다.';
-            } else { s.mental -= 6;
+              r.comment = target ? ('직장은 계단이다. ' + JOBS[prevJob].name + '에서 ' + JOBS[target].name + '(으)로 한 칸 올라가자 다른 풍경이 보인다.') : ('더 높은 자리가 없어 오히려 회사가 조건을 내걸었다. ' + note);
+              r.summary = target ? ('더 큰 ' + JOBS[target].name + '(으)로 이직하며 커리어를 끌어올렸다.') : '이직 협상 끝에 연봉을 크게 올렸다.';
+            } else { mLoss(s, 6);
               r.tag = '💼 이직 불발…';
               r.comment = '마지막 면접에서 고개를 저었다. 다음 기회를 노려야 한다.';
-              r.summary = '더 큰 회사 이직에 도전했지만 아쉽게 불발됐다.'; } } },
-        { id: 't15b', cat: '창업', icon: '🚀', label: '1인 창업 도전', desc: 'AI 자동화 서비스로 독립. 금융지식 60 이상이면 성공한다. (노트북 보유 시 50 이상)', impact: 9,
-          hints: function (s) {
-            if (s.knowledge >= 60) return [{ text: '✅ 성공 조건 충족 (지식 60+)', tone: 'ok' }, { text: '성공 월 CF +45만', tone: 'up' }, { text: '실패 시 -800만', tone: 'danger' }];
-            if (hasItem(s, 'laptop') && s.knowledge >= 50) return [{ text: '✅ 노트북 보유 · 지식 50+ 충족', tone: 'ok' }, { text: '성공 월 CF +45만', tone: 'up' }];
-            if (hasItem(s, 'laptop')) return [{ text: '⚠ 지식 50 미만', tone: 'danger' }, { text: '실패 시 순자산 -800만', tone: 'danger' }];
-            return [{ text: '⚠ 지식 60 미만', tone: 'danger' }, { text: '실패 시 순자산 -800만', tone: 'danger' }];
-          },
+              r.summary = '더 큰 회사 이직에 도전했지만 아쉽게 불발됐다.'; }
+          } },
+        { id: 't15b', cat: '창업', icon: '🚀', label: '1인 창업 도전', desc: 'AI 자동화 서비스로 독립. 준비가 충분하면 성공한다. (노트북이 있으면 조금 더 수월)', impact: 9,
+          hints: function () { return [{ text: '대박 아니면 쪽박', tone: 'luck' }, { text: '준비됐다면 판이 커진다', tone: 'ok' }, { text: '리스크가 꽤 크다', tone: 'danger' }]; },
           apply: function (s, r) {
             var ok = (s.knowledge >= 60) || (hasItem(s, 'laptop') && s.knowledge >= 50);
-            if (ok) { s.cashflow += 450000; s.mental -= 10; s.luck += 3; s.founder = true;
+            if (s.pers === 'workaholic') ok = ok || (s.knowledge >= 55) || (hasItem(s, 'laptop') && s.knowledge >= 45);
+            if (ok) {
+              var oldSal = s.salary;
+              setJob(s, 'founder', 1);
+              if (oldSal > s.salary) { s.salary = oldSal; recalc(s); }
+              mLoss(s, 10); lGain(s, 3); s.founder = true;
               r.tag = '🚀 1인 창업 성공!';
-              r.comment = '월급쟁이 껍질을 벗었다. 매출은 내 책임, 퇴근은 내 마음대로.';
-              r.summary = '1인 AI 자동화 창업에 성공해 판을 키웠다.';
-            } else { s.cashflow += 50000; s.netWorth -= 8000000; s.mental -= 14; s.founder = false;
+              r.comment = '월급쟁이 껍질을 벗었다. 매출은 내 책임, 퇴근은 내 마음대로. 이제 직업은 1인 사업가다.';
+              r.summary = '1인 AI 자동화 창업에 성공해 1인 사업가로 독립했다.';
+            } else { addSide(s, 50000); s.netWorth -= 8000000; mLoss(s, 14); s.founder = false;
               r.tag = '💥 1인 창업 실패…';
               r.comment = '준비 없이 뛰어들었다. 1년 만에 창고에 남은 건 경험과 빚 800만 원뿐이었다.';
-              r.summary = '준비 없이 1인 창업에 뛰어들어 800만 원의 빚을 졌다.'; } } },
+              r.summary = '준비 없이 1인 창업에 뛰어들어 800만 원의 빚을 졌다.'; }
+          } },
         { id: 't15c', cat: '부업', icon: '🎬', label: '콘텐츠 크리에이터 시작', desc: '주제는 "옥탑방에서 펜트하우스까지". 내 이야기를 판다.', impact: 5,
-          hints: function () { return [{ text: '월 현금흐름 +18만', tone: 'up' }, { text: '운 +5', tone: 'up' }, { text: '멘탈 -6', tone: 'down' }]; },
-          apply: function (s, r) { s.cashflow += 180000; s.mental -= 6; s.luck += 5; s.creator = true;
+          hints: function () { return [{ text: '두 번째 수입?', tone: 'up' }, { text: '체력 소모 주의', tone: 'down' }]; },
+          apply: function (s, r) { addSide(s, 180000); mLoss(s, 6); lGain(s, 5); s.creator = true;
             r.comment = '사람들은 정보보다 이야기를 산다. 당신의 10년이 콘텐츠가 됐다.';
-            r.summary = '옥탑방 탈출기를 콘텐츠로 만들어 수익을 냈다.'; } }
+            r.summary = '옥탑방 탈출기를 콘텐츠로 만들어 수입을 냈다.'; } },
+        { id: 't15d', cat: '커리어', icon: '📊', label: '전업 투자자로 전환 — 돈이 돈을 버는 삶', desc: '자본이 충분하고 지식이 깊다면, 월급을 버리고 시장을 직업으로 삼는다.',
+          impact: 8,
+          locked: function (s) { return !(s.knowledge >= 75 && s.netWorth >= 300000000); },
+          lockText: function (s) { return '🔒 금융지식 75+ · 순자산 3억 원 이상 필요 (현재 지식 ' + s.knowledge + ' · ' + fmtShort(s.netWorth) + '원)'; },
+          hints: function () { return [{ text: '돈이 돈을 버는 삶', tone: 'ok' }, { text: '운에 맡겨본다', tone: 'luck' }]; },
+          apply: function (s, r) {
+            var oldSal = s.salary;
+            setJob(s, 'proinvestor', 1);
+            if (oldSal > s.salary) { s.salary = oldSal; recalc(s); }
+            mLoss(s, 3);
+            r.tag = '📊 전업 투자자로 전환!';
+            r.comment = '월급 대신 시장이 월급을 주는 삶을 택했다. 연 수익률 보너스가 붙는다.';
+            r.summary = '전업 투자자로 전환해 월급 대신 시장에서 수익을 내기 시작했다.';
+          } }
       ]
     },
     /* ---------- T16 · 2034 하반기 ---------- */
     {
       kicker: '라이프 분기', icon: '✈️',
       title: '삶의 균형: 여행 vs 재투자',
-      scene: '2034년 하반기. 8년을 달려왔다. 통장에는 숫자가 쌓였지만 기억에 남는 여름은 없다. "이쯤 되면 나에게 선물을 줘도 되지 않을까?" 백화점 앱에는 "24개월 무이자 할부" 팝업이 떴다.',
+      scene: '2034년 하반기. 8년을 달려왔다. 통장에는 숫자가 쌓였지만 기억에 남는 여름은 없다. "이쯤 되면 나에게 선물을 줘도 되지 않을까?" 백화점 앱에는 "무이자 할부" 팝업이 떴다.',
       choices: [
         { id: 't16a', cat: '라이프', icon: '✈️', label: '해외여행으로 재충전', desc: '유럽 한 달? 아니, 일주일이면 충분하다. 사진과 기억이 남는다.', impact: 5,
-          hints: function () { return [{ text: '멘탈 +10', tone: 'up' }, { text: '운 +3', tone: 'up' }, { text: '순자산 -250만', tone: 'down' }]; },
-          apply: function (s, r) { s.netWorth -= 2500000; s.mental += 10; s.luck += 3;
+          hints: function () { return [{ text: '마음이 편안해진다', tone: 'up' }, { text: '지출이 꽤 클지도?', tone: 'warn' }]; },
+          apply: function (s, r) { s.netWorth -= 2500000; mGain(s, 10); lGain(s, 3);
             r.comment = '계좌에서 250만 원이 사라졌다. 대신 10년을 버틸 기억이 생겼다.';
             r.summary = '해외여행을 다녀오며 오랜 피로를 씻어냈다.'; } },
         { id: 't16b', cat: '투자', icon: '📈', label: '그 돈을 지수 ETF에 추가 매수', desc: '지금의 나는 미래의 나에게 복리를 선물한다.', impact: 6,
-          hints: function () { return [{ text: '연 수익률 +0.25%p', tone: 'up' }, { text: '금융지식 +3', tone: 'up' }, { text: '멘탈 -2', tone: 'down' }]; },
-          apply: function (s, r) { s.extraRate += 0.0025; s.knowledge += 3; s.mental -= 2;
+          hints: function () { return [{ text: '미래를 위한 투자', tone: 'up' }, { text: '꾸준히 쌓이는 선택', tone: 'ok' }]; },
+          apply: function (s, r) { s.extraRate += 0.0025; kGain(s, 3); mLoss(s, 2);
             r.comment = '한 달 뒤에는 아무것도 안 남았을 돈이, 몇 년 뒤에는 꽤 커져 있을 것이다.';
             r.summary = '여행 대신 지수 ETF를 추가 매수해 복리를 더했다.'; } },
         { id: 't16c', cat: '라이프', icon: '🎁', label: '부모님께 선물·효도', desc: '첫 월급을 받은 그 마음 그대로, 이번엔 넉넉하게.', impact: 5,
-          hints: function () { return [{ text: '멘탈 +7', tone: 'up' }, { text: '운 +2', tone: 'up' }, { text: '순자산 -100만', tone: 'down' }]; },
-          apply: function (s, r) { s.netWorth -= 1000000; s.mental += 7; s.luck += 2;
+          hints: function () { return [{ text: '소소한 행복', tone: 'up' }, { text: '마음이 편안해진다', tone: 'up' }, { text: '지갑이 가벼워진다', tone: 'warn' }]; },
+          apply: function (s, r) { s.netWorth -= 1000000; mGain(s, 7); lGain(s, 2);
             r.comment = '부모님 웃는 얼굴은 계좌에 찍히지 않는다. 하지만 가장 오래 남는 이자다.';
             r.summary = '부모님께 선물과 효도를 하며 마음의 배당을 챙겼다.'; } },
-        { id: 't16d', cat: '소비', icon: '⌚', label: '충동구매·할부 늪 — 신형 명품 시계를 24개월 할부로', desc: '"인생 한 번쯤은"이라는 말에 지갑이 열렸다. 매달 빠져나가는 할부금이 새로운 고정비가 됐다.', impact: 2,
-          hints: function () { return [{ text: '멘탈 +6', tone: 'up' }, { text: '순자산 -280만', tone: 'danger' }, { text: '월 CF -7만 (할부)', tone: 'danger' }]; },
-          apply: function (s, r) { s.netWorth -= 2800000; s.cashflow -= 70000; s.mental += 6;
+        { id: 't16d', cat: '소비', icon: '⌚', label: '충동구매·할부 늪 — 신형 명품 시계를 할부로', desc: '"인생 한 번쯤은"이라는 말에 지갑이 열렸다. 매달 빠져나가는 할부금이 새로운 고정비가 됐다.', impact: 2,
+          hints: function () { return [{ text: '소소한 행복', tone: 'up' }, { text: '지출이 꽤 클지도?', tone: 'danger' }, { text: '매달 나가는 돈이 늘어난다', tone: 'danger' }]; },
+          apply: function (s, r) { s.netWorth -= 2800000; addFixed(s, 70000); mGain(s, 6);
             r.tag = '⌚ 할부 늪…';
             r.comment = '손목 위 시계는 반짝였지만, 24개월 동안 매달 7만 원이 빠져나간다.';
-            r.summary = '신형 명품 시계를 24개월 할부로 질러 순자산과 현금흐름이 함께 줄었다.'; } }
+            r.summary = '신형 명품 시계를 할부로 질러 순자산이 줄고 매달 할부금이 붙었다.'; } }
       ]
     },
     /* ---------- T17 · 2035 상반기 ---------- */
     {
       kicker: '커리어 분기', icon: '🪜',
-      title: '팀장 제안: 관리자 vs 전문가',
-      scene: '2035년 상반기. 인사팀에서 다가왔다. "팀장 자리를 맡아 보시겠어요? 아니면 수석 전문가 트랙도 열려 있습니다."',
+      title: function (s) {
+        if (s.jobId === 'founder') return '사업 확장 제안: 사람을 쓸까?';
+        if (s.jobId === 'proinvestor') return '운용 전략 선택: 공격 vs 방어';
+        return '팀장 제안: 관리자 vs 전문가';
+      },
+      scene: function (s) {
+        if (s.jobId === 'founder') return '2035년 상반기. 사업이 궤도에 올랐다. 투자금을 받아 팀을 꾸릴지, 1인 체제로 수익을 챙길지 판을 나눌 시간이다.';
+        if (s.jobId === 'proinvestor') return '2035년 상반기. 운용 자산이 커졌다. 사람을 써서 공격적으로 키울지, 혼자 조용히 지킬지 고민된다.';
+        return '2035년 상반기. 인사팀에서 다가왔다. "팀장 자리를 맡아 보시겠어요? 아니면 수석 전문가 트랙도 열려 있습니다."';
+      },
       choices: [
-        { id: 't17a', cat: '커리어', icon: '🧑‍💼', label: '관리자 트랙 — 팀장 맡기', desc: '사람을 이끄는 자리. 보이는 연봉과 보이지 않는 스트레스.', impact: 6,
-          hints: function () { return [{ text: '월급 +20만', tone: 'up' }, { text: '멘탈 -5', tone: 'down' }, { text: '운 +1', tone: 'up' }]; },
-          apply: function (s, r) { raiseSalary(s, 200000); s.knowledge += 2; s.mental -= 5; s.luck += 1;
+        { id: 't17a', cat: '커리어', icon: '🧑‍💼', label: '리더 트랙 — 팀을 이끈다', desc: '사람을 이끄는 자리. 보이는 연봉과 보이지 않는 스트레스.', impact: 6,
+          hints: function () { return [{ text: '커리어가 한 칸 올라간다', tone: 'up' }, { text: '체력 소모 주의', tone: 'down' }]; },
+          apply: function (s, r) {
+            var pr = promoteJob(s); kGain(s, 2); mLoss(s, 5); lGain(s, 1);
+            r.tag = '🧑‍💼 리더 트랙 합류!';
             r.comment = '회의가 늘고 내 일은 줄었다. 대신 내 결정으로 팀의 방향이 바뀌기 시작했다.';
-            r.summary = '팀장을 맡아 관리자 트랙에 올라섰다.'; } },
+            r.summary = pr.leveled ? (pr.title + '(으)로 올라서며 팀을 이끌게 됐다.') : '리더 역할을 맡아 월급이 올랐다.';
+          } },
         { id: 't17b', cat: '커리어', icon: '🔬', label: '전문가 트랙 — 수석으로', desc: '조직보다 실력으로 인정받는다. 일의 밀도가 높아진다.', impact: 6,
-          hints: function () { return [{ text: '월급 +13만', tone: 'up' }, { text: '금융지식 +6', tone: 'up' }, { text: '멘탈 -1', tone: 'down' }]; },
-          apply: function (s, r) { raiseSalary(s, 130000); s.knowledge += 6; s.mental -= 1;
+          hints: function () { return [{ text: '커리어가 한 칸 올라간다', tone: 'up' }, { text: '공부가 되는 선택', tone: 'ok' }]; },
+          apply: function (s, r) { raiseSalary(s, 130000); kGain(s, 6); mLoss(s, 1);
             r.comment = '직급은 그대로인데 불러주는 이름이 달라졌다. "그 분야는 이분에게"라는 말이 올해의 성과급이었다.';
             r.summary = '수석 전문가 트랙에 올라 깊이 있는 전문성을 인정받았다.'; } },
         { id: 't17c', cat: '커리어', icon: '🚀', label: '사내 신사업 TF 합류', desc: '새 사업의 0에서 1을 만든다. 불확실하지만 운이 열려 있다.', impact: 6,
-          hints: function () { return [{ text: '월급 +8만', tone: 'up' }, { text: '금융지식 +4', tone: 'up' }, { text: '운 +4', tone: 'up' }, { text: '멘탈 -3', tone: 'down' }]; },
-          apply: function (s, r) { raiseSalary(s, 80000); s.knowledge += 4; s.luck += 4; s.mental -= 3;
+          hints: function () { return [{ text: '새로운 도전', tone: 'up' }, { text: '운에 맡겨본다', tone: 'luck' }, { text: '체력 소모 주의', tone: 'down' }]; },
+          apply: function (s, r) {
+            if (s.jobId === 'founder' || s.jobId === 'proinvestor') addSide(s, 150000); else raiseSalary(s, 80000);
+            kGain(s, 4); lGain(s, 4); mLoss(s, 3);
             r.comment = '정해진 길이 아닌 곳으로 들어갔다. 출구는 아무도 모르지만, 풍경은 누구보다 먼저 본다.';
             r.summary = '사내 신사업 TF에 합류해 새 판을 경험했다.'; } }
       ]
@@ -1610,20 +1840,20 @@
       scene: '2035년 하반기. 뉴스에 "조정장"이라는 단어가 자주 보인다. 이미 커진 자산이 흔들리는 게 눈에 보인다. 팔까, 더 담을까, 지킬까.',
       choices: [
         { id: 't18a', cat: '투자', icon: '⚖️', label: '안전자산 늘리기 — 배당·채권', desc: '수익률은 낮춰도 흔들림을 줄인다.', impact: 6,
-          hints: function () { return [{ text: '연 수익률 +0.3%p', tone: 'up' }, { text: '멘탈 +2', tone: 'up' }, { text: '금융지식 +3', tone: 'up' }]; },
-          apply: function (s, r) { s.extraRate += 0.003; s.knowledge += 3; s.mental += 2;
+          hints: function () { return [{ text: '마음이 편안해진다', tone: 'up' }, { text: '꾸준히 쌓이는 선택', tone: 'ok' }]; },
+          apply: function (s, r) { s.extraRate += 0.003; kGain(s, 3); mGain(s, 2);
             r.comment = '공격만이 실력은 아니다. 지키는 것도 실력이다.';
             r.summary = '배당주·채권 비중을 늘려 흔들리는 시장의 리스크를 낮췄다.'; } },
         { id: 't18b', cat: '투자', icon: '📈', label: '지수 ETF에 계속 적립', desc: '흔들릴 때 사는 사람이 결국 웃는다.', impact: 7,
-          hints: function () { return [{ text: '연 수익률 +0.5%p', tone: 'up' }, { text: '금융지식 +2', tone: 'up' }, { text: '멘탈 -1', tone: 'down' }]; },
-          apply: function (s, r) { s.extraRate += 0.005; s.knowledge += 2; s.mental -= 1;
+          hints: function () { return [{ text: '미래를 위한 투자', tone: 'up' }, { text: '꾸준히 쌓이는 선택', tone: 'ok' }]; },
+          apply: function (s, r) { s.extraRate += 0.005; kGain(s, 2); mLoss(s, 1);
             r.comment = '하락은 공포가 아니라 할인이다. 지수는 아무것도 모르는 사람이 제일 잘 모은다.';
             r.summary = '조정장에도 지수 ETF 적립을 멈추지 않고 계속 담았다.'; } },
         { id: 't18c', cat: '투자', icon: '🎲', label: '레버리지로 숏·롱 단타', desc: '이런 장에선 변동성이 돈이 된다… 아마도.', impact: 9,
-          hints: function (s) { return [{ text: '운 판정', tone: 'luck' }, { text: '성공 확률 ' + Math.round(chanceT8(s) * 100) + '%', tone: 'luck' }, { text: '성공 ×1.4', tone: 'up' }, { text: '실패 ×0.5 (레버리지 청산)', tone: 'danger' }]; },
+          hints: function () { return [{ text: '대박 아니면 쪽박', tone: 'luck' }, { text: '리스크가 꽤 크다', tone: 'danger' }]; },
           apply: function (s, r) {
-            var win = Math.random() < chanceT8(s);
-            s.netWorth = Math.round(s.netWorth * (win ? 1.4 : 0.5)); s.mental -= (win ? 6 : 10);
+            var win = Math.random() < gambleChance(s, chanceT8);
+            s.netWorth = Math.round(s.netWorth * (win ? gambleWinMult(s, 1.4) : gambleLoseMult(s, 0.5))); mLoss(s, win ? 6 : 10);
             r.tag = win ? '🎲 단타 성공!' : '🎲 레버리지 청산…';
             r.comment = win ? '방향을 맞혔다. 하지만 다음엔 틀릴 수도 있다는 걸 잊지 말자.' : '레버리지는 수익도 손실도 증폭한다. 오늘은 손실 쪽이었다. 자산의 절반이 사라졌다.';
             r.summary = win ? '조정장을 역이용한 레버리지로 자산을 불렸다.' : '조정장에서 레버리지에 베팅했다가 강제 청산당해 자산이 절반으로 줄었다.'; } }
@@ -1635,30 +1865,30 @@
       title: '마지막 해, 내 집을 살까?',
       scene: '2036년 상반기. 10년 계획의 마지막 해. 통장에는 목돈이 모였고, 부동산 앱을 여는 시간이 부쩍 늘었다. 옥탑방 옥상을 떠올리며, 마지막 집을 고른다.',
       choices: [
-        { id: 't19a', cat: '주거', icon: '🏡', label: '자가 타운하우스 매수 — 취득세·이사비 포함', desc: '마당 있는 2층 타운하우스. 이제 내 마음대로 고쳐도 된다.',
+        { id: 't19a', cat: '주거', icon: '🏡', label: '자가 타운하우스 매수 — 취득세·이사비 포함', desc: '마당 있는 2층 타운하우스. 이제 내 마음대로 고쳐도 된다. 대신 매달 대출 원리금과 관리비가 무겁다.',
           impact: 8,
           locked: function (s) { return s.netWorth < 150000000; },
           lockText: function (s) { return '🔒 순자산 1억 5,000만 원 이상 필요 (현재 ' + fmtShort(s.netWorth) + '원)'; },
-          hints: function () { return [{ text: '주거 → 자가', tone: 'up' }, { text: '멘탈 +7 · 운 +2', tone: 'up' }, { text: '순자산 -500만 (취득세·이사비)', tone: 'down' }, { text: '월 주거비 -15만', tone: 'ok' }]; },
-          apply: function (s, r) { s.netWorth -= 5000000; s.mental += 7; s.luck += 2; moveHousing(s, '자가');
-            r.comment = '열쇠 하나가 생겼다. 10년 전 옥탑방 창문 너머로 보던 그 집이다.';
+          hints: function () { return [{ text: '내 집 마련의 꿈', tone: 'up' }, { text: '지출이 꽤 클지도?', tone: 'warn' }, { text: '집은 넓어지고 지갑은 얇아진다', tone: 'warn' }]; },
+          apply: function (s, r) { s.netWorth -= 5000000; mGain(s, 7); lGain(s, 2); moveHousing(s, '자가');
+            r.comment = '열쇠 하나가 생겼다. 10년 전 옥탑방 창문 너머로 보던 그 집이다. 이제 매달 대출 원리금을 내지만, 그만큼 내 이름의 자산이 생겼다.';
             r.summary = '10년 끝에 자기 이름의 타운하우스를 샀다.'; } },
-        { id: 't19b', cat: '주거', icon: '🌆', label: '펜트하우스 입주 — 보증금·이사비 포함', desc: '최상층 통유리와 루프탑 풀, 서울 스카이라인. 10년의 마지막 집.',
+        { id: 't19b', cat: '주거', icon: '🌆', label: '펜트하우스 입주 — 보증금·이사비 포함', desc: '최상층 통유리와 루프탑 풀, 서울 스카이라인. 10년의 마지막 집. 월세와 관리비가 가장 무겁다.',
           impact: 10,
           locked: function (s) { return s.netWorth < 350000000; },
           lockText: function (s) { return '🔒 순자산 3억 5,000만 원 이상 필요 (현재 ' + fmtShort(s.netWorth) + '원)'; },
-          hints: function () { return [{ text: '주거 → 펜트하우스', tone: 'up' }, { text: '멘탈 +12 · 운 +5', tone: 'up' }, { text: '순자산 -800만 (보증금·이사비)', tone: 'down' }, { text: '월 주거비 +130만~', tone: 'warn' }]; },
-          apply: function (s, r) { s.netWorth -= 8000000; s.mental += 12; s.luck += 5; moveHousing(s, '펜트하우스');
-            r.comment = '옥탑방에서 펜트하우스까지. 서울의 야경이 창밖에 걸려 있다. 10년 전 옥상에서 보던 그 불빛이다.';
+          hints: function () { return [{ text: '인생 역전의 기회', tone: 'up' }, { text: '지출이 꽤 클지도?', tone: 'danger' }, { text: '고정비 부담이 커진다', tone: 'danger' }]; },
+          apply: function (s, r) { s.netWorth -= 8000000; mGain(s, 12); lGain(s, 5); moveHousing(s, '펜트하우스');
+            r.comment = '옥탑방에서 펜트하우스까지. 서울의 야경이 창밖에 걸려 있다. 10년 전 옥상에서 보던 그 불빛이다. 다만 매달 나가는 월세·관리비는 최상층 값이다.';
             r.summary = '옥탑방 출신의 마지막 집으로 펜트하우스에 입주했다.'; } },
         { id: 't19c', cat: '재테크', icon: '🧾', label: '청약·매수 자금 계획 점검', desc: '청약통장을 점검하고 매수 자금 계획을 세운다.', impact: 5,
-          hints: function () { return [{ text: '금융지식 +3', tone: 'up' }, { text: '연 수익률 +0.15%p', tone: 'up' }, { text: '멘탈 -1', tone: 'down' }]; },
-          apply: function (s, r) { s.knowledge += 3; s.extraRate += 0.0015; s.mental -= 1;
+          hints: function () { return [{ text: '꾸준히 쌓이는 선택', tone: 'ok' }, { text: '공부가 되는 선택', tone: 'up' }]; },
+          apply: function (s, r) { kGain(s, 3); s.extraRate += 0.0015; mLoss(s, 1);
             r.comment = '집은 한 번의 결심이지만, 그 결심을 받쳐주는 건 수십 장의 서류와 숫자다.';
             r.summary = '청약과 매수 자금 계획을 세워 내 집 마련 채비를 갖췄다.'; } },
         { id: 't19d', cat: '주거', icon: '🏠', label: '전세·월세 유지, 현금흐름 우선', desc: '서두르지 않는다. 통장의 유연함이 집보다 좋다.', impact: 4,
-          hints: function () { return [{ text: '월 현금흐름 +3만', tone: 'up' }, { text: '멘탈 +1', tone: 'up' }]; },
-          apply: function (s, r) { s.cashflow += 30000; s.mental += 1;
+          hints: function () { return [{ text: '고정비가 가벼워진다', tone: 'ok' }, { text: '마음이 편안해진다', tone: 'up' }]; },
+          apply: function (s, r) { addSide(s, 30000); mGain(s, 1);
             r.comment = '마지막 해까지 나는 현금흐름을 택했다. 집은 나중에 사도, 기회는 지금이다.';
             r.summary = '서두르지 않고 전세·월세를 유지해 현금흐름을 지켰다.'; } }
       ]
@@ -1670,26 +1900,26 @@
       scene: '2036년 하반기. 옥탑방에서 시작한 지 10년. 마지막 한 수를 둘 시간이다.',
       choices: [
         { id: 't20a', cat: '투자', icon: '🔥', label: '전 자산 승부수', desc: '마지막이니 크게 간다. 반은 하늘, 반은 땅.', impact: 9,
-          hints: function (s) { return [{ text: '운 판정', tone: 'luck' }, { text: '성공 확률 ' + Math.round(chanceT10(s) * 100) + '%', tone: 'luck' }, { text: '성공 ×1.9', tone: 'up' }, { text: '실패 ×0.45', tone: 'danger' }]; },
+          hints: function () { return [{ text: '대박 아니면 쪽박', tone: 'luck' }, { text: '운에 맡겨본다', tone: 'luck' }, { text: '심장이 두근거린다', tone: 'warn' }]; },
           apply: function (s, r) {
-            var win = Math.random() < chanceT10(s);
-            s.netWorth = Math.round(s.netWorth * (win ? 1.9 : 0.45)); s.mental -= 8;
+            var win = Math.random() < gambleChance(s, chanceT10);
+            s.netWorth = Math.round(s.netWorth * (win ? gambleWinMult(s, 1.9) : gambleLoseMult(s, 0.45))); mLoss(s, 8);
             r.tag = win ? '🔥 승부수 성공!' : '🔥 승부수 실패…';
             r.comment = win ? '마지막 한 수가 통했다. 인생은 타이밍이지만, 타이밍은 준비된 자에게 온다.' : '마지막 승부수가 물거품이 됐다. 욕심은 복리를 먹는 가장 빠른 방법이다.';
             r.summary = win ? '마지막 해, 전 자산을 승부수에 걸고 크게 웃었다.' : '마지막 해, 전 자산을 승부수에 걸었다가 크게 울었다.'; } },
         { id: 't20b', cat: '투자', icon: '⚖️', label: '안정 마무리 — 배당·채권 재정비', desc: '이제는 지키는 싸움. 흔들림을 줄인다.', impact: 5,
-          hints: function () { return [{ text: '연 수익률 +0.2%p', tone: 'up' }, { text: '금융지식 +2', tone: 'up' }, { text: '멘탈 +2', tone: 'up' }]; },
-          apply: function (s, r) { s.extraRate += 0.002; s.knowledge += 2; s.mental += 2;
+          hints: function () { return [{ text: '마음이 편안해진다', tone: 'up' }, { text: '꾸준히 쌓이는 선택', tone: 'ok' }]; },
+          apply: function (s, r) { s.extraRate += 0.002; kGain(s, 2); mGain(s, 2);
             r.comment = '마지막에 중요한 건 더 버는 게 아니라 안 잃는 것이다.';
             r.summary = '마지막 해, 배당·채권 중심으로 자산을 안정적으로 재정비했다.'; } },
         { id: 't20c', cat: '라이프', icon: '🌿', label: '워라밸 선언', desc: '돈을 더 벌기보다 주 4일제로 삶을 되찾는다.', impact: 5,
-          hints: function () { return [{ text: '멘탈 +10', tone: 'up' }, { text: '운 +3', tone: 'up' }, { text: '월 현금흐름 -10만', tone: 'down' }]; },
-          apply: function (s, r) { s.cashflow -= 100000; s.mental += 10; s.luck += 3;
+          hints: function () { return [{ text: '마음이 편안해진다', tone: 'up' }, { text: '월급이 조금 줄어든다', tone: 'warn' }]; },
+          apply: function (s, r) { raiseSalary(s, -100000); mGain(s, 10); lGain(s, 3);
             r.comment = '통장은 조금 얇아졌고, 하루는 조금 길어졌다. 후회는 없다.';
             r.summary = '마지막 해, 주 4일제를 택해 삶의 속도를 낮췄다.'; } },
         { id: 't20d', cat: '재테크', icon: '🧾', label: '세금·연금 마무리 점검', desc: '어떤 계좌가 가장 효율적인지 마지막으로 정리한다.', impact: 5,
-          hints: function () { return [{ text: '금융지식 +4', tone: 'up' }, { text: '연 수익률 +0.15%p', tone: 'up' }]; },
-          apply: function (s, r) { s.knowledge += 4; s.extraRate += 0.0015;
+          hints: function () { return [{ text: '괜찮은 선택', tone: 'ok' }, { text: '공부가 되는 선택', tone: 'up' }]; },
+          apply: function (s, r) { kGain(s, 4); s.extraRate += 0.0015;
             r.comment = '마지막 정리는 화려하지 않다. 하지만 새는 돈을 막는 일은 늘 통장에 제일 먼저 나타난다.';
             r.summary = '10년 세금·연금을 점검해 마지막으로 수익률을 다듬었다.'; } }
       ]
@@ -1700,27 +1930,28 @@
      HOUSING / SPACES
      ========================================================= */
   var HOUSING_ORDER = ['옥탑방', '원룸', '오피스텔', '투룸', '전세 아파트', '자가', '펜트하우스'];
+  var LIVING_BASE = 250000; /* 통신·교통·보험 등 기본 생활 고정비 */
   var HOUSING = {
-    '옥탑방': { tier: 0, emoji: '🏚️', pyeong: '4.5평', monthly: 350000, type: '단칸 옥상방',
-      desc: '옥상 위 단칸 옥탑방. 월세 35만 원, 겨울엔 창문에 성에가 낀다. 그래도 여기서 시작한다.',
+    '옥탑방': { tier: 0, emoji: '🏚️', pyeong: '4.5평', rent: 350000, maint: 50000, food: 450000, rentLabel: '월세', type: '단칸 옥상방',
+      desc: '옥상 위 단칸 옥탑방. 월세 35만 원, 관리비 5만 원. 겨울엔 창문에 성에가 낀다. 그래도 여기서 시작한다.',
       spaces: { room: { slots: 5 }, exterior: { slots: 2 } } },
-    '원룸': { tier: 1, emoji: '🏘️', pyeong: '7평', monthly: 500000, type: '벽돌 빌라 원룸',
-      desc: '첫 자취방. 방 하나에 주방이 붙어 있다. 단칸 도면이 조금 넓어졌다.',
+    '원룸': { tier: 1, emoji: '🏘️', pyeong: '7평', rent: 500000, maint: 80000, food: 480000, rentLabel: '월세', type: '벽돌 빌라 원룸',
+      desc: '첫 자취방. 월세 50만 원, 관리비 8만 원. 방 하나에 주방이 붙어 있다. 단칸 도면이 조금 넓어졌다.',
       spaces: { room: { slots: 6 }, exterior: { slots: 3 } } },
-    '오피스텔': { tier: 2, emoji: '🏢', pyeong: '9.5평', monthly: 700000, type: '유리 커튼월 오피스텔',
-      desc: '보안·편의시설 좋은 오피스텔. 큰 창과 반짝이는 타일 바닥.',
+    '오피스텔': { tier: 2, emoji: '🏢', pyeong: '9.5평', rent: 700000, maint: 180000, food: 520000, rentLabel: '월세', type: '유리 커튼월 오피스텔',
+      desc: '보안·편의시설 좋은 오피스텔. 월세 70만 원, 관리비 18만 원. 큰 창과 반짝이는 타일 바닥.',
       spaces: { room: { slots: 7 }, exterior: { slots: 3 } } },
-    '투룸': { tier: 3, emoji: '🚪', pyeong: '14평', monthly: 750000, type: '테라스 빌라 투룸',
-      desc: '침실과 거실이 나뉘었다. 드디어 손님을 부를 수 있다.',
+    '투룸': { tier: 3, emoji: '🚪', pyeong: '14평', rent: 800000, maint: 150000, food: 520000, rentLabel: '월세', type: '테라스 빌라 투룸',
+      desc: '침실과 거실이 나뉘었다. 월세 80만 원, 관리비 15만 원. 드디어 손님을 부를 수 있다.',
       spaces: { room: { slots: 6 }, living: { slots: 6 }, exterior: { slots: 4 } } },
-    '전세 아파트': { tier: 4, emoji: '🏠', pyeong: '22평', monthly: 950000, type: '전세 아파트',
-      desc: '전세대출 이자만 내면 월세 0원. 넓은 거실과 발코니가 따라온다.',
+    '전세 아파트': { tier: 4, emoji: '🏠', pyeong: '22평', rent: 950000, maint: 280000, food: 560000, rentLabel: '전세 이자', type: '전세 아파트',
+      desc: '전세대출 이자 95만 원, 관리비 28만 원. 월세는 0원이지만 이자와 관리비가 매달 나간다. 넓은 거실과 발코니가 따라온다.',
       spaces: { room: { slots: 6 }, living: { slots: 6 }, exterior: { slots: 4 } } },
-    '자가': { tier: 5, emoji: '🏡', pyeong: '28평', monthly: 800000, type: '마당 있는 타운하우스',
-      desc: '열쇠 하나가 생겼다. 이제 내 마음대로 고쳐도 된다.',
+    '자가': { tier: 5, emoji: '🏡', pyeong: '28평', rent: 1300000, maint: 320000, food: 600000, rentLabel: '대출 원리금', type: '마당 있는 타운하우스',
+      desc: '열쇠 하나가 생겼다. 대출 원리금 130만 원, 관리비 32만 원. 이제 내 마음대로 고쳐도 된다.',
       spaces: { room: { slots: 6 }, living: { slots: 6 }, exterior: { slots: 5 } } },
-    '펜트하우스': { tier: 6, emoji: '🌆', pyeong: '58평', monthly: 2200000, type: '최상층 펜트하우스',
-      desc: '최상층 통유리와 루프탑 테라스. 서울 스카이라인이 집 안으로 들어온다.',
+    '펜트하우스': { tier: 6, emoji: '🌆', pyeong: '58평', rent: 2600000, maint: 650000, food: 700000, rentLabel: '월세', type: '최상층 펜트하우스',
+      desc: '최상층 통유리와 루프탑 테라스. 월세 260만 원, 관리비 65만 원. 서울 스카이라인이 집 안으로 들어온다.',
       spaces: { room: { slots: 7 }, living: { slots: 7 }, terrace: { slots: 5 }, exterior: { slots: 5 } } }
   };
   var SPACE_ORDER = ['exterior', 'room', 'living', 'terrace'];
@@ -1742,6 +1973,63 @@
   }
   function interiorSpaces(h) {
     return houseSpaces(h).filter(function (k) { return k !== 'exterior'; });
+  }
+
+  /* =========================================================
+     FIXED EXPENSES (월세·관리비·식비·통신·교통·보험) + MONTHLY FLOW
+     ========================================================= */
+  function fixedBreakdown(s) {
+    var h = housingCfg(s.housing);
+    var cuts = s.cuts || { food: 0, comm: 0, rent: 0, maint: 0 };
+    var rent = Math.max(0, (h.rent || 0) - (cuts.rent || 0));
+    var maint = Math.max(0, (h.maint || 0) - (cuts.maint || 0));
+    var food = Math.max(0, (h.food || 450000) - (cuts.food || 0));
+    var living = Math.max(0, LIVING_BASE - (cuts.comm || 0));
+    var extra = Math.max(0, s.fixedExtra || 0);
+    var total = rent + maint + food + living + extra;
+    return { rent: rent, maint: maint, food: food, living: living, extra: extra, total: total, cuts: cuts, housing: s.housing, rentLabel: h.rentLabel || '월세' };
+  }
+  function recalc(s) {
+    if (!s) return 0;
+    var fb = fixedBreakdown(s);
+    s.fixedTotal = fb.total;
+    s.salary = Math.max(0, Math.round(s.salary || 0));
+    s.sideIncome = Math.max(0, Math.round(s.sideIncome || 0));
+    s.fixedExtra = Math.max(0, Math.round(s.fixedExtra || 0));
+    s.cashflow = Math.round(s.salary + s.sideIncome - fb.total);
+    return s.cashflow;
+  }
+  function addSide(s, amt) { s.sideIncome = Math.max(0, (s.sideIncome || 0) + amt); recalc(s); return s.sideIncome; }
+  function addFixed(s, amt) { s.fixedExtra = Math.max(0, (s.fixedExtra || 0) + amt); recalc(s); return s.fixedExtra; }
+  function cutFixed(s, cat, amt) {
+    if (!s.cuts) s.cuts = { food: 0, comm: 0, rent: 0, maint: 0 };
+    if (s.cuts[cat] == null) s.cuts[cat] = 0;
+    var a = Math.max(0, amt);
+    if (s.pers === 'planner') a = Math.round(a * 1.25 / 10000) * 10000;
+    else a = Math.round(a / 10000) * 10000;
+    s.cuts[cat] += a;
+    recalc(s);
+    return a;
+  }
+  function flowFmt(n) {
+    var sign = n < 0 ? '-' : '';
+    return sign + fmtShort(Math.abs(n)) + '원';
+  }
+  function fixedNote(s) {
+    var fb = fixedBreakdown(s);
+    var parts = [];
+    if (fb.cuts.food) parts.push('식비 절감 ' + fmtShort(fb.cuts.food));
+    if (fb.cuts.comm) parts.push('통신·생활 절감 ' + fmtShort(fb.cuts.comm));
+    if (fb.cuts.rent) parts.push('주거비 절감 ' + fmtShort(fb.cuts.rent));
+    if (fb.cuts.maint) parts.push('관리비 절감 ' + fmtShort(fb.cuts.maint));
+    if (fb.extra) parts.push('기타(할부·구독·차량 유지비 등) ' + fmtShort(fb.extra));
+    return parts.join(' · ') || '절감 항목 없음 · 고정지출은 매달 월급에서 자동으로 빠집니다.';
+  }
+  function fixedEmShort(s) {
+    var fb = fixedBreakdown(s);
+    var arr = ['월세 ' + fmtShort(fb.rent), '관리 ' + fmtShort(fb.maint), '식비 ' + fmtShort(fb.food), '통신·교통·보험 ' + fmtShort(fb.living)];
+    if (fb.extra) arr.push('기타 ' + fmtShort(fb.extra));
+    return arr.join(' · ');
   }
 
   /* =========================================================
@@ -1835,7 +2123,7 @@
      ========================================================= */
   var PERSONAL = [
     { id: 'p_laptop', icon: '💻', name: '업무용 노트북', price: 1500000, score: 2, effect: { knowledge: 5 }, chance: { nego: 0.05 },
-      perk: 'AI 부업(T5) +8만 · 1인 창업(T15) 지식 50+로 완화 · IT 이직 지식 -10', desc: '밤의 부업도, 연봉 협상 자료도 이 노트북에서 나온다.' },
+      perk: 'AI 부업(T5) +8만 · 1인 창업(T15) 지식 조건 완화', desc: '밤의 부업도, 연봉 협상 자료도 이 노트북에서 나온다.' },
     { id: 'p_tablet', icon: '📱', name: '태블릿', price: 800000, score: 1, effect: { knowledge: 4, mental: 2 }, chance: { nego: 0.03 },
       perk: '', desc: '강의 듣고 필기하는 두 번째 화면.' },
     { id: 'p_suit', icon: '👔', name: '정장·구두', price: 600000, score: 2, effect: { mental: 4 }, chance: { nego: 0.15 },
@@ -3268,20 +3556,23 @@
      STATE + UI
      ========================================================= */
   var state = null;
-  var trait = null;
+  var trait = null;               /* 선택된 성격 객체 */
+  var selectedPersId = 'planner';
   var selectedJobId = 'sme';
   var pending = null;
   var sheetRaf = null;
   var store = loadStore();
   saveStore();
-  var ui = { tab: 'play', houseView: 'exterior', decorSpace: 'room', placing: null, slot: null, careerMsg: null };
+  var ui = { tab: 'play', houseView: 'exterior', decorSpace: 'room', placing: null, slot: null, fixedOpen: false };
 
   function newState(t, jobId) {
+    t = t || PERS_MAP[selectedPersId] || PERSONALITIES[0];
     var job = JOBS[jobId] || JOBS.sme;
     var st = {
-      trait: t.id,
+      trait: t.id, pers: t.id,
       jobId: job.id, jobLevel: 1, jobTenure: 0, salary: job.baseSalary,
-      startNW: job.startCash, netWorth: job.startCash, cashflow: job.cfBase || 500000,
+      sideIncome: 0, fixedExtra: 0, cuts: { food: 0, comm: 0, rent: 0, maint: 0 }, fixedTotal: 0,
+      startNW: job.startCash, netWorth: job.startCash, cashflow: 0,
       knowledge: job.stats.k, mental: job.stats.m, luck: job.stats.l,
       extraRate: 0, housing: '옥탑방',
       emergency: false, sideBiz: false, indexETF: false, founder: false, creator: false,
@@ -3296,97 +3587,80 @@
     SPACE_ORDER.forEach(function (sp) {
       for (var i = 0; i < PLACED_CAP[sp]; i++) st.placed[sp].push(null);
     });
-    if (t.mods.netWorth) { st.netWorth += t.mods.netWorth; st.startNW += t.mods.netWorth; st.yearStartNW = st.netWorth; st.peakNW = st.netWorth; }
-    if (t.mods.cashflow) st.cashflow += t.mods.cashflow;
     if (t.mods.knowledge) st.knowledge += t.mods.knowledge;
     if (t.mods.mental) st.mental += t.mods.mental;
     if (t.mods.luck) st.luck += t.mods.luck;
+    st.knowledge = clamp(st.knowledge, 0, 100);
+    st.mental = clamp(st.mental, 0, 100);
+    st.luck = clamp(st.luck, 0, 100);
+    if (t.id === 'realist') st.cuts.comm = 30000; /* 신중한 현실주의자: 기본 생활 고정지출 절감 */
+    recalc(st);
     return st;
   }
 
   /* =========================================================
-     CAREER / SALARY / HOUSING HELPERS
+     SALARY / JOB / HOUSING HELPERS (진행 탭 선택으로 성장)
      ========================================================= */
   function raiseSalary(s, delta) {
-    s.salary = Math.max(0, s.salary + delta);
-    s.cashflow += delta;
+    s.salary = Math.max(0, Math.round((s.salary || 0) + delta));
+    recalc(s);
   }
   function setJob(s, jobId, level) {
     if (!JOBS[jobId]) return;
-    var oldJob = s.jobId, oldSal = s.salary;
+    var oldJob = s.jobId;
     s.jobId = jobId;
     s.jobLevel = clamp(level || 1, 1, JOBS[jobId].maxLevel);
     s.jobTenure = 0;
     s.salary = jobSalary(jobId, s.jobLevel);
-    s.cashflow += s.salary - oldSal;
     if (jobId === 'proinvestor' && oldJob !== 'proinvestor') {
       s.extraRate = +(s.extraRate + 0.015).toFixed(5);
     }
+    recalc(s);
+  }
+  function promoteJob(s) {
+    var j = JOBS[s.jobId];
+    var oldSal = s.salary;
+    if (s.jobLevel < j.maxLevel) {
+      s.jobLevel += 1;
+      var next = jobSalary(s.jobId, s.jobLevel);
+      s.salary = (next > oldSal) ? next : Math.round(oldSal * 1.08 / 10000) * 10000;
+      s.jobTenure = 0;
+      recalc(s);
+      return { leveled: true, delta: s.salary - oldSal, level: s.jobLevel, title: (j.lvNames && j.lvNames[s.jobLevel]) ? j.lvNames[s.jobLevel] : ('Lv.' + s.jobLevel) };
+    }
+    var d = Math.round(oldSal * 0.08 / 10000) * 10000;
+    s.salary = oldSal + d;
+    recalc(s);
+    return { leveled: false, delta: d, level: s.jobLevel, title: (j.lvNames && j.lvNames[s.jobLevel]) ? j.lvNames[s.jobLevel] : ('Lv.' + s.jobLevel) };
+  }
+  var JOB_CHAIN = ['part', 'civil', 'sales', 'sme', 'free', 'it'];
+  function switchJobNext(s) {
+    var idx = JOB_CHAIN.indexOf(s.jobId);
+    if (idx < 0 || idx >= JOB_CHAIN.length - 1) return null;
+    var target = JOB_CHAIN[idx + 1];
+    setJob(s, target, 1);
+    return target;
   }
   function moveHousing(s, name) {
     if (!HOUSING[name] || s.housing === name) return;
-    var oldCfg = housingCfg(s.housing), newCfg = HOUSING[name];
-    s.cashflow += oldCfg.monthly - newCfg.monthly;
     s.housing = name;
     trimPlacementsForHousing(s);
+    recalc(s);
   }
   function jobLevelName(s) {
     var j = JOBS[s.jobId];
     return (j.lvNames && j.lvNames[s.jobLevel]) ? j.lvNames[s.jobLevel] : ('Lv.' + s.jobLevel);
   }
-  function promoReqFor(s) {
+  function jobTitleLine(s) {
     var j = JOBS[s.jobId];
-    if (s.jobLevel >= j.maxLevel) return null;
-    return PROMO_REQ[s.jobLevel] || null;
+    return j.emoji + ' ' + j.name + ' Lv.' + s.jobLevel;
   }
-  function promoChance(s) {
-    var req = promoReqFor(s);
-    if (!req) return 0;
-    return clamp(0.40 + Math.max(0, s.knowledge - req.k) * 0.012 + s.luck * 0.002 + itemChance(s, 'nego') * 0.5, 0.2, 0.95);
-  }
-  function meetsPromo(s) {
-    var req = promoReqFor(s);
-    if (!req) return false;
-    return s.knowledge >= req.k && s.mental >= req.m && s.jobTenure >= req.ten;
-  }
-  function effectiveReqK(s, targetId) {
-    var sw = JOB_SWITCH[targetId];
-    if (!sw) return 999;
-    var k = sw.reqK;
-    if (s.jobId === 'free' && k > 0) k = Math.max(0, k - 10); // 프리랜서 특수: 조건 완화
-    return k;
-  }
-  function meetsSwitch(s, targetId) {
-    var sw = JOB_SWITCH[targetId];
-    if (!sw) return false;
-    if (s.knowledge < effectiveReqK(s, targetId)) return false;
-    if (s.mental < sw.reqM) return false;
-    if (sw.itemRelax && hasItem(s, sw.itemRelax)) return true;
-    if (sw.itemRelax && s.knowledge < (sw.reqK - sw.relaxK)) return false;
-    return true;
-  }
-  function switchChance(s, targetId) {
-    var sw = JOB_SWITCH[targetId];
-    if (!sw) return 0;
-    var rk = effectiveReqK(s, targetId);
-    return clamp(sw.base + Math.max(0, s.knowledge - rk) * 0.008 + s.luck * 0.002 + itemChance(s, 'nego'), 0.2, 0.92);
-  }
-  function switchTargets(s) {
-    /* 일반 직업 중 현재 연봉(월급)보다 높은 곳 + 알바 강등 외 */
-    var list = [];
-    ['sme', 'it', 'free', 'sales', 'civil'].forEach(function (id) {
-      if (id === s.jobId) return;
-      if (JOBS[id].baseSalary > s.salary) list.push(id);
-    });
-    list.sort(function (a, b) { return JOBS[b].baseSalary - JOBS[a].baseSalary; });
-    return list;
-  }
-  function canFounder(s) {
-    var kOk = (s.knowledge >= 75) || (hasItem(s, 'laptop') && s.knowledge >= 65);
-    return kOk && s.mental >= 50 && s.netWorth >= 50000000;
-  }
-  function canProInvestor(s) {
-    return s.knowledge >= 80 && s.netWorth >= 300000000 && s.mental >= 55;
+  function persOf(s) { return (s && PERS_MAP[s.pers]) ? PERS_MAP[s.pers] : PERSONALITIES[0]; }
+  function persName(s) { var p = persOf(s); return p.emoji + ' ' + p.name; }
+  function persInitialFixed(t) {
+    var h = HOUSING['옥탑방'];
+    var cut = (t && t.id === 'realist') ? 30000 : 0;
+    return h.rent + h.maint + h.food + LIVING_BASE - cut;
   }
 
   /* =========================================================
@@ -3397,8 +3671,13 @@
     if (eff.knowledge) s.knowledge = clamp(s.knowledge + sign * eff.knowledge, 0, 100);
     if (eff.mental) s.mental = clamp(s.mental + sign * eff.mental, 0, 100);
     if (eff.luck) s.luck = clamp(s.luck + sign * eff.luck, 0, 100);
-    if (eff.cashflow) s.cashflow += sign * eff.cashflow;
+    if (eff.cashflow) {
+      var cf = Math.abs(eff.cashflow);
+      if (eff.cashflow > 0) s.sideIncome = Math.max(0, (s.sideIncome || 0) + sign * cf);
+      else s.fixedExtra = Math.max(0, (s.fixedExtra || 0) + sign * cf);
+    }
     if (eff.extraRate) s.extraRate = Math.max(0, +(s.extraRate + sign * eff.extraRate).toFixed(5));
+    recalc(s);
   }
   function effectTextList(eff) {
     var out = [];
@@ -3406,7 +3685,10 @@
     if (eff.knowledge) out.push({ t: '금융지식 +' + eff.knowledge, neg: false });
     if (eff.mental) out.push({ t: '멘탈 ' + (eff.mental > 0 ? '+' : '') + eff.mental, neg: eff.mental < 0 });
     if (eff.luck) out.push({ t: '운 ' + (eff.luck > 0 ? '+' : '') + eff.luck, neg: eff.luck < 0 });
-    if (eff.cashflow) out.push({ t: '월 현금흐름 ' + fmtMan(eff.cashflow), neg: eff.cashflow < 0 });
+    if (eff.cashflow) {
+      if (eff.cashflow > 0) out.push({ t: '월 수입 +' + fmtShort(eff.cashflow), neg: false });
+      else out.push({ t: '월 고정지출 +' + fmtShort(-eff.cashflow), neg: true });
+    }
     if (eff.extraRate) out.push({ t: '연 수익률 +' + (eff.extraRate * 100).toFixed(1) + '%p', neg: false });
     return out;
   }
@@ -3451,18 +3733,41 @@
   /* =========================================================
      GAME FLOW
      ========================================================= */
+  function renderPersSelect() {
+    var grid = $('persGrid');
+    if (!grid) return;
+    if (!PERS_MAP[selectedPersId]) selectedPersId = 'planner';
+    grid.innerHTML = PERSONALITIES.map(function (p) {
+      var sel = (p.id === selectedPersId);
+      return '<button type="button" class="job-opt pers-opt" role="radio" aria-checked="' + (sel ? 'true' : 'false') + '" data-pers-id="' + p.id + '">' +
+        '<span class="jo-emoji" aria-hidden="true">' + p.emoji + '</span>' +
+        '<span class="jo-main"><span class="jo-name">' + escapeHtml(p.name) + '</span>' +
+        '<span class="jo-meta">' + escapeHtml(p.tag) + '</span></span></button>';
+    }).join('');
+    var p = PERS_MAP[selectedPersId];
+    var chips = (p.chips || []).map(function (c) { return '<span class="jd-chip' + (c.neg ? ' neg' : '') + '">' + escapeHtml(c.t) + '</span>'; }).join('');
+    $('persDetail').innerHTML =
+      '<div class="jd-head">' + p.emoji + ' ' + escapeHtml(p.name) + '</div>' +
+      '<div>' + escapeHtml(p.desc) + '</div>' +
+      '<div class="jd-stats">' + chips + '</div>';
+  }
+  function selectPers(id) {
+    if (!PERS_MAP[id]) return;
+    selectedPersId = id;
+    trait = PERS_MAP[id];
+    renderPersSelect();
+    renderJobSelect();
+  }
   function rollTrait(avoidSame) {
-    var idx = Math.floor(Math.random() * TRAITS.length);
+    var idx = Math.floor(Math.random() * PERSONALITIES.length);
     var guard = 0;
-    while (avoidSame && trait && TRAITS[idx].id === trait.id && guard++ < 12) {
-      idx = Math.floor(Math.random() * TRAITS.length);
+    while (avoidSame && trait && PERSONALITIES[idx].id === trait.id && guard++ < 20) {
+      idx = Math.floor(Math.random() * PERSONALITIES.length);
     }
-    trait = TRAITS[idx];
-    if ($('traitEmoji')) {
-      $('traitEmoji').textContent = trait.emoji;
-      $('traitName').textContent = trait.name;
-      $('traitDesc').textContent = trait.desc;
-    }
+    trait = PERSONALITIES[idx];
+    selectedPersId = trait.id;
+    renderPersSelect();
+    renderJobSelect();
   }
 
   function showScreen(name) {
@@ -3471,17 +3776,39 @@
   }
 
   function startNew() {
-    var t = trait || TRAITS[0];
+    var t = trait || PERS_MAP[selectedPersId] || PERSONALITIES[0];
     state = newState(t, selectedJobId);
     pending = null;
-    ui = { tab: 'play', houseView: 'exterior', decorSpace: 'room', placing: null, slot: null, careerMsg: null };
+    ui = { tab: 'play', houseView: 'exterior', decorSpace: 'room', placing: null, slot: null, fixedOpen: false };
     renderTabsHidden('play');
     showScreen('game');
     refreshAll();
     window.scrollTo(0, 0);
   }
   function renderTabsHidden(active) {
-    ['play', 'house', 'decor', 'items', 'career', 'year'].forEach(function (k) { $('pane-' + k).hidden = (k !== active); });
+    ['play', 'house', 'decor', 'items', 'year'].forEach(function (k) { $('pane-' + k).hidden = (k !== active); });
+  }
+
+  function updateFixedPanel() {
+    if (!state) return;
+    var fb = fixedBreakdown(state);
+    var rows = '';
+    rows += '<div class="fp-row plus"><span>💼 월급 (실수령)</span><b>+' + flowFmt(state.salary) + '</b></div>';
+    if (state.sideIncome > 0) rows += '<div class="fp-row plus"><span>🛵 부업·기타 수입</span><b>+' + flowFmt(state.sideIncome) + '</b></div>';
+    rows += '<div class="fp-row minus"><span>🏠 월세/주거비' + ((fb.rentLabel !== '월세' || fb.cuts.rent) ? '<em>' + escapeHtml(fb.rentLabel) + (fb.cuts.rent ? ' · 절감 ' + fmtShort(fb.cuts.rent) : '') + '</em>' : '') + '</span><b>-' + flowFmt(fb.rent) + '</b></div>';
+    rows += '<div class="fp-row minus"><span>🏢 관리비' + (fb.cuts.maint ? '<em>절감 ' + fmtShort(fb.cuts.maint) + '</em>' : '') + '</span><b>-' + flowFmt(fb.maint) + '</b></div>';
+    rows += '<div class="fp-row minus"><span>🍚 식비' + (fb.cuts.food ? '<em>절감 ' + fmtShort(fb.cuts.food) + '</em>' : '') + '</span><b>-' + flowFmt(fb.food) + '</b></div>';
+    rows += '<div class="fp-row minus"><span>📱 통신·교통·보험' + (fb.cuts.comm ? '<em>절감 ' + fmtShort(fb.cuts.comm) + '</em>' : '') + '</span><b>-' + flowFmt(fb.living) + '</b></div>';
+    if (fb.extra) rows += '<div class="fp-row minus"><span>💳 기타 고정지출<em>할부·구독·차량 유지비 등</em></span><b>-' + flowFmt(fb.extra) + '</b></div>';
+    rows += '<div class="fp-row sum"><span>🧾 고정지출 합계</span><b>-' + flowFmt(fb.total) + '</b></div>';
+    rows += '<div class="fp-row sum"><span>💰 월 순저축</span><b>' + (state.cashflow >= 0 ? '+' : '-') + flowFmt(Math.abs(state.cashflow)) + '</b></div>';
+    $('hudFixedRows').innerHTML = rows;
+    $('hudFixedNote').textContent = fixedNote(state);
+  }
+  function toggleFixedPanel() {
+    if (!state) return;
+    ui.fixedOpen = !ui.fixedOpen;
+    updateHUD();
   }
 
   function updateHUD() {
@@ -3491,22 +3818,37 @@
     $('hudHalf').textContent = turnHalf(state.turn);
     $('hudHome').textContent = housingCfg(state.housing).emoji + ' ' + state.housing;
     $('hudRank').textContent = rankLabel(state.netWorth);
+    $('hudJob').textContent = '💼 ' + JOBS[state.jobId].name + ' Lv.' + state.jobLevel;
+    $('hudPers').textContent = persName(state);
     var nw = $('hudNetWorth');
     nw.textContent = fmtWon(state.netWorth);
     nw.className = 'money-val ' + (state.netWorth >= 0 ? 'pos' : 'neg');
     var cf = $('hudCashflow');
     cf.textContent = fmtSigned(state.cashflow);
     cf.className = 'money-val ' + (state.cashflow >= 0 ? 'pos' : 'neg');
+    $('hudSalary').textContent = flowFmt(state.salary);
+    $('hudFixed').textContent = '-' + flowFmt(state.fixedTotal);
+    var sv = $('hudSaving');
+    sv.textContent = (state.cashflow >= 0 ? '+' : '-') + flowFmt(Math.abs(state.cashflow));
+    sv.className = state.cashflow >= 0 ? 'pos' : 'neg';
     $('hudKnowledge').textContent = state.knowledge;
     $('hudMental').textContent = state.mental;
     $('hudLuck').textContent = state.luck;
     $('barKnowledge').style.width = clamp(state.knowledge, 0, 100) + '%';
     $('barMental').style.width = clamp(state.mental, 0, 100) + '%';
     $('barLuck').style.width = clamp(state.luck, 0, 100) + '%';
+    var open = !!ui.fixedOpen;
+    $('hudFixedPanel').hidden = !open;
+    $('hudFlow').setAttribute('aria-expanded', open ? 'true' : 'false');
+    $('hudFlowBtn').setAttribute('aria-expanded', open ? 'true' : 'false');
+    $('hudFlowMore').textContent = open ? '내역 ▴' : '내역 ▾';
+    var mf = document.querySelector('.mf-toggle');
+    if (mf) mf.textContent = open ? '내역 ▴' : '내역 ▾';
+    updateFixedPanel();
   }
 
   function updateTabbar() {
-    ['play', 'house', 'decor', 'items', 'career', 'year'].forEach(function (k) {
+    ['play', 'house', 'decor', 'items', 'year'].forEach(function (k) {
       var b = document.querySelector('.tabbtn[data-tab="' + k + '"]');
       if (!b) return;
       if (ui.tab === k) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
@@ -3520,7 +3862,6 @@
     renderHouse();
     renderDecor();
     renderItems();
-    renderCareer();
     renderYear();
     updateTabbar();
   }
@@ -3549,11 +3890,12 @@
   function renderTurn() {
     var i = state.turn;
     var t = TURNS[i];
+    var tv = function (v) { return (typeof v === 'function') ? v(state) : v; };
     $('turnChapter').textContent = (Math.floor(i / 2) + 1) + '년 차 · ' + turnYear(i) + ' · ' + turnHalf(i);
-    $('turnKicker').textContent = t.kicker;
-    $('turnTitle').textContent = t.title;
-    $('turnEmoji').textContent = t.icon;
-    $('turnScene').textContent = t.scene;
+    $('turnKicker').textContent = tv(t.kicker);
+    $('turnTitle').textContent = tv(t.title);
+    $('turnEmoji').textContent = tv(t.icon);
+    $('turnScene').textContent = tv(t.scene);
 
     var wrap = $('choices');
     wrap.innerHTML = '';
@@ -3595,8 +3937,8 @@
       $('doneChoice').innerHTML = '<b>' + p.choice.icon + ' ' + escapeHtml(p.choice.label) + '</b><div class="dc-comment">' + escapeHtml(p.res.comment) + '</div>';
     } else { $('doneChoice').innerHTML = ''; }
     $('doneText').innerHTML = last
-      ? '집을 마지막으로 꾸미고, 직업 탭에서 커리어를 정리한 뒤 10년 결산을 확인하세요.'
-      : '집을 구경하고, 도면 위에 가구를 배치하고, 직업 탭에서 승진·이직에 도전해 보세요.<br>준비가 끝났으면 다음 반기로 넘어가면 됩니다.';
+      ? '집을 마지막으로 꾸미고, 연도 탭에서 10년 기록을 돌아본 뒤 10년 결산을 확인하세요.'
+      : '집을 구경하고, 도면 위에 가구를 배치하고, 용품도 장만해 보세요.<br>HUD의 <b>고정지출 내역</b>을 누르면 매달 나가는 돈을 확인할 수 있어요. 준비가 끝났으면 다음 반기로 넘어가면 됩니다.';
     $('btnAdvance').textContent = last ? '🏆 10년 결산 · 엔딩 확인하기' : (turnYear(i + 1) + '년 ' + turnHalf(i + 1) + ' 시작 →');
   }
 
@@ -3615,6 +3957,7 @@
     var before = {
       netWorth: s.netWorth, cashflow: s.cashflow, knowledge: s.knowledge,
       mental: s.mental, luck: s.luck, housing: s.housing, salary: s.salary,
+      sideIncome: s.sideIncome, fixedTotal: s.fixedTotal || fixedBreakdown(s).total,
       jobId: s.jobId, jobLevel: s.jobLevel
     };
     var res = { deltas: [], comment: '', summary: '', tag: '' };
@@ -3623,15 +3966,27 @@
     s.knowledge = clamp(Math.round(s.knowledge), 0, 100);
     s.mental = clamp(Math.round(s.mental), 0, 100);
     s.luck = clamp(Math.round(s.luck), 0, 100);
+    recalc(s);
 
     if (s.netWorth !== before.netWorth) res.deltas.push({ ico: '💰', label: '순자산', text: fmtSigned(s.netWorth - before.netWorth), tone: s.netWorth > before.netWorth ? 'up' : 'down' });
-    if (s.cashflow !== before.cashflow) res.deltas.push({ ico: '💸', label: '월 현금흐름', text: fmtSigned(s.cashflow - before.cashflow), tone: s.cashflow > before.cashflow ? 'up' : 'down' });
-    if (s.salary !== before.salary) res.deltas.push({ ico: '💼', label: '월급', text: fmtSigned(s.salary - before.salary) + ' → ' + fmtShort(s.salary), tone: s.salary > before.salary ? 'up' : 'down' });
+    if (s.salary !== before.salary) res.deltas.push({ ico: '💼', label: '월급', text: fmtSigned(s.salary - before.salary) + ' → ' + fmtShort(s.salary) + '원', tone: s.salary > before.salary ? 'up' : 'down' });
+    if (s.sideIncome !== before.sideIncome) res.deltas.push({ ico: '🛵', label: '부업·기타 수입', text: fmtSigned(s.sideIncome - before.sideIncome), tone: s.sideIncome > before.sideIncome ? 'up' : 'down' });
+    if (s.fixedTotal !== before.fixedTotal) {
+      var fd = s.fixedTotal - before.fixedTotal;
+      res.deltas.push({ ico: '🧾', label: '월 고정지출', text: (fd >= 0 ? '+' : '-') + fmtShort(Math.abs(fd)) + '원', tone: fd < 0 ? 'up' : 'down' });
+    }
+    if (s.cashflow !== before.cashflow) res.deltas.push({ ico: '💸', label: '월 순저축', text: fmtSigned(s.cashflow - before.cashflow), tone: s.cashflow > before.cashflow ? 'up' : 'down' });
     if (s.knowledge !== before.knowledge) res.deltas.push({ ico: '📚', label: '금융지식', text: (s.knowledge > before.knowledge ? '+' : '-') + Math.abs(s.knowledge - before.knowledge), tone: s.knowledge > before.knowledge ? 'up' : 'down' });
     if (s.mental !== before.mental) res.deltas.push({ ico: '🔥', label: '멘탈', text: (s.mental > before.mental ? '+' : '-') + Math.abs(s.mental - before.mental), tone: s.mental > before.mental ? 'up' : 'down' });
     if (s.luck !== before.luck) res.deltas.push({ ico: '🍀', label: '운', text: (s.luck > before.luck ? '+' : '-') + Math.abs(s.luck - before.luck), tone: s.luck > before.luck ? 'up' : 'down' });
     if (s.housing !== before.housing) res.deltas.push({ ico: '🏠', label: '주거', text: before.housing + ' → ' + s.housing, tone: 'up' });
-    if (s.jobId !== before.jobId) res.deltas.push({ ico: '💼', label: '직업', text: JOBS[before.jobId].name + ' → ' + JOBS[s.jobId].name, tone: s.jobId === 'part' ? 'down' : 'up' });
+    if (s.jobId !== before.jobId) {
+      res.deltas.push({ ico: '💼', label: '직업', text: JOBS[before.jobId].name + ' → ' + JOBS[s.jobId].name, tone: s.jobId === 'part' ? 'down' : 'up' });
+      logCareer(s, '직업 변경: ' + JOBS[before.jobId].name + ' → ' + JOBS[s.jobId].name);
+    } else if (s.jobLevel !== before.jobLevel) {
+      res.deltas.push({ ico: '📈', label: '승진', text: 'Lv.' + before.jobLevel + ' → Lv.' + s.jobLevel + ' ' + jobLevelName(s), tone: 'up' });
+      logCareer(s, '승진: ' + JOBS[s.jobId].name + ' ' + jobLevelName(s));
+    }
     return res;
   }
 
@@ -3698,6 +4053,9 @@
     return '<div class="settle-row"><span>' + label + (em ? '<em>' + em + '</em>' : '') + '</span><b>' + val + '</b></div>';
   }
 
+  function monthlyFlowEm(s) {
+    return '월급 ' + fmtShort(s.salary) + (s.sideIncome ? ' + 부업 ' + fmtShort(s.sideIncome) : '') + ' − 고정지출 ' + fmtShort(s.fixedTotal);
+  }
   function renderResultSheet() {
     if (!pending) return;
     var st = pending.settle;
@@ -3715,14 +4073,16 @@
     var rows = '';
     if (!st.isYearEnd) {
       $('settleTitle').textContent = st.year + '년 상반기 결산';
-      rows += settleRowHtml('6개월 저축 (상반기)', '월 ' + escapeHtml(fmtSigned(state.cashflow)) + ' × 6', escapeHtml(fmtSigned(st.saving)));
+      rows += settleRowHtml('6개월 저축 (상반기)', escapeHtml(monthlyFlowEm(state)) + ' × 6', escapeHtml(fmtSigned(st.saving)));
+      rows += settleRowHtml('월 고정지출 내역', escapeHtml(fixedEmShort(state)), escapeHtml('-' + fmtShort(state.fixedTotal)));
       $('settleTotalLabel').textContent = '반기말 순자산';
       $('settleTotal').textContent = fmtWon(state.netWorth);
       $('settleChg').textContent = '연초 대비 ' + fmtSigned(st.halfEndNW - st.yearStart);
     } else {
       $('settleTitle').textContent = st.year + '년 연말 결산';
       rows += settleRowHtml('상반기 저축 (6개월)', '', escapeHtml(fmtSigned(st.saving1)));
-      rows += settleRowHtml('하반기 저축 (6개월)', '월 ' + escapeHtml(fmtSigned(state.cashflow)) + ' × 6', escapeHtml(fmtSigned(st.saving2)));
+      rows += settleRowHtml('하반기 저축 (6개월)', escapeHtml(monthlyFlowEm(state)) + ' × 6', escapeHtml(fmtSigned(st.saving2)));
+      rows += settleRowHtml('월 고정지출 내역', escapeHtml(fixedEmShort(state)), escapeHtml('-' + fmtShort(state.fixedTotal)));
       if (st.bonus) rows += settleRowHtml('연말 성과급 (영업직)', '월급 1개월분', escapeHtml(fmtSigned(st.bonus)));
       rows += settleRowHtml('운용 수익', '연 ' + (st.rate * 100).toFixed(1) + '% · 금융지식·멘탈·운 반영', escapeHtml(fmtSigned(st.ret)));
       $('settleTotalLabel').textContent = '연말 순자산';
@@ -3734,7 +4094,7 @@
     $('btnNext').textContent = pending.turnIdx === TOTAL_TURNS - 1 ? '확인 → 마지막 자유 시간' : '확인 → 자유 시간';
     $('sheetHint').textContent = pending.turnIdx === TOTAL_TURNS - 1
       ? '닫은 뒤 집을 마지막으로 꾸미고 10년 결산(엔딩)을 확인하세요.'
-      : '닫은 뒤 자유롭게 집을 꾸미고 쇼핑·커리어 관리한 다음, 다음 반기로 넘어가세요.';
+      : '닫은 뒤 자유롭게 집을 꾸미고 쇼핑한 다음, 다음 반기로 넘어가세요.';
 
     updateHUD();
 
@@ -3801,12 +4161,18 @@
     $('houseTitle').textContent = cfg.emoji + ' ' + h;
     $('houseDesc').textContent = cfg.desc;
     var cfBonus = placedCfBonus();
+    var fb = fixedBreakdown(state);
     $('houseChips').innerHTML =
       '<span class="hs-chip">🛋️ 인테리어 <b>' + decorScore() + '점</b></span>' +
       '<span class="hs-chip">🪑 배치 가구 <b>' + placedCount() + '개</b></span>' +
       '<span class="hs-chip">🎒 개인용품 <b>' + state.ownedItems.length + '개</b></span>' +
       '<span class="hs-chip">📐 <b>' + cfg.pyeong + '</b> · ' + escapeHtml(cfg.type) + '</span>' +
-      (cfBonus ? '<span class="hs-chip warm">💸 가구 현금흐름 <b>' + fmtSigned(cfBonus) + '</b></span>' : '');
+      '<span class="hs-chip warm">🏠 ' + escapeHtml(fb.rentLabel) + ' <b>' + fmtShort(fb.rent) + '원</b></span>' +
+      '<span class="hs-chip warm">🏢 관리비 <b>' + fmtShort(fb.maint) + '원</b></span>' +
+      '<span class="hs-chip warm">🍚 식비 <b>' + fmtShort(fb.food) + '원</b></span>' +
+      '<span class="hs-chip warm">📱 통신·교통·보험 <b>' + fmtShort(fb.living) + '원</b></span>' +
+      '<span class="hs-chip warm">🧾 총 고정지출 <b>' + fmtShort(fb.total) + '원</b></span>' +
+      (cfBonus ? '<span class="hs-chip">💸 가구 수입 <b>' + fmtSigned(cfBonus) + '</b></span>' : '');
 
     if (ui.houseView !== 'floorplan') ui.houseView = 'exterior';
     $('houseViewSwitch').innerHTML = [
@@ -4025,8 +4391,8 @@
     });
     $('itemsSummary').innerHTML =
       '장착 중 <b>' + owned.length + '개</b> · 보유 용품 합계: ' +
-      '<b>금융지식 +' + tot.knowledge + '</b> · <b>멘탈 +' + tot.mental + '</b> · <b>운 +' + tot.luck + '</b> · <b>월 현금흐름 ' + fmtMan(tot.cashflow) + '</b>' +
-      '<div class="is-chips"><span class="eff-chip alt">👔 정장·💻 노트북·📱 태블릿 → 연봉 협상·이직·승진 확률 보정</span><span class="eff-chip alt">💻 노트북 → AI 부업 +8만 · 1인 창업/사업가 지식 조건 완화</span></div>';
+      '<b>금융지식 +' + tot.knowledge + '</b> · <b>멘탈 +' + tot.mental + '</b> · <b>운 +' + tot.luck + '</b> · <b>월 수입/고정지출 ' + fmtMan(tot.cashflow) + '</b>' +
+      '<div class="is-chips"><span class="eff-chip alt">👔 정장·💻 노트북·📱 태블릿 → 연봉 협상·이직·승진 확률 보정</span><span class="eff-chip alt">💻 노트북 → AI 부업 보너스 · 1인 창업 지식 조건 완화</span><span class="eff-chip alt">🚗 중고차·⚡ 전기차 → 매달 고정지출(유지비) 추가</span></div>';
 
     $('itemsOwned').innerHTML = owned.length
       ? owned.map(function (it) {
@@ -4057,263 +4423,10 @@
   }
 
   /* =========================================================
-     TAB: 직업 · 커리어
+     CAREER LOG (연도 탭 표시용 — 승진·이직 기록)
      ========================================================= */
-  function careerSay(tone, text) {
-    ui.careerMsg = { tone: tone, text: text };
-    state.careerLog.push({ year: turnYear(state.turn), half: turnHalfShort(state.turn), turn: state.turn, text: text.replace(/<[^>]+>/g, '') });
-    refreshAll();
-  }
   function logCareer(s, text) {
     s.careerLog.push({ year: turnYear(s.turn), half: turnHalfShort(s.turn), turn: s.turn, text: text });
-  }
-  function reqChip(label, ok) {
-    return '<span class="req-chip ' + (ok ? 'ok' : 'no') + '">' + (ok ? '✓ ' : '✗ ') + escapeHtml(label) + '</span>';
-  }
-
-  function renderCareer() {
-    if (!state) return;
-    var s = state, j = JOBS[s.jobId];
-    var html = '';
-    if (ui.careerMsg) html += '<div class="career-msg ' + ui.careerMsg.tone + '">' + ui.careerMsg.text + '</div>';
-
-    html += '<div class="career-current">' +
-      '<div class="career-job-head"><div class="career-emoji" aria-hidden="true">' + j.emoji + '</div>' +
-      '<div><div class="career-job-name">' + escapeHtml(j.name) + '</div>' +
-      '<div class="career-job-lv">Lv.' + s.jobLevel + ' · ' + escapeHtml(jobLevelName(s)) + ' / 최대 Lv.' + j.maxLevel + ' · 재직 ' + s.jobTenure + '반기</div></div></div>' +
-      '<div class="career-nums">' +
-        '<div class="career-num"><span>월급 (실수령)</span><b>' + escapeHtml(fmtWon(s.salary)) + '</b></div>' +
-        '<div class="career-num"><span>연봉 (환산)</span><b>' + escapeHtml(fmtShort(s.salary * 12) + '원') + '</b></div>' +
-        '<div class="career-num"><span>월 현금흐름</span><b>' + escapeHtml(fmtSigned(s.cashflow)) + '</b></div>' +
-      '</div>' +
-      '<div class="career-perk">✨ ' + escapeHtml(j.perk) + '</div>' +
-    '</div>';
-
-    var cool = (s.careerTurn === s.turn);
-
-    /* ---- 승진 ---- */
-    html += '<div class="career-sec-title">📈 승진 도전 <span>반기 1회 · 재직 ' + (PROMO_REQ[1] ? PROMO_REQ[1].ten : 3) + '반기 필요</span></div>';
-    var req = promoReqFor(s);
-    if (!req) {
-      html += '<div class="career-action done"><div class="ca-top"><span class="ca-ico" aria-hidden="true">👑</span><div class="ca-main">' +
-        '<div class="ca-title">커리어 정점 (Lv.' + j.maxLevel + ')</div>' +
-        '<div class="ca-desc">' + escapeHtml(j.name) + ' 트랙의 최고 레벨이에요. 이직이나 특별 전직으로 더 큰 판을 노려보세요.</div>' +
-        '</div></div></div>';
-    } else {
-      var okP = meetsPromo(s);
-      var pChance = promoChance(s);
-      var nextSal = jobSalary(s.jobId, s.jobLevel + 1);
-      html += '<div class="career-action">' +
-        '<div class="ca-top"><span class="ca-ico" aria-hidden="true">📈</span><div class="ca-main">' +
-          '<div class="ca-title">' + escapeHtml(req.name) + ' — ' + escapeHtml(j.lvNames[s.jobLevel + 1] || ('Lv.' + (s.jobLevel + 1))) + '</div>' +
-          '<div class="ca-desc">성공 확률 <b>' + Math.round(pChance * 100) + '%</b> (지식·운·정장/노트북 보정) · 성공 시 월급 ' + escapeHtml(fmtSigned(nextSal - s.salary)) + ' 인상 · 실패 시 멘탈 -6</div>' +
-          '<div class="ca-req">' + reqChip('금융지식 ' + s.knowledge + '/' + req.k, s.knowledge >= req.k) + reqChip('멘탈 ' + s.mental + '/' + req.m, s.mental >= req.m) + reqChip('재직 ' + s.jobTenure + '/' + req.ten + '반기', s.jobTenure >= req.ten) + '</div>' +
-        '</div></div>' +
-        '<div class="ca-foot"><button type="button" class="btn mini ' + (okP && !cool ? 'primary' : 'ghost') + '" data-career-action="promote"' + (okP && !cool ? '' : ' disabled') + '>' + (cool ? '이번 반기 도전 완료' : (!okP ? '조건 미달' : '승진 도전 (' + Math.round(pChance * 100) + '%)')) + '</button></div>' +
-      '</div>';
-    }
-
-    /* ---- 이직 ---- */
-    html += '<div class="career-sec-title">🔁 이직 도전 <span>더 높은 연봉 · 실패 시 실직 위험</span></div>';
-    var targets = switchTargets(s);
-    if (s.jobId === 'part') targets = ['sme', 'it', 'free', 'sales', 'civil'].filter(function (id) { return JOBS[id].baseSalary > s.salary; });
-    if (!targets.length) {
-      html += '<div class="career-action done"><div class="ca-top"><span class="ca-ico" aria-hidden="true">🔎</span><div class="ca-main"><div class="ca-title">이직할 더 높은 직장이 없어요</div><div class="ca-desc">이미 일반 직업 중 최고 연봉이거나 그에 가깝습니다. 승진과 특별 전직으로 더 높이 올라가 보세요.</div></div></div></div>';
-    } else {
-      targets.forEach(function (id) {
-        var tj = JOBS[id], sw = JOB_SWITCH[id];
-        var rk = effectiveReqK(s, id);
-        var okS = meetsSwitch(s, id);
-        var sChance = switchChance(s, id);
-        var reqHtml = reqChip('금융지식 ' + s.knowledge + '/' + rk, s.knowledge >= rk) + reqChip('멘탈 ' + s.mental + '/' + sw.reqM, s.mental >= sw.reqM);
-        if (sw.itemRelax) reqHtml += reqChip('노트북 소지 시 지식 ' + (sw.reqK - sw.relaxK) + '+', hasItem(s, sw.itemRelax) ? true : s.knowledge >= sw.reqK);
-        html += '<div class="career-action">' +
-          '<div class="ca-top"><span class="ca-ico" aria-hidden="true">' + tj.emoji + '</span><div class="ca-main">' +
-            '<div class="ca-title">' + escapeHtml(tj.name) + ' — 월급 ' + escapeHtml(fmtWon(tj.baseSalary)) + '부터</div>' +
-            '<div class="ca-desc">성공 확률 <b>' + Math.round(sChance * 100) + '%</b> · 성공 시 Lv.1로 이직 · 실패 시 멘탈 -7, 30% 확률로 <b>실직 → 알바 강등</b></div>' +
-            '<div class="ca-req">' + reqHtml + '</div>' +
-          '</div></div>' +
-          '<div class="ca-foot"><button type="button" class="btn mini ' + (okS && !cool ? 'primary' : 'ghost') + '" data-career-action="switch" data-target="' + id + '"' + (okS && !cool ? '' : ' disabled') + '>' + (cool ? '이번 반기 도전 완료' : (!okS ? '조건 미달' : '지원하기 (' + Math.round(sChance * 100) + '%)')) + '</button></div>' +
-        '</div>';
-      });
-    }
-
-    /* ---- 특별 전직 ---- */
-    html += '<div class="career-sec-title">🚀 특별 전직 <span>조건 충족 시 바로 전직 · 반기 1회</span></div>';
-    if (s.jobId === 'founder') {
-      html += '<div class="career-action done"><div class="ca-top"><span class="ca-ico" aria-hidden="true">🚀</span><div class="ca-main"><div class="ca-title">현재 1인 사업가입니다</div><div class="ca-desc">월급 대신 사업 소득을 받고 있습니다. 승진 도전으로 사업을 키워 보세요.</div></div></div></div>';
-    } else {
-      var okF = canFounder(s);
-      var fkOk = (s.knowledge >= 75) || (hasItem(s, 'laptop') && s.knowledge >= 65);
-      html += '<div class="career-action">' +
-        '<div class="ca-top"><span class="ca-ico" aria-hidden="true">🚀</span><div class="ca-main">' +
-          '<div class="ca-title">1인 사업가 전직 — 월급 ' + escapeHtml(fmtWon(JOBS.founder.baseSalary)) + '부터</div>' +
-          '<div class="ca-desc">내 이름으로 버는 사업 소득. 구조조정은 없지만, 안정된 월급과는 이별합니다. (노트북 보유 시 지식 65+로 완화)</div>' +
-          '<div class="ca-req">' + reqChip('금융지식 ' + s.knowledge + '/' + (hasItem(s, 'laptop') ? 65 : 75), fkOk) + reqChip('멘탈 ' + s.mental + '/50', s.mental >= 50) + reqChip('순자산 ' + fmtShort(s.netWorth) + '원/5,000만', s.netWorth >= 50000000) + '</div>' +
-        '</div></div>' +
-        '<div class="ca-foot"><button type="button" class="btn mini ' + (okF && !cool ? 'primary' : 'ghost') + '" data-career-action="founder"' + (okF && !cool ? '' : ' disabled') + '>' + (cool ? '이번 반기 도전 완료' : (!okF ? '조건 미달' : '1인 사업가로 전직')) + '</button></div>' +
-      '</div>';
-    }
-    if (s.jobId === 'proinvestor') {
-      html += '<div class="career-action done"><div class="ca-top"><span class="ca-ico" aria-hidden="true">📊</span><div class="ca-main"><div class="ca-title">현재 전업 투자자입니다</div><div class="ca-desc">연 수익률 +1.5%p 보너스를 받고 있습니다. 자본이 클수록 강해집니다.</div></div></div></div>';
-    } else {
-      var okI = canProInvestor(s);
-      html += '<div class="career-action">' +
-        '<div class="ca-top"><span class="ca-ico" aria-hidden="true">📊</span><div class="ca-main">' +
-          '<div class="ca-title">전업 투자자 전직 — 월급 ' + escapeHtml(fmtWon(JOBS.proinvestor.baseSalary)) + ' + 연 수익률 +1.5%p</div>' +
-          '<div class="ca-desc">돈이 돈을 버는 삶. 금융지식 80+와 순자산 3억+가 있어야 승부가 됩니다.</div>' +
-          '<div class="ca-req">' + reqChip('금융지식 ' + s.knowledge + '/80', s.knowledge >= 80) + reqChip('순자산 ' + fmtShort(s.netWorth) + '원/3억', s.netWorth >= 300000000) + reqChip('멘탈 ' + s.mental + '/55', s.mental >= 55) + '</div>' +
-        '</div></div>' +
-        '<div class="ca-foot"><button type="button" class="btn mini ' + (okI && !cool ? 'primary' : 'ghost') + '" data-career-action="proinvestor"' + (okI && !cool ? '' : ' disabled') + '>' + (cool ? '이번 반기 도전 완료' : (!okI ? '조건 미달' : '전업 투자자로 전직')) + '</button></div>' +
-      '</div>';
-    }
-
-    /* ---- 부업·역량 강화 ---- */
-    html += '<div class="career-sec-title">⚡ 부업 · 역량 강화 <span>게임당 최대 2회</span></div>';
-    var sgDone = s.sideGigs >= 2;
-    html += '<div class="career-action' + (sgDone ? ' done' : '') + '"><div class="ca-top"><span class="ca-ico" aria-hidden="true">🛵</span><div class="ca-main">' +
-      '<div class="ca-title">주말 부업 한 건 더 <span style="color:#94a3b8;font-size:10.5px;font-weight:700">(' + s.sideGigs + '/2)</span></div>' +
-      '<div class="ca-desc">월 현금흐름 +8만 · 멘탈 -5 · 멘탈 30 이상 필요</div>' +
-      (sgDone ? '' : '<div class="ca-foot"><button type="button" class="btn mini ' + (s.mental >= 30 ? 'primary' : 'ghost') + '" data-career-action="sidegig"' + (s.mental >= 30 ? '' : ' disabled') + '>' + (s.mental >= 30 ? '부업 시작' : '멘탈 부족') + '</button></div>') +
-      '</div></div></div>';
-    var grDone = s.growthCount >= 2;
-    var gGain = 4 + (s.jobId === 'it' ? 1 : 0);
-    html += '<div class="career-action' + (grDone ? ' done' : '') + '"><div class="ca-top"><span class="ca-ico" aria-hidden="true">📚</span><div class="ca-main">' +
-      '<div class="ca-title">자격증·역량 강화 <span style="color:#94a3b8;font-size:10.5px;font-weight:700">(' + s.growthCount + '/2)</span></div>' +
-      '<div class="ca-desc">금융지식 +' + gGain + (s.jobId === 'it' ? ' (IT 보너스 +1)' : '') + ' · 순자산 -100만</div>' +
-      (grDone ? '' : '<div class="ca-foot"><button type="button" class="btn mini ' + (s.netWorth >= 1000000 ? 'primary' : 'ghost') + '" data-career-action="skillup"' + (s.netWorth >= 1000000 ? '' : ' disabled') + '>' + (s.netWorth >= 1000000 ? '역량 강화 (-100만)' : '자산 부족') + '</button></div>') +
-      '</div></div></div>';
-
-    html += '<p class="play-tip">💡 실직·구조조정을 당하면 직업이 <b>편의점·카페 알바</b>로 강등될 수 있어요. <b>반기마다 승진·이직·특별 전직 중 1회</b>만 도전할 수 있습니다.</p>';
-    $('careerBody').innerHTML = html;
-  }
-
-  function careerGuard() {
-    if (!state || state.finished) return false;
-    if (state.careerTurn === state.turn) { toast('이번 반기에는 이미 커리어 도전을 했어요. 다음 반기에 다시 도전하세요.'); return false; }
-    return true;
-  }
-
-  /* ---- 엔진 코어 (UI 없이 상태만 변경 · 시뮬레이터 공용) ---- */
-  function careerPromoteCore(s) {
-    if (!s || s.careerTurn === s.turn) return null;
-    var req = promoReqFor(s); if (!req || !meetsPromo(s)) return null;
-    s.careerTurn = s.turn;
-    var oldSal = s.salary;
-    if (Math.random() < promoChance(s)) {
-      setJob(s, s.jobId, s.jobLevel + 1);
-      s.mental = clamp(s.mental - 3, 0, 100);
-      return { ok: true, gain: s.salary - oldSal, lvl: s.jobLevel };
-    }
-    s.mental = clamp(s.mental - 6, 0, 100);
-    return { ok: false };
-  }
-  function careerSwitchCore(s, targetId) {
-    if (!s || s.careerTurn === s.turn) return null;
-    if (!JOBS[targetId] || !JOB_SWITCH[targetId] || !meetsSwitch(s, targetId)) return null;
-    s.careerTurn = s.turn;
-    if (Math.random() < switchChance(s, targetId)) {
-      setJob(s, targetId, 1);
-      s.mental = clamp(s.mental - 3, 0, 100);
-      return { ok: true };
-    }
-    s.mental = clamp(s.mental - 7, 0, 100);
-    if (Math.random() < 0.30) { setJob(s, 'part', 1); return { ok: false, fired: true }; }
-    return { ok: false, fired: false };
-  }
-  function careerSpecialCore(s, kind) {
-    if (!s || s.careerTurn === s.turn) return null;
-    if (kind === 'founder') {
-      if (s.jobId === 'founder' || !canFounder(s)) return null;
-      s.careerTurn = s.turn;
-      setJob(s, 'founder', 1); s.founder = true;
-      s.mental = clamp(s.mental - 5, 0, 100);
-      return { ok: true };
-    }
-    if (kind === 'proinvestor') {
-      if (s.jobId === 'proinvestor' || !canProInvestor(s)) return null;
-      s.careerTurn = s.turn;
-      setJob(s, 'proinvestor', 1);
-      s.mental = clamp(s.mental - 3, 0, 100);
-      return { ok: true };
-    }
-    return null;
-  }
-  function careerSideGigCore(s) {
-    if (!s || s.sideGigs >= 2 || s.mental < 30) return null;
-    s.sideGigs += 1; s.cashflow += 80000; s.mental = clamp(s.mental - 5, 0, 100);
-    return { ok: true };
-  }
-  function careerSkillUpCore(s) {
-    if (!s || s.growthCount >= 2 || s.netWorth < 1000000) return null;
-    s.netWorth -= 1000000; s.totalSpent += 1000000; s.growthCount += 1;
-    var gain = 4 + (s.jobId === 'it' ? 1 : 0);
-    s.knowledge = clamp(s.knowledge + gain, 0, 100);
-    return { ok: true, gain: gain };
-  }
-
-  /* ---- UI 액션 ---- */
-  function tryPromote() {
-    var s = state, req = promoReqFor(s);
-    if (!req) return;
-    if (!meetsPromo(s)) { toast('승진 조건을 아직 못 채웠어요.'); return; }
-    if (!careerGuard()) return;
-    var j = JOBS[s.jobId];
-    var res = careerPromoteCore(s);
-    if (!res) return;
-    if (res.ok) {
-      careerSay('ok', '🎉 <b>승진 성공!</b> ' + escapeHtml(j.emoji) + ' ' + escapeHtml(j.name) + ' → Lv.' + s.jobLevel + ' ' + escapeHtml(jobLevelName(s)) + ' · 월급 ' + escapeHtml(fmtSigned(res.gain)) + ' 인상!');
-    } else {
-      careerSay('bad', '😖 <b>승진 도전 실패…</b> 멘탈 -6. 다음 반기에 다시 도전해 보세요.');
-    }
-  }
-
-  function trySwitchJob(targetId) {
-    var s = state;
-    if (!JOBS[targetId] || !JOB_SWITCH[targetId]) return;
-    if (!meetsSwitch(s, targetId)) { toast('이직 조건을 아직 못 채웠어요.'); return; }
-    if (!careerGuard()) return;
-    var tj = JOBS[targetId];
-    var res = careerSwitchCore(s, targetId);
-    if (!res) return;
-    if (res.ok) {
-      careerSay('ok', '🔁 <b>이직 성공!</b> ' + escapeHtml(tj.emoji) + ' ' + escapeHtml(tj.name) + ' Lv.1 합류 · 월급 ' + escapeHtml(fmtWon(s.salary)) + '!');
-    } else if (res.fired) {
-      careerSay('bad', '💥 <b>이직 실패 + 실직…</b> 편의점·카페 알바로 강등됐어요. 멘탈 -7. 커리어는 다시 바닥부터!');
-    } else {
-      careerSay('bad', '😖 <b>이직 불발…</b> 멘탈 -7. 조건을 더 탄탄히 다져 다시 도전해 보세요.');
-    }
-  }
-
-  function trySpecialSwitch(kind) {
-    var s = state;
-    if (kind === 'founder' && s.jobId !== 'founder' && !canFounder(s)) { toast('1인 사업가 전직 조건을 아직 못 채웠어요.'); return; }
-    if (kind === 'proinvestor' && s.jobId !== 'proinvestor' && !canProInvestor(s)) { toast('전업 투자자 전직 조건을 아직 못 채웠어요.'); return; }
-    if (!careerGuard()) return;
-    var res = careerSpecialCore(s, kind);
-    if (!res) return;
-    if (kind === 'founder') {
-      careerSay('ok', '🚀 <b>1인 사업가로 전직!</b> 월급 ' + escapeHtml(fmtWon(s.salary)) + ' · 구조조정은 없지만 이제 내가 판을 만들어야 합니다.');
-    } else {
-      careerSay('ok', '📊 <b>전업 투자자로 전직!</b> 월급 ' + escapeHtml(fmtWon(s.salary)) + ' · 연 수익률 +1.5%p 보너스가 적용됐어요.');
-    }
-  }
-
-  function doSideGig() {
-    var s = state;
-    if (!s || s.finished) return;
-    if (s.sideGigs >= 2) { toast('부업은 이미 2개까지 꽉 찼어요.'); return; }
-    if (s.mental < 30) { toast('멘탈이 30 미만이라 부업을 시작할 수 없어요.'); return; }
-    var res = careerSideGigCore(s);
-    if (res) careerSay('ok', '🛵 <b>주말 부업 시작!</b> 월 현금흐름 +8만 · 멘탈 -5 (' + s.sideGigs + '/2)');
-  }
-  function doSkillUp() {
-    var s = state;
-    if (!s || s.finished) return;
-    if (s.growthCount >= 2) { toast('역량 강화는 이미 2회 했어요.'); return; }
-    if (s.netWorth < 1000000) { toast('순자산이 부족해요. (필요 100만 원)'); return; }
-    var res = careerSkillUpCore(s);
-    if (res) careerSay('ok', '📚 <b>역량 강화 완료!</b> 금융지식 +' + res.gain + ' · 순자산 -100만 (' + s.growthCount + '/2)');
   }
 
   /* =========================================================
@@ -4522,12 +4635,13 @@
     nwEl.textContent = fmtWon(s.netWorth);
     nwEl.className = 'final-nw' + (s.netWorth < 0 ? ' neg' : '');
     var j = JOBS[s.jobId];
-    $('finalNWSub').textContent = '월 현금흐름 ' + fmtSigned(s.cashflow) + ' · ' + j.name + ' Lv.' + s.jobLevel + ' · ' + (START_YEAR + TOTAL_TURNS / 2 - 1) + '년 기준';
+    $('finalNWSub').textContent = '월 순저축 ' + fmtSigned(s.cashflow) + ' (월급 ' + fmtShort(s.salary) + ' − 고정지출 ' + fmtShort(s.fixedTotal) + ') · ' + j.name + ' Lv.' + s.jobLevel + ' · ' + (START_YEAR + TOTAL_TURNS / 2 - 1) + '년 기준';
     $('finalHome').textContent = housingCfg(s.housing).emoji + ' ' + s.housing;
     $('finalKnowledge').textContent = s.knowledge;
     $('finalMental').textContent = s.mental;
     $('finalLuck').textContent = s.luck;
-    $('finalHomeSummary').innerHTML = '🏠 최종 거주: <b>' + escapeHtml(housingCfg(s.housing).emoji + ' ' + s.housing) + '</b> · 💼 직업: <b>' + escapeHtml(j.emoji + ' ' + j.name + ' Lv.' + s.jobLevel) + '</b><br>🛋️ 인테리어 <b>' + decorScore() + '점</b> (배치 가구 ' + placedCount() + '개 · 개인용품 ' + s.ownedItems.length + '개) · 🛍️ 쇼핑 지출 ' + fmtWon(s.totalSpent);
+    var pers = persOf(s);
+    $('finalHomeSummary').innerHTML = '🏠 최종 거주: <b>' + escapeHtml(housingCfg(s.housing).emoji + ' ' + s.housing) + '</b> · 💼 직업: <b>' + escapeHtml(j.emoji + ' ' + j.name + ' Lv.' + s.jobLevel) + '</b> · 🎭 성격: <b>' + escapeHtml(pers.emoji + ' ' + pers.name) + '</b><br>🧾 월 고정지출 <b>' + escapeHtml(fmtShort(s.fixedTotal) + '원') + '</b> (' + escapeHtml(fixedEmShort(s)) + ')<br>🛋️ 인테리어 <b>' + decorScore() + '점</b> (배치 가구 ' + placedCount() + '개 · 개인용품 ' + s.ownedItems.length + '개) · 🛍️ 쇼핑 지출 ' + fmtWon(s.totalSpent);
 
     renderChart(e.accent);
 
@@ -4544,6 +4658,8 @@
       '<div class="sum-item"><span>운용 수익 합계</span><b>' + escapeHtml(fmtSigned(s.totalReturn)) + '</b></div>' +
       '<div class="sum-item"><span>최고 순자산</span><b>' + escapeHtml(fmtWon(s.peakNW)) + '</b></div>' +
       '<div class="sum-item"><span>💼 최종 직업</span><b>' + escapeHtml(j.emoji + ' ' + j.name + ' Lv.' + s.jobLevel) + '</b></div>' +
+      '<div class="sum-item"><span>🎭 성격</span><b>' + escapeHtml(pers.emoji + ' ' + pers.name) + '</b></div>' +
+      '<div class="sum-item"><span>🧾 최종 월 고정지출</span><b>' + escapeHtml(fmtShort(s.fixedTotal) + '원') + '</b></div>' +
       '<div class="sum-item"><span>🛋️ 인테리어 점수</span><b>' + decorScore() + '점 · 가구 ' + placedCount() + '개</b></div>' +
       '<div class="sum-item"><span>🛍️ 쇼핑 지출 (가구·용품)</span><b>' + escapeHtml(fmtWon(s.totalSpent)) + '</b></div>' +
       '<div class="sum-item"><span>선택 성향</span><b>' + escapeHtml(tend.label) + '</b></div>' +
@@ -4580,8 +4696,8 @@
       '',
       e.emoji + ' 최종 등급: ' + e.grade + ' · ' + e.title,
       '💰 최종 순자산: ' + fmtWon(s.netWorth),
-      '💸 월 현금흐름: ' + fmtSigned(s.cashflow),
-      '💼 직업: ' + j.emoji + ' ' + j.name + ' Lv.' + s.jobLevel,
+      '💸 월 순저축: ' + fmtSigned(s.cashflow) + ' (월급 ' + fmtShort(s.salary) + ' − 고정지출 ' + fmtShort(s.fixedTotal) + ')',
+      '💼 직업: ' + j.emoji + ' ' + j.name + ' Lv.' + s.jobLevel + ' · 🎭 성격: ' + persOf(s).emoji + ' ' + persOf(s).name,
       '🏠 주거: ' + s.housing + ' · 인테리어 ' + decorScore() + '점 (가구 ' + placedCount() + '개 · 개인용품 ' + s.ownedItems.length + '개)',
       '📊 금융지식 ' + s.knowledge + ' · 멘탈 ' + s.mental + ' · 운 ' + s.luck,
       '',
@@ -4713,15 +4829,15 @@
     ctx.fillText(nwText, 72, 652);
 
     setFont(ctx, 800, 32); ctx.fillStyle = '#94a3b8';
-    ctx.fillText('월 현금흐름', 72, 720);
+    ctx.fillText('월 순저축', 72, 720);
     setFont(ctx, 900, 40); ctx.fillStyle = s.cashflow >= 0 ? '#5eead4' : '#fca5a5'; ctx.textAlign = 'right';
     ctx.fillText(fmtSigned(s.cashflow), W - 72, 720);
     ctx.textAlign = 'left';
 
-    setFont(ctx, 800, 26); ctx.fillStyle = '#94a3b8';
-    ctx.fillText('직업', 72, 768);
-    setFont(ctx, 800, 30); ctx.fillStyle = '#e2e8f0';
-    ctx.fillText(fitText(ctx, j.emoji + ' ' + j.name + ' Lv.' + s.jobLevel, W - 72 - 144), 144, 768);
+    setFont(ctx, 800, 24); ctx.fillStyle = '#94a3b8';
+    ctx.fillText('직업·성격', 72, 768);
+    setFont(ctx, 800, 27); ctx.fillStyle = '#e2e8f0';
+    ctx.fillText(fitText(ctx, j.emoji + ' ' + j.name + ' Lv.' + s.jobLevel + ' · ' + persOf(s).emoji + ' ' + persOf(s).name, W - 72 - 206), 196, 768);
 
     var stats = [
       ['주거', housingCfg(s.housing).emoji + ' ' + s.housing, '인테리어 ' + decorScore() + '점'],
@@ -4866,21 +4982,25 @@
     var grid = $('jobGrid');
     if (!grid) return;
     if (START_JOB_IDS.indexOf(selectedJobId) < 0) selectedJobId = 'sme';
+    var pers = PERS_MAP[selectedPersId] || PERSONALITIES[0];
+    var initFixed = persInitialFixed(pers);
     grid.innerHTML = START_JOB_IDS.map(function (id) {
       var j = JOBS[id], sel = (id === selectedJobId);
       return '<button type="button" class="job-opt" role="radio" aria-checked="' + (sel ? 'true' : 'false') + '" data-job-id="' + id + '">' +
         '<span class="jo-emoji" aria-hidden="true">' + j.emoji + '</span>' +
         '<span class="jo-main"><span class="jo-name">' + escapeHtml(j.name) + '</span>' +
-        '<span class="jo-meta">CF +' + fmtShort(j.cfBase) + ' · 시작 ' + fmtShort(j.startCash) + '</span></span></button>';
+        '<span class="jo-meta">월급 ' + fmtShort(j.baseSalary) + ' · 시작 ' + fmtShort(j.startCash) + '</span></span></button>';
     }).join('');
     var j = JOBS[selectedJobId];
+    var save = j.baseSalary - initFixed;
     $('jobDetail').innerHTML =
       '<div class="jd-head">' + j.emoji + ' ' + escapeHtml(j.name) + '</div>' +
       '<div>' + escapeHtml(j.desc) + '</div>' +
       '<div class="jd-stats">' +
         '<span class="jd-chip">초기 자금 <b>' + fmtWon(j.startCash) + '</b></span>' +
         '<span class="jd-chip">월급 <b>' + fmtWon(j.baseSalary) + '</b></span>' +
-        '<span class="jd-chip">월 CF <b>' + fmtSigned(j.cfBase) + '</b></span>' +
+        '<span class="jd-chip">옥탑방 고정지출 <b>' + fmtShort(initFixed) + '원</b></span>' +
+        '<span class="jd-chip pos">예상 월 순저축 <b>' + ((save >= 0 ? '+' : '-') + fmtShort(Math.abs(save)) + '원') + '</b></span>' +
         '<span class="jd-chip">📚 ' + j.stats.k + ' · 🔥 ' + j.stats.m + ' · 🍀 ' + j.stats.l + '</span>' +
       '</div>' +
       '<div class="jd-perk">✨ ' + escapeHtml(j.perk) + '</div>';
@@ -4906,7 +5026,6 @@
       state = null; pending = null;
       showScreen('start');
       rollTrait(true);
-      renderJobSelect();
       updateCollectionUI();
       window.scrollTo(0, 0);
     });
@@ -4932,6 +5051,14 @@
       var b = ev.target.closest ? ev.target.closest('[data-job-id]') : null;
       if (b) selectJob(b.getAttribute('data-job-id'));
     });
+    /* start personality select */
+    $('persGrid').addEventListener('click', function (ev) {
+      var b = ev.target.closest ? ev.target.closest('[data-pers-id]') : null;
+      if (b) selectPers(b.getAttribute('data-pers-id'));
+    });
+    /* HUD fixed-expense detail toggle */
+    $('hudFlow').addEventListener('click', toggleFixedPanel);
+    $('hudFlowBtn').addEventListener('click', toggleFixedPanel);
 
     /* tab bar */
     $('tabbar').addEventListener('click', function (ev) {
@@ -5050,20 +5177,8 @@
       if (!b || b.disabled || !state) return;
       buyPersonalItem(b.getAttribute('data-buy-item'));
     });
-    /* career actions */
-    $('careerBody').addEventListener('click', function (ev) {
-      var b = ev.target.closest ? ev.target.closest('[data-career-action]') : null;
-      if (!b || b.disabled || !state) return;
-      var act = b.getAttribute('data-career-action');
-      if (act === 'promote') tryPromote();
-      else if (act === 'switch') trySwitchJob(b.getAttribute('data-target'));
-      else if (act === 'founder') trySpecialSwitch('founder');
-      else if (act === 'proinvestor') trySpecialSwitch('proinvestor');
-      else if (act === 'sidegig') doSideGig();
-      else if (act === 'skillup') doSkillUp();
-    });
-
     rollTrait(false);
+    renderPersSelect();
     renderJobSelect();
     updateCollectionUI();
   }
@@ -5077,6 +5192,34 @@
     s.netWorth -= it.price; s.totalSpent += it.price; s.ownedItems.push(id);
     addEffect(s, it.effect, 1);
     return true;
+  }
+  var OPT_MAP = {
+    t1a: 9.0, t1b: 3.0, t1c: 8.4, t1d: 0.0,
+    t2a: 8.2, t2b: 0.0, t2c: 8.0,
+    t3a: 8.3, t3b: 8.6, t3c: 9.2, t3d: 7.4,
+    t4a: 4.5, t4b: 7.0, t4c: 9.0, t4d: 0.0,
+    t5a: 9.2, t5b: 8.8, t5c: 6.0,
+    t6a: 6.4, t6b: 5.5, t6c: 9.4, t6d: 0.0,
+    t7a: 8.6, t7b: 8.4, t7c: 0.0, t7d: 1.0,
+    t8a: 8.2, t8b: 7.6, t8c: 6.4, t8d: 1.0,
+    t9a: 6.5, t9b: 8.4, t9c: 7.8, t9d: 0.0,
+    t10a: 5.2, t10b: 9.0, t10c: 5.4,
+    t11a: 9.0, t11b: 8.6, t11c: 7.6,
+    t12a: 8.3, t12b: 9.0, t12c: 6.0,
+    t13a: 8.8, t13b: 8.7, t13c: 6.5, t13d: 0.0,
+    t14a: 4.8, t14b: 8.8, t14c: 8.4, t14d: 0.0,
+    t15a: 8.8, t15b: 10.4, t15c: 8.2, t15d: 8.9,
+    t16a: 6.4, t16b: 8.9, t16c: 6.4, t16d: 0.0,
+    t17a: 9.0, t17b: 8.8, t17c: 8.4,
+    t18a: 8.4, t18b: 9.0, t18c: 6.4,
+    t19a: 8.4, t19b: 9.9, t19c: 7.4, t19d: 7.0,
+    t20a: 9.5, t20b: 8.0, t20c: 6.4, t20d: 7.5
+  };
+  var RECOVERY_IDS = { t1b: 1, t2a: 1, t2c: 1, t5c: 1, t7a: 1, t9a: 1, t9c: 1, t10c: 1, t13c: 1, t16a: 1, t16c: 1, t20c: 1 };
+  function t15bReady(s) {
+    var ok = (s.knowledge >= 60) || (hasItem(s, 'laptop') && s.knowledge >= 50);
+    if (s.pers === 'workaholic') ok = ok || (s.knowledge >= 55) || (hasItem(s, 'laptop') && s.knowledge >= 45);
+    return ok;
   }
   function simPickChoice(s, policy, t) {
     var choices = TURNS[t].choices;
@@ -5103,43 +5246,19 @@
       return trap[Math.floor(Math.random() * trap.length)];
     }
     if (policy === 'opt') {
-      var optMap = {
-        t1a: 9.0, t1b: 3, t1c: 8.4, t1d: 0,
-        t2a: 8.2, t2b: 0, t2c: 8.0,
-        t3a: 8.3, t3b: 8.6, t3c: 7.4,
-        t4a: 4.5, t4b: 7.0, t4c: 9.0, t4d: 0,
-        t5a: 9.2, t5b: 8.4, t5c: 6.0,
-        t6a: 6.4, t6b: 5.5, t6c: 9.4, t6d: 0,
-        t7a: 8.6, t7b: 8.4, t7c: 0,
-        t8a: 8.2, t8b: 7.6, t8c: 6.4, t8d: 1.0,
-        t9a: 6.5, t9b: 8.4, t9c: 7.8, t9d: 0,
-        t10a: 5.2, t10b: 9.0, t10c: 5.4,
-        t11a: 9.0, t11b: 8.6, t11c: 7.6,
-        t12a: 8.3, t12b: 9.0, t12c: 6.0,
-        t13a: 8.8, t13b: 8.7, t13c: 6.5, t13d: 0,
-        t14a: 4.8, t14b: 8.8, t14c: 8.0, t14d: 0,
-        t15a: 8.8, t15b: 9.5, t15c: 8.2,
-        t16a: 6.4, t16b: 8.9, t16c: 6.4, t16d: 0,
-        t17a: 9.0, t17b: 8.8, t17c: 8.4,
-        t18a: 8.4, t18b: 9.0, t18c: 6.4,
-        t19a: 8.4, t19b: 9.9, t19c: 7.4, t19d: 7.0,
-        t20a: 9.5, t20b: 8.0, t20c: 6.4, t20d: 7.5
-      };
       var bestO = idxs[0], bestOS = -1e9;
       idxs.forEach(function (i) {
         var c = choices[i];
-        var v = optMap[c.id] != null ? optMap[c.id] : 5;
-        if (c.id === 't15b' && !(s.knowledge >= 60 || (hasItem(s, 'laptop') && s.knowledge >= 50))) v = 1;
-        if (c.id === 't19b' && s.netWorth < 350000000) v = 7.0;
-        if (c.id === 't20a') { if (s.netWorth >= 1000000000) v = 3.0; else if (s.netWorth < 100000000) v = 6.0; }
+        var v = OPT_MAP[c.id] != null ? OPT_MAP[c.id] : 5;
+        if (c.id === 't15b' && !t15bReady(s)) v = 1;
+        if (c.id === 't19b') v = (s.netWorth >= 520000000) ? 10.5 : 6.0;
+        if (c.id === 't20a') { if (s.netWorth >= 1000000000) v = 3.0; else if (s.netWorth < 100000000) v = 5.0; }
         if (c.id === 't3b' || c.id === 't15a' || c.id === 't8b') v += (chanceNego(s) - 0.5) * 4;
-        var ohs = c.hints ? c.hints(s) : [];
-        var upM = 0, dnM = 0;
-        ohs.forEach(function (h) { if (/멘탈 \+/.test(h.text)) upM++; if (/멘탈 -/.test(h.text)) dnM++; });
-        var mg = (s.mental < 42) ? 2.0 : (s.mental < 56 ? 0.8 : 0);
-        if (c.cat === '주거') mg = Math.min(mg, 0.4);
-        v += upM * mg - dnM * mg;
-        if (c.id === 't15b' && s.mental < 45) v -= 3;
+        if (c.id === 't5b' || c.id === 't12b') v += (promoChance(s) - 0.5) * 4;
+        if (c.id === 't6a' || c.id === 't6b' || c.id === 't10a' || c.id === 't14a') v -= 0.8;
+        if (s.mental < 45 && RECOVERY_IDS[c.id]) v += 2.5;
+        if (s.mental < 30 && RECOVERY_IDS[c.id]) v += 3.0;
+        if (s.mental < 30 && /야근|밤샘/.test(c.label)) v -= 2.5;
         v += Math.random() * 0.25;
         if (v > bestOS) { bestOS = v; bestO = i; }
       });
@@ -5165,7 +5284,7 @@
         if (c.cat === '주거' && /이사|매수|입주/.test(c.label)) sc += 15;
         if (c.id === 't19b') sc += 8;
         if (c.id === 't4a' || c.id === 't11c' || c.id === 't18c' || c.id === 't20a') sc -= 6;
-        if (c.id === 't15b' && (s.knowledge >= 60 || (hasItem(s, 'laptop') && s.knowledge >= 50))) sc += 7;
+        if (c.id === 't15b' && t15bReady(s)) sc += 7;
       } else if (policy === 'pro') {
         sc += Math.random() * 0.8;
         if (c.cat === '재테크' || c.cat === '커리어' || c.cat === '투자') sc += 0.8;
@@ -5176,7 +5295,7 @@
         if (c.id === 't11c') sc += 6;
         if (c.id === 't18c') sc -= 6;
         if (c.id === 't20a') { if (s.netWorth < 700000000) sc += 7; else sc -= 6; }
-        if (c.id === 't15b' && (s.knowledge >= 60 || (hasItem(s, 'laptop') && s.knowledge >= 50))) sc += 7;
+        if (c.id === 't15b' && t15bReady(s)) sc += 7;
       } else if (policy === 'gamble') {
         sc += Math.random() * 2;
         if (/올인|승부|레버리지|승부수|창업|베팅/.test(c.label)) sc += 4;
@@ -5195,45 +5314,14 @@
     });
     return best;
   }
-  function simCareerPhase(s, policy) {
-    if (!s || s.finished) return;
-    if (policy === 'random' || policy === 'casual' || policy === 'trap' || policy === 'gamble' || policy === 'first' || policy === 'last') return;
-    if (policy === 'smart' || policy === 'career' || policy === 'pro' || policy === 'opt') {
-      if (!hasItem(s, 'p_suit') && s.netWorth > 3000000) simBuyItem(s, 'p_suit');
-      if (!hasItem(s, 'p_laptop') && s.netWorth > 6000000) simBuyItem(s, 'p_laptop');
-    }
-    if (s.careerTurn !== s.turn) {
-      if (s.jobId !== 'founder' && s.jobId !== 'proinvestor' && canFounder(s) && (jobSalary('founder', 1) > s.salary || (s.turn <= 12 && jobSalary('founder', 3) > s.salary))) {
-        if (careerSpecialCore(s, 'founder')) return;
-      }
-      if (s.jobId !== 'proinvestor' && canProInvestor(s)) {
-        var loss = Math.max(0, s.salary - jobSalary('proinvestor', 1)) * 12;
-        var gain = s.netWorth * 0.015 + (s.extraRate + 0.015 > 0.03 ? 0 : 0);
-        if (gain > loss * 0.8) { if (careerSpecialCore(s, 'proinvestor')) return; }
-      }
-    }
-    if (s.jobId === 'part' && s.careerTurn !== s.turn) {
-      var order = ['it', 'sme', 'free', 'sales', 'civil'];
-      for (var i = 0; i < order.length; i++) {
-        if (meetsSwitch(s, order[i])) { careerSwitchCore(s, order[i]); break; }
-      }
-    } else if (promoReqFor(s) && meetsPromo(s) && s.careerTurn !== s.turn) {
-      careerPromoteCore(s);
-    } else if (s.jobId !== 'it' && s.jobId !== 'founder' && s.jobId !== 'proinvestor' && s.salary < JOBS.it.baseSalary && s.careerTurn !== s.turn && meetsSwitch(s, 'it')) {
-      careerSwitchCore(s, 'it');
-    }
-    if (s.sideGigs < 2 && s.mental >= 40 && (policy !== 'opt' || s.mental >= 52)) careerSideGigCore(s);
-    if (s.growthCount < 2 && s.netWorth > 5000000 && s.knowledge < 85) careerSkillUpCore(s);
-    else if (s.growthCount < 2 && policy === 'career' && s.netWorth > 1500000 && s.knowledge < 85) careerSkillUpCore(s);
-    else if (s.growthCount < 2 && policy === 'opt' && s.netWorth > 3000000 && s.knowledge < 85) careerSkillUpCore(s);
-  }
   function simRun(opts) {
     opts = opts || {};
     var policy = opts.policy || 'random';
     var jobId = opts.jobId || START_JOB_IDS[Math.floor(Math.random() * START_JOB_IDS.length)];
     var tr = null;
-    if (opts.traitId) { for (var ti = 0; ti < TRAITS.length; ti++) if (TRAITS[ti].id === opts.traitId) tr = TRAITS[ti]; }
-    if (!tr) tr = TRAITS[Math.floor(Math.random() * TRAITS.length)];
+    if (opts.persId && PERS_MAP[opts.persId]) tr = PERS_MAP[opts.persId];
+    if (opts.traitId && PERS_MAP[opts.traitId]) tr = PERS_MAP[opts.traitId];
+    if (!tr) tr = PERSONALITIES[Math.floor(Math.random() * PERSONALITIES.length)];
     var s = newState(tr, jobId);
     for (var t = 0; t < TOTAL_TURNS; t++) {
       s.turn = t;
@@ -5247,16 +5335,15 @@
       var res = applyChoice(s, choice);
       s.log.push({ year: turnYear(t), half: turnHalfShort(t), turn: t, cat: choice.cat, icon: choice.icon, label: choice.label, summary: res.summary, impact: choice.impact });
       settleAfterTurn(s);
-      simCareerPhase(s, policy);
       s.jobTenure = (s.jobTenure || 0) + 1;
-      s.careerTurn = -1;
     }
     s.finished = true;
     s.endingId = evaluateEnding(s);
     return {
       endingId: s.endingId, netWorth: Math.round(s.netWorth), housing: s.housing,
       jobId: s.jobId, jobLevel: s.jobLevel, cashflow: Math.round(s.cashflow),
-      knowledge: s.knowledge, mental: s.mental, luck: s.luck
+      salary: Math.round(s.salary), fixedTotal: Math.round(s.fixedTotal), sideIncome: Math.round(s.sideIncome),
+      knowledge: s.knowledge, mental: s.mental, luck: s.luck, pers: s.pers
     };
   }
   function simBatch(n, opts) {
@@ -5283,8 +5370,7 @@
     opts = opts || {};
     var policy = opts.policy || 'smart';
     var jobId = opts.jobId || 'it';
-    var tr = TRAITS[0];
-    if (opts.traitId) { for (var ti = 0; ti < TRAITS.length; ti++) if (TRAITS[ti].id === opts.traitId) tr = TRAITS[ti]; }
+    var tr = PERS_MAP[opts.persId || opts.traitId] || PERSONALITIES[0];
     var s = newState(tr, jobId);
     var rows = [];
     for (var t = 0; t < TOTAL_TURNS; t++) {
@@ -5298,10 +5384,8 @@
       }
       applyChoice(s, choice);
       settleAfterTurn(s);
-      simCareerPhase(s, policy);
-      rows.push({ turn: t, year: turnYear(t), half: turnHalfShort(t), pick: choice.id, label: choice.label, nw: Math.round(s.netWorth), salary: s.salary, cf: Math.round(s.cashflow), job: s.jobId + ' Lv.' + s.jobLevel, house: s.housing, k: s.knowledge, m: s.mental, l: s.luck, extraRate: +(s.extraRate * 100).toFixed(2), rate: s.history.length ? +(s.history[s.history.length - 1].rate * 100).toFixed(2) : null });
+      rows.push({ turn: t, year: turnYear(t), half: turnHalfShort(t), pick: choice.id, label: choice.label, nw: Math.round(s.netWorth), salary: s.salary, side: s.sideIncome, fixed: s.fixedTotal, cf: Math.round(s.cashflow), job: s.jobId + ' Lv.' + s.jobLevel, house: s.housing, k: s.knowledge, m: s.mental, l: s.luck, extraRate: +(s.extraRate * 100).toFixed(2), rate: s.history.length ? +(s.history[s.history.length - 1].rate * 100).toFixed(2) : null });
       s.jobTenure = (s.jobTenure || 0) + 1;
-      s.careerTurn = -1;
     }
     s.endingId = evaluateEnding(s);
     return { endingId: s.endingId, netWorth: Math.round(s.netWorth), rows: rows };
@@ -5311,30 +5395,6 @@
     if (!state) return 0;
     return simPickChoice(state, 'opt', state.turn);
   }
-  function optCareerAction() {
-    if (!state || state.finished) return null;
-    var s = state;
-    if (!hasItem(s, 'p_suit') && s.netWorth > 3000000) return 'buysuit';
-    if (!hasItem(s, 'p_laptop') && s.netWorth > 6000000) return 'buylaptop';
-    if (s.careerTurn !== s.turn) {
-      if (s.jobId !== 'founder' && s.jobId !== 'proinvestor' && canFounder(s) && (jobSalary('founder', 1) > s.salary || (s.turn <= 12 && jobSalary('founder', 3) > s.salary))) return 'founder';
-      if (s.jobId !== 'proinvestor' && canProInvestor(s)) {
-        var loss = Math.max(0, s.salary - jobSalary('proinvestor', 1)) * 12;
-        if (s.netWorth * 0.015 > loss * 0.8) return 'proinvestor';
-      }
-      if (s.jobId === 'part') {
-        var order = ['it', 'sme', 'free', 'sales', 'civil'];
-        for (var i = 0; i < order.length; i++) { if (meetsSwitch(s, order[i])) return 'switch:' + order[i]; }
-      } else if (promoReqFor(s) && meetsPromo(s)) {
-        return 'promote';
-      } else if (s.jobId !== 'it' && s.jobId !== 'founder' && s.jobId !== 'proinvestor' && s.salary < JOBS.it.baseSalary && meetsSwitch(s, 'it')) {
-        return 'switch:it';
-      }
-    }
-    if (s.sideGigs < 2 && s.mental >= 52) return 'sidegig';
-    if (s.growthCount < 2 && s.netWorth > 3000000 && s.knowledge < 85) return 'skillup';
-    return null;
-  }
 
   window.__bg = {
     get state() { return state; },
@@ -5343,6 +5403,7 @@
     get ui() { return ui; },
     get trait() { return trait; },
     get selectedJobId() { return selectedJobId; },
+    get selectedPersId() { return selectedPersId; },
     startNew: startNew,
     choose: choose,
     ackResult: ackResult,
@@ -5366,6 +5427,9 @@
     chanceT3B: chanceT3B,
     chanceT8: chanceT8,
     chanceT10: chanceT10,
+    gambleChance: gambleChance,
+    promoChance: promoChance,
+    switchChance: switchChance,
     settleAfterTurn: settleAfterTurn,
     finishGame: finishGame,
     renderEnding: renderEnding,
@@ -5374,16 +5438,17 @@
     downloadCard: downloadCard,
     copyShare: onCopyShare,
     evaluateEnding: evaluateEnding,
-    tryPromote: tryPromote,
-    trySwitchJob: trySwitchJob,
-    trySpecialSwitch: trySpecialSwitch,
-    doSideGig: doSideGig,
-    doSkillUp: doSkillUp,
     setJob: setJob,
     raiseSalary: raiseSalary,
     moveHousing: moveHousing,
+    promoteJob: promoteJob,
+    switchJobNext: switchJobNext,
+    isSecureJob: isSecureJob,
     selectJob: selectJob,
+    selectPers: selectPers,
     renderJobSelect: renderJobSelect,
+    renderPersSelect: renderPersSelect,
+    toggleFixedPanel: toggleFixedPanel,
     openCollection: openCollection,
     closeCollection: closeCollection,
     TURNS: TURNS,
@@ -5393,24 +5458,46 @@
     CALC_LINKS: CALC_LINKS,
     INF_COURSES: INF_COURSES,
     HARUK_URL: HARUK_URL,
-    TRAITS: TRAITS,
+    PERSONALITIES: PERSONALITIES,
+    PERS_MAP: PERS_MAP,
+    TRAITS: PERSONALITIES,
     JOBS: JOBS,
     START_JOB_IDS: START_JOB_IDS,
     JOB_SWITCH: JOB_SWITCH,
     PROMO_REQ: PROMO_REQ,
     LEVEL_MULT: LEVEL_MULT,
+    JOB_CHAIN: JOB_CHAIN,
     HOUSING: HOUSING,
     HOUSING_ORDER: HOUSING_ORDER,
+    LIVING_BASE: LIVING_BASE,
     FURNITURE: FURNITURE,
     FURN_MAP: FURN_MAP,
     PERSONAL: PERSONAL,
     PERSONAL_MAP: PERSONAL_MAP,
     FP_SLOTS: FP_SLOTS,
     EXT_SLOTS: EXT_SLOTS,
+    fixedBreakdown: fixedBreakdown,
+    recalc: recalc,
+    addSide: addSide,
+    addFixed: addFixed,
+    cutFixed: cutFixed,
+    flowFmt: flowFmt,
+    fixedEmShort: fixedEmShort,
+    persInitialFixed: persInitialFixed,
+    persOf: persOf,
+    persName: persName,
     getStory3: getStory3,
+    setPers: function (id) {
+      if (!PERS_MAP[id]) return false;
+      selectedPersId = id; trait = PERS_MAP[id];
+      renderPersSelect(); renderJobSelect();
+      return true;
+    },
     setTrait: function (id) {
-      for (var i = 0; i < TRAITS.length; i++) { if (TRAITS[i].id === id) { trait = TRAITS[i]; return true; } }
-      return false;
+      if (!PERS_MAP[id]) return false;
+      selectedPersId = id; trait = PERS_MAP[id];
+      renderPersSelect(); renderJobSelect();
+      return true;
     },
     previewEnding: function (id) {
       if (!ENDINGS[id]) return false;
@@ -5426,14 +5513,7 @@
     simBatch: simBatch,
     simTrace: simTrace,
     optPickIndex: optPickIndex,
-    optCareerAction: optCareerAction,
-    jobSalary: jobSalary,
-    meetsPromo: meetsPromo,
-    promoChance: promoChance,
-    meetsSwitch: meetsSwitch,
-    switchChance: switchChance,
-    canFounder: canFounder,
-    canProInvestor: canProInvestor
+    jobSalary: jobSalary
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
