@@ -233,7 +233,7 @@
           </select>
         </div>
         <div class="f">
-          <label for="kids">자녀 수 (9세 이상)</label>
+          <label for="kids" id="kidsLabel">자녀 수 (10세 이상 · 2027년 귀속)</label>
           <select id="kids">
             <option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
           </select>
@@ -259,6 +259,7 @@
         </div>
       </div>
       <p class="pnote">2026년 12월 2일 국회를 통과한 개정안은 인적용역 사업소득 원천징수세율을 3%에서 2%로 낮춥니다(지방소득세 포함 3.3% → 2.2%). 2027년 1월 1일 이후 지급분부터 적용되고, 보험모집인·방문판매원·음료품 배달 등 일부 업종은 3%가 유지됩니다.</p>
+      <p class="pnote" id="kidsAgeNote">자녀세액공제 대상은 2027년 귀속 10세 이상(2017년생 제외)입니다. 현행 3.3%를 고르면 2026년 귀속 9세 이상 기준으로 바뀝니다.</p>
     </div>
 
     <!-- WITHHOLDING RESULT -->
@@ -399,7 +400,7 @@
         <tr><td>기본세율</td><td>6~45% 8구간</td><td>소득세법 §55 (2023년 개정 이후 변동 없음)</td></tr>
         <tr><td>표준세액공제</td><td>연 7만 원 (성실사업자 12만 원)</td><td>소득세법 §59조의4⑨</td></tr>
         <tr><td>연금계좌 세액공제</td><td>연 900만 원 한도 · 16.5% / 13.2%</td><td>소득세법 §59조의3 (종합소득금액 4,500만 원 기준)</td></tr>
-        <tr><td>자녀세액공제</td><td>1명 25만 · 2명 55만 · 3명 이상 55만 + 2명 초과 1명당 40만</td><td>소득세법 §59조의2</td></tr>
+        <tr><td>자녀세액공제</td><td>1명 25만 · 2명 55만 · 3명 이상 55만 + 2명 초과 1명당 40만<br>대상 나이: 2026년 귀속 9세 이상 → 2027년 귀속 10세 이상 (2017년생 제외)</td><td>소득세법 §59조의2, 부칙 제2조 (법률 제21548호, 2026.4.21)</td></tr>
       </tbody>
     </table>
     <p class="pnote">경비율은 2025년 귀속 고시값입니다. 2026·2027년 귀속 경비율은 신고 전에 다시 고시되므로, 실제 신고 때는 홈택스 '신고도움 서비스'에서 본인 업종코드의 경비율을 확인해 위 칸에 직접 넣어 주세요.</p>
@@ -508,6 +509,17 @@
     $('simpleRate').disabled = (state.mode === 'actual');
     $('modeTag').textContent = state.mode === 'simple' ? '단순경비율 기준'
       : state.mode === 'standard' ? '기준경비율 기준' : '장부(실제 경비) 기준';
+  }
+
+  // 자녀세액공제 대상 나이는 귀속연도에 따라 달라짐 (2026년 9세 이상 → 2027년 10세 이상, 2017년생 제외)
+  function syncKidsLabel() {
+    if (state.gov) {
+      $('kidsLabel').textContent = '자녀 수 (10세 이상 · 2027년 귀속)';
+      $('kidsAgeNote').textContent = '자녀세액공제 대상은 2027년 귀속 10세 이상(2017년생 제외)입니다. 현행 3.3%를 고르면 2026년 귀속 9세 이상 기준으로 바뀝니다.';
+    } else {
+      $('kidsLabel').textContent = '자녀 수 (9세 이상 · 2026년 귀속)';
+      $('kidsAgeNote').textContent = '자녀세액공제 대상은 2026년 귀속 9세 이상(2017년생 제외)입니다. 2027년 2.2%를 고르면 2027년 귀속 10세 이상 기준으로 바뀝니다.';
+    }
   }
 
   function compute() {
@@ -729,10 +741,12 @@
     this.querySelectorAll('button').forEach(function (x) {
       x.setAttribute('aria-pressed', String(x === b));
     });
+    syncKidsLabel();
     compute();
   });
 
   syncModeFields();
+  syncKidsLabel();
   compute();
 })();
 </script>
