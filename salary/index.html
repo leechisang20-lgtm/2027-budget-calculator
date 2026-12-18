@@ -39,6 +39,9 @@
   .seg button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(15,23,42,.12)}
   h1{font-size:26px;line-height:1.28;letter-spacing:-.03em;margin:26px 0 8px}
   .lede{color:var(--muted);margin:0 0 18px;font-size:14.5px;max-width:680px}
+  .peak{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:linear-gradient(135deg,#ecfdf5,#eff6ff);border:1px solid #99f6e4;color:#115e59;border-radius:12px;padding:10px 13px;font-size:12.5px;font-weight:600;margin:22px 0 0}
+  .peak b{background:#0d9488;color:#fff;font-size:11px;font-weight:800;padding:3px 7px;border-radius:6px;letter-spacing:.02em;flex:none}
+  .peak+h1{margin-top:12px}
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
   .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;
     box-shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px -18px rgba(15,23,42,.3)}
@@ -122,11 +125,14 @@
       <a href="./" aria-current="page">연봉 실수령액</a>
       <a href="../roi/">업무 자동화 ROI</a>
       <a href="../living-cost/">생활비 진단</a>
+      <a href="../freelancer-tax/">프리랜서 3.3%</a>
+      <a href="../year-end-tax/">연말정산 환급</a>
     </nav>
   </div>
 </header>
 
 <div class="wrap">
+  <div class="peak"><b>2027 신년 피크</b> 2027년 1월 1일, 5분 세팅으로 바로 시작 · 구독료 없음(평생 소장)</div>
   <h1>2027년 연봉 실수령액, 명세서 그대로 계산</h1>
   <p class="lede">2027년 4대보험 요율과 근로소득 간이세액표로 월 실수령액과 공제 내역을 계산합니다. 이어서 연말정산에서 돌려받을 금액까지 예상해 볼 수 있습니다. 가입 없이, 무료입니다.</p>
 
@@ -341,12 +347,14 @@
   <!-- 다른 무료 도구 (내부 순환 링크) -->
   <div class="card more" style="margin-top:16px">
     <h2>다른 무료 도구</h2>
-    <p class="sub">가입 없이 무료로 쓰는 계산기 4종입니다.</p>
+    <p class="sub">가입 없이 무료로 쓰는 계산기 6종입니다.</p>
     <div class="more-grid">
       <a href="../"><b>2027 가계부·생활비 계산기</b><span>월급을 50/30/20으로 나누고 1년 저축 계산</span></a>
       <a href="./" aria-current="page"><b>2027 실수령액 계산기</b><span>지금 보고 있는 도구</span></a>
       <a href="../roi/"><b>업무 자동화 ROI 계산기</b><span>반복 업무에 새는 시간과 투자 회수 기간</span></a>
       <a href="../living-cost/"><b>자취 생활비 진단기</b><span>지출 비중 진단과 계절별 절약 체크리스트</span></a>
+      <a href="../freelancer-tax/"><b>프리랜서 3.3% 계산기</b><span>원천징수 실수령액과 5월 종합소득세 환급</span></a>
+      <a href="../year-end-tax/"><b>연말정산 환급 계산기</b><span>카드·월세·연금저축 소득공제와 환급액</span></a>
     </div>
   </div>
 

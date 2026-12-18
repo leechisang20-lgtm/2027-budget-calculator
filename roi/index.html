@@ -39,6 +39,9 @@
   .seg button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(15,23,42,.12)}
   h1{font-size:26px;line-height:1.28;letter-spacing:-.03em;margin:26px 0 8px}
   .lede{color:var(--muted);margin:0 0 18px;font-size:14.5px;max-width:680px}
+  .peak{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:linear-gradient(135deg,#ecfdf5,#eff6ff);border:1px solid #99f6e4;color:#115e59;border-radius:12px;padding:10px 13px;font-size:12.5px;font-weight:600;margin:22px 0 0}
+  .peak b{background:#0d9488;color:#fff;font-size:11px;font-weight:800;padding:3px 7px;border-radius:6px;letter-spacing:.02em;flex:none}
+  .peak+h1{margin-top:12px}
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
   .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;
     box-shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px -18px rgba(15,23,42,.3)}
@@ -141,11 +144,14 @@
       <a href="../salary/" data-i18n="navSalary">연봉 실수령액</a>
       <a href="./" aria-current="page" data-i18n="navRoi">업무 자동화 ROI</a>
       <a href="../living-cost/" data-i18n="navLiving">생활비 진단</a>
+      <a href="../freelancer-tax/" data-i18n="navFreelance">프리랜서 3.3%</a>
+      <a href="../year-end-tax/" data-i18n="navYeTax">연말정산 환급</a>
     </nav>
   </div>
 </header>
 
 <div class="wrap">
+  <div class="peak"><b data-i18n="peakTag">2027 신년 피크</b><span data-i18n="peakMsg">2027년 1월 1일, 5분 세팅으로 바로 시작 · 구독료 없음(평생 소장)</span></div>
   <h1 data-i18n="h1">반복 업무에 쓰는 시간, 돈으로 얼마일까</h1>
   <p class="lede" data-i18n="lede">매주 되풀이하는 일에 드는 시간과 인건비를 계산하고, 자동화했을 때 줄어드는 몫과 투자 회수 기간을 보여 줍니다. 가입 없이, 무료입니다.</p>
 
@@ -335,22 +341,26 @@
   <div class="card more">
     <div class="ko-only">
       <h2>다른 무료 도구</h2>
-      <p class="sub">가입 없이 무료로 쓰는 계산기 4종입니다.</p>
+      <p class="sub">가입 없이 무료로 쓰는 계산기 6종입니다.</p>
       <div class="more-grid">
         <a href="../"><b>2027 가계부·생활비 계산기</b><span>월급을 50/30/20으로 나누고 1년 저축 계산</span></a>
         <a href="../salary/"><b>2027 실수령액 계산기</b><span>4대보험·연말정산 환급액까지</span></a>
         <a href="./" aria-current="page"><b>업무 자동화 ROI 계산기</b><span>지금 보고 있는 도구</span></a>
         <a href="../living-cost/"><b>자취 생활비 진단기</b><span>지출 비중 진단과 계절별 절약 체크리스트</span></a>
+        <a href="../freelancer-tax/"><b>프리랜서 3.3% 계산기</b><span>원천징수 실수령액과 5월 종합소득세 환급</span></a>
+        <a href="../year-end-tax/"><b>연말정산 환급 계산기</b><span>카드·월세·연금저축 소득공제와 환급액</span></a>
       </div>
     </div>
     <div class="en-only">
       <h2>More free tools</h2>
-      <p class="sub">Four free calculators — no sign-up.</p>
+      <p class="sub">Six free calculators — no sign-up.</p>
       <div class="more-grid">
         <a href="../"><b>2027 Budget &amp; Living Cost Calculator</b><span>Split pay 50/30/20 and project 12-month savings</span></a>
         <a href="../salary/"><b>2027 Take-home Pay Calculator</b><span>Korean payroll deductions and tax refund estimate</span></a>
         <a href="./" aria-current="page"><b>Work Automation ROI Calculator</b><span>Current page</span></a>
         <a href="../living-cost/"><b>Living Cost Check</b><span>Spending share check and seasonal saving checklist</span></a>
+        <a href="../freelancer-tax/"><b>Freelancer 3.3% Calculator (KO)</b><span>Withholding and May income-tax refund</span></a>
+        <a href="../year-end-tax/"><b>Year-end Tax Refund Calculator (KO)</b><span>Card, rent and pension deductions</span></a>
       </div>
     </div>
   </div>
@@ -367,7 +377,8 @@
 
   var I18N = {
     ko: {
-      brand:'2027 예산 계산기', navHome:'50/30/20 계산기', navSalary:'연봉 실수령액', navRoi:'업무 자동화 ROI', navLiving:'생활비 진단',
+      brand:'2027 예산 계산기', navHome:'50/30/20 계산기', navSalary:'연봉 실수령액', navRoi:'업무 자동화 ROI', navLiving:'생활비 진단', navFreelance:'프리랜서 3.3%', navYeTax:'연말정산 환급',
+      peakTag:'2027 신년 피크', peakMsg:'2027년 1월 1일, 5분 세팅으로 바로 시작 · 구독료 없음(평생 소장)',
       h1:'반복 업무에 쓰는 시간, 돈으로 얼마일까',
       lede:'매주 되풀이하는 일에 드는 시간과 인건비를 계산하고, 자동화했을 때 줄어드는 몫과 투자 회수 기간을 보여 줍니다. 가입 없이, 무료입니다.',
       inTitle:'내 반복 업무', inSub:'"매주 하는데 매번 똑같은 일"을 떠올려 보세요.',
@@ -416,7 +427,8 @@
       noInput:'주당 반복 업무 시간을 입력해 주세요.'
     },
     en: {
-      brand:'2027 Budget Calculator', navHome:'50/30/20 calculator', navSalary:'Take-home pay', navRoi:'Automation ROI', navLiving:'Living cost check',
+      brand:'2027 Budget Calculator', navHome:'50/30/20 calculator', navSalary:'Take-home pay', navRoi:'Automation ROI', navLiving:'Living cost check', navFreelance:'Freelancer 3.3%', navYeTax:'Year-end refund',
+      peakTag:'2027 New Year', peakMsg:'Start on 1 January 2027 — five minutes to set up, no subscription (yours to keep)',
       h1:'What is your repetitive work actually costing you?',
       lede:'Enter the hours you repeat every week and your rate. You get the yearly hours and labour cost, what automation gives back, and how fast it pays for itself. Free, no sign-up.',
       inTitle:'Your repetitive work', inSub:'Think of the task you redo every week, the same way each time.',

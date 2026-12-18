@@ -47,6 +47,9 @@
   .seg button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(15,23,42,.12)}
   h1{font-size:26px;line-height:1.28;letter-spacing:-.03em;margin:26px 0 8px}
   .lede{color:var(--muted);margin:0 0 18px;font-size:14.5px;max-width:640px}
+  .peak{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:linear-gradient(135deg,#ecfdf5,#eff6ff);border:1px solid #99f6e4;color:#115e59;border-radius:12px;padding:10px 13px;font-size:12.5px;font-weight:600;margin:22px 0 0}
+  .peak b{background:#0d9488;color:#fff;font-size:11px;font-weight:800;padding:3px 7px;border-radius:6px;letter-spacing:.02em;flex:none}
+  .peak+h1{margin-top:12px}
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
   .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;
     box-shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px -18px rgba(15,23,42,.3)}
@@ -100,6 +103,7 @@
   .cta a small{font-weight:700;font-size:11.5px;opacity:.85}
   .cta .ghost{background:transparent;border:1px solid rgba(255,255,255,.5);color:#fff}
   .cta .price{display:block;font-size:12.5px;color:#d7fbf3;margin:-6px 0 12px}
+  .cta .peakline{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);border-radius:10px;padding:9px 12px;font-size:12.5px;font-weight:700;color:#fff;margin:0 0 14px}
   .prev{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin-top:4px}
   .prev figure{margin:0}
   .prev img{width:100%;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
@@ -142,6 +146,7 @@
 </header>
 
 <div class="wrap">
+  <div class="peak"><b data-i18n="peakTag">2027 New Year</b><span data-i18n="peakMsg">Start on 1 January 2027 — five minutes to set up · January sample data included · no subscription (yours to keep)</span></div>
   <h1 data-i18n="h1">What does 50/30/20 look like on your salary — and what will you save in a year?</h1>
   <p class="lede" data-i18n="lede">Enter your take-home pay and fixed costs. You get the recommended needs, wants and savings amounts, plus a 12-month savings projection. Free, no sign-up.</p>
 
@@ -282,7 +287,7 @@
     <ul class="compat">
       <li data-i18n="comp1">Excel · Google Sheets · Numbers · LibreOffice — upload the .xlsx and pick “Open with Google Sheets”: formulas, dropdowns and conditional formatting keep working (charts may need to be re-created).</li>
       <li data-i18n="comp2">Yellow cells = your input, grey/teal cells = formulas — formula cells are locked behind password-free sheet protection, so they do not get deleted by accident. Review &gt; Unprotect sheet releases it any time.</li>
-      <li data-i18n="comp3">Sample data for January–March included — you see how it is filled before typing anything. Clear it and enter your own. The colour key lives on the “Example” tab.</li>
+      <li data-i18n="comp3">January sample data included — open it on 1 January 2027 and start that day. January–March examples show how it is filled; clear them and enter your own. The colour key lives on the “Example” tab.</li>
       <li data-i18n="comp4">On iPhone, start with the spreadsheet — the iOS Files app is limited in opening an HTML file straight in a browser. Open the .xlsx in Numbers or Google Sheets, and use the offline app on a laptop or Android phone.</li>
     </ul>
     <p class="pnote" data-i18n="prevNote">Previews are rendered from the same structure and sample numbers as the real file. (The spreadsheet and Numbers screens are re-creations of the app UI.)</p>
@@ -292,6 +297,7 @@
   <div class="cta">
     <h2 data-i18n="ctaTitle">Now keep the record — a minute a day</h2>
     <p data-i18n="ctaBody">The 2027 Budget Planner does this math every month: an offline single-file app, a formula-driven spreadsheet and a 5-minute guide. No account, no subscription.</p>
+    <p class="peakline" data-i18n="ctaPeak">Start on 1 January 2027 — five minutes to set up · January sample data included · no subscription (yours to keep)</p>
     <a href="https://leechi40.gumroad.com/l/2027-budget-planner?utm_source=calculator&amp;utm_medium=cta&amp;utm_campaign=2027_newyear" target="_blank" rel="noopener" id="ctaBuy" data-i18n="ctaBuy">Get the 2027 Budget Kit — $7.99 (one payment · no subscription)</a>
     <a href="https://www.fiverr.com/s/50Ae1Xz?utm_source=calculator&amp;utm_medium=cta&amp;utm_campaign=2027_newyear" target="_blank" rel="noopener" class="ghost" id="ctaFiverr" data-i18n="ctaFiverr">Order a 1:1 custom setup (Fiverr $20+)</a>
   </div>
@@ -323,6 +329,9 @@
   var I18N = {
     ko: {
       brand: '2027 예산 계산기',
+      peakTag: '2027 신년 피크',
+      peakMsg: '2027년 1월 1일, 5분 세팅으로 바로 시작 · 1월 예시 데이터 포함 · 구독료 없음(평생 소장)',
+      ctaPeak: '2027년 1월 1일, 5분 세팅으로 바로 시작 · 1월 예시 데이터 포함 · 구독료 없음(평생 소장)',
       h1: '내 월급으로 50/30/20 예산, 1년 뒤 얼마가 모일까?',
       lede: '월 수입과 고정비만 넣어 보세요. 필수지출·여가·저축 권장액과 12개월 누적 저축액을 바로 계산합니다. 가입 없이, 무료입니다.',
       inTitle: '내 숫자 입력', inSub: '세후 월 소득과 매달 고정으로 나가는 돈을 적어 주세요.',
@@ -346,7 +355,7 @@
       prevCap2: '같은 기록을 보는 오프라인 단일 파일 앱 대시보드 — 남은 돈과 하루 사용 가능액이 맨 위에 있습니다.',
       comp1: 'Excel · Google Sheets · Numbers · LibreOffice — 엑셀 파일을 드라이브에 올리고 ‘Google 스프레드시트로 열기’만 하면 수식·드롭다운·조건부 서식이 그대로 동작합니다(차트는 다시 만들어야 할 수 있습니다).',
       comp2: '노란 칸 = 입력, 회색·청록 칸 = 자동 수식 — 수식 칸은 비밀번호 없는 시트 보호로 잠겨 있어 실수로 지워지지 않습니다. 검토 > 시트 보호 해제로 언제든 풀 수 있습니다.',
-      comp3: '1~3월 예시 데이터 포함 — 처음 열어도 어떻게 채우는지 바로 보입니다. 지우고 내 기록을 넣으면 됩니다. 색 규칙은 ‘예시 Example’ 탭에 정리해 두었습니다.',
+      comp3: '1월 예시 데이터 포함 — 2027년 1월 1일 열어도 그날 바로 채울 수 있습니다. 1~3월 예시가 들어 있어 어떻게 채우는지 보이고, 지우고 내 기록을 넣으면 됩니다. 색 규칙은 ‘예시 Example’ 탭에 정리해 두었습니다.',
       comp4: '아이폰은 시트부터 — iOS 파일 앱은 HTML을 브라우저로 바로 여는 기능이 제한적입니다. 아이폰에서는 엑셀 파일을 Numbers·구글 스프레드시트로 열어 쓰시고, 오프라인 앱은 PC나 안드로이드에서 쓰시는 걸 권합니다.',
       prevNote: '미리보기는 실제 파일과 같은 구성·같은 예시 숫자로 그린 화면입니다. (스프레드시트·Numbers 화면은 앱 UI를 재현한 이미지입니다)',
       exTitle: '50/30/20이 뭔가요?',
@@ -378,6 +387,9 @@
     },
     en: {
       brand: '2027 Budget Calculator',
+      peakTag: '2027 New Year',
+      peakMsg: 'Start on 1 January 2027 — five minutes to set up · January sample data included · no subscription (yours to keep)',
+      ctaPeak: 'Start on 1 January 2027 — five minutes to set up · January sample data included · no subscription (yours to keep)',
       h1: 'What does 50/30/20 look like on your salary — and what will you save in a year?',
       lede: 'Enter your take-home pay and fixed costs. You get the recommended needs, wants and savings amounts, plus a 12-month savings projection. Free, no sign-up.',
       inTitle: 'Your numbers', inSub: 'Use monthly take-home pay and what goes out automatically every month.',
@@ -401,7 +413,7 @@
       prevCap2: 'The same records in the offline single-file app — money left and what you can still spend today sit on top.',
       comp1: 'Excel · Google Sheets · Numbers · LibreOffice — upload the .xlsx and pick “Open with Google Sheets”: formulas, dropdowns and conditional formatting keep working (charts may need to be re-created).',
       comp2: 'Yellow cells = your input, grey/teal cells = formulas — formula cells are locked behind password-free sheet protection, so they do not get deleted by accident. Review > Unprotect sheet releases it any time.',
-      comp3: 'Sample data for January–March included — you see how it is filled before typing anything. Clear it and enter your own. The colour key lives on the “Example” tab.',
+      comp3: 'January sample data included — open it on 1 January 2027 and start that day. January–March examples show how it is filled; clear them and enter your own. The colour key lives on the “Example” tab.',
       comp4: 'On iPhone, start with the spreadsheet — the iOS Files app is limited in opening an HTML file straight in a browser. Open the .xlsx in Numbers or Google Sheets, and use the offline app on a laptop or Android phone.',
       prevNote: 'Previews are rendered from the same structure and sample numbers as the real file. (The spreadsheet and Numbers screens are re-creations of the app UI.)',
       exTitle: 'What is 50/30/20?',
