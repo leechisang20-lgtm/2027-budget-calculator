@@ -321,6 +321,43 @@
   .si-owned{font-size:10.5px; font-weight:900; color:#0f766e; background:#ccfbf1; border-radius:999px; padding:5px 8px; white-space:nowrap}
   .si-owned.off{color:#64748b; background:#e2e8f0}
 
+  /* ---------- v3.4 wear / interior ---------- */
+  .int-panel{background:#fff; border:1px solid var(--line); border-radius:14px; padding:10px 12px; margin:0 0 10px}
+  .int-head{display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-bottom:6px; flex-wrap:wrap}
+  .int-head b{font-size:12.5px; font-weight:900; letter-spacing:-.01em}
+  .int-head span{font-size:10.5px; font-weight:800; color:var(--muted)}
+  .int-row{display:flex; align-items:center; gap:8px; padding:7px 0; border-top:1px dashed var(--line)}
+  .int-row:first-of-type{border-top:0}
+  .int-ico{font-size:18px; flex:none}
+  .int-main{flex:1; min-width:0}
+  .int-name{font-size:12px; font-weight:900; letter-spacing:-.02em; line-height:1.35}
+  .int-name em{font-style:normal; font-weight:800; font-size:10.5px; color:#0f766e; margin-left:4px}
+  .int-row.warn .int-name em{color:#b45309}
+  .int-row.bad .int-name em{color:#b91c1c}
+  .int-bar{height:7px; border-radius:99px; background:#e2e8f0; overflow:hidden; margin-top:3px}
+  .int-bar i{display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,#0d9488,#5eead4)}
+  .int-row.warn .int-bar i{background:linear-gradient(90deg,#f59e0b,#fbbf24)}
+  .int-row.bad .int-bar i{background:linear-gradient(90deg,#dc2626,#f87171)}
+  .int-row .btn{flex:none; max-width:46%}
+  .wear-bar{display:inline-block; height:6px; border-radius:99px; background:#e2e8f0; overflow:hidden; width:96px; vertical-align:middle}
+  .wear-bar i{display:block; height:100%; border-radius:99px; background:#14b8a6}
+  .wear-bar.warn i{background:#f59e0b}
+  .wear-bar.worn i{background:#dc2626}
+  .wear-row{display:flex; align-items:center; gap:6px; margin-top:4px; flex-wrap:wrap}
+  .wear-txt{font-size:10px; font-weight:800; color:var(--muted); font-variant-numeric:tabular-nums; line-height:1.4}
+  .wear-row .wear-txt.worn{color:#b91c1c}
+  .eff-chip.worn{background:#fee2e2; color:#b91c1c}
+  .eff-chip.wear{background:#fff7ed; color:#c2410c}
+  .tray-item.worn{border-color:#fecaca; background:#fef2f2}
+  .tray-item.worn .ti-status{color:#b91c1c}
+  .shop-item.worn{background:#fff7f7; border-color:#fecaca}
+  .trial-actions{display:flex; flex-direction:column; gap:6px; margin:0 0 10px}
+  .trial-actions .btn{width:100%; justify-content:center; padding:12px 12px; font-size:13px; font-weight:900; min-height:44px}
+  .si-buy .btn.repair{background:linear-gradient(135deg,#f59e0b,#d97706); color:#fff}
+  .si-buy .btn.ghost2{background:#fff; border:1.5px solid var(--line2); color:#334155}
+  .eff-row.worn .er-eff{color:#b91c1c}
+  .yrow.trial.wear .yhalf{background:#fee2e2; color:#991b1b}
+
   /* ---------- items summary ---------- */
   .items-summary{background:#fff; border:1px solid var(--line); border-radius:14px; padding:10px 12px; font-size:12px; line-height:1.6; color:#334155; margin-bottom:4px}
   .items-summary b{color:#0f766e; font-weight:900}
@@ -704,7 +741,7 @@
       <div class="info-card"><div class="ii">🎯</div><b>매년 선택 2개</b><span class="it">상·하반기 스무 번의 선택</span></div>
       <div class="info-card"><div class="ii">🧾</div><b>현실 고정지출</b><span class="it">월세·관리비·식비·차량 렌트·보험비</span></div>
       <div class="info-card"><div class="ii">📐</div><b>도면 집꾸미기</b><span class="it">탑다운 평면도에 가구 배치</span></div>
-      <div class="info-card"><div class="ii">💼</div><b>직업·성격 분기</b><span class="it">승진·이직·해고·돌발 시련까지</span></div>
+      <div class="info-card"><div class="ii">💼</div><b>직업·성격 분기</b><span class="it">직업별 업무 실수 시련·노후·고장까지</span></div>
     </div>
 
     <footer class="fineprint">재미로 즐기는 시뮬레이션입니다. 실제 투자 권유나 수익 보장이 아닙니다.<br>기록은 이 브라우저에만 저장됩니다.</footer>
@@ -792,6 +829,7 @@
         </div>
         <p class="home-desc" id="houseDesc"></p>
         <div class="home-chips" id="houseChips"></div>
+        <div class="int-panel" id="houseInterior"></div>
         <div class="view-switch" id="houseViewSwitch" role="tablist" aria-label="집 보기 전환"></div>
         <div id="houseScene"></div>
         <div class="effect-list" id="houseEffects"></div>
@@ -808,7 +846,7 @@
           </div>
           <button type="button" class="mini-return" data-goto="play">← 진행</button>
         </div>
-        <p class="pane-sub">위에서 내려다본 <b>집 도면</b> 위에 가구를 배치·이동·치우기 할 수 있어요. 구매한 가구는 순자산에서 결제됩니다. <b>이사하면 도면이 더 넓어집니다!</b></p>
+        <p class="pane-sub">위에서 내려다본 <b>집 도면</b> 위에 가구를 배치·이동·치우기 할 수 있어요. 구매한 가구는 순자산에서 결제됩니다. <b>이사하면 도면이 더 넓어집니다!</b> 오래 쓴 가구는 <b>노후·고장</b>으로 효과가 사라지니 상점의 <b>🔧 수리·교체</b>로 되살리세요.</p>
         <div class="space-chips" id="decorSpaceChips" role="tablist" aria-label="꾸밀 공간 선택"></div>
         <div class="placing-banner" id="decorPlacing" hidden></div>
         <div id="decorScene"></div>
@@ -827,7 +865,7 @@
           </div>
           <button type="button" class="mini-return" data-goto="play">← 진행</button>
         </div>
-        <p class="pane-sub">개인용품은 구매하는 즉시 <b>장착</b>되어 스탯·현금흐름·이벤트 성공률에 반영됩니다. 차량은 <b>1턴부터</b> 구매·렌트 계약이 가능하고, 매달 나가는 <b>차량 렌트·보험비</b>가 고정지출에 별도로 잡힙니다.</p>
+        <p class="pane-sub">개인용품은 구매하는 즉시 <b>장착</b>되어 스탯·현금흐름·이벤트 성공률에 반영됩니다. 차량은 <b>1턴부터</b> 구매·렌트 계약이 가능하고, 매달 나가는 <b>차량 렌트·보험비</b>가 고정지출에 별도로 잡힙니다. 용품·차량도 턴이 지나면 <b>노후·고장</b>으로 효과가 사라지고 정비·교체비가 붙습니다.</p>
         <div class="items-summary" id="itemsSummary"></div>
         <div class="tray-head">🚗 내 차고 <span id="vehiclesOwnedMeta"></span></div>
         <div class="shop-list" id="vehiclesOwned"></div>
@@ -976,6 +1014,7 @@
     <h3 class="trial-title" id="trialTitle"></h3>
     <p class="trial-text" id="trialText"></p>
     <div class="delta-list" id="trialDeltas"></div>
+    <div class="trial-actions" id="trialActions" hidden></div>
     <button class="btn primary big" id="btnTrialOk" type="button">하… 알겠어</button>
   </div>
 </div>
@@ -1191,14 +1230,18 @@
      ========================================================= */
   function hasItem(s, id) {
     if (!s || !s.ownedItems) return false;
-    if (s.ownedItems.indexOf(id) >= 0) return true;
-    if (id.indexOf('p_') !== 0 && typeof PERSONAL_MAP !== 'undefined' && PERSONAL_MAP['p_' + id]) return s.ownedItems.indexOf('p_' + id) >= 0;
+    if (s.ownedItems.indexOf(id) >= 0) return !isWornId(s, id);
+    if (id.indexOf('p_') !== 0 && typeof PERSONAL_MAP !== 'undefined' && PERSONAL_MAP['p_' + id]) {
+      var pid = 'p_' + id;
+      return s.ownedItems.indexOf(pid) >= 0 && !isWornId(s, pid);
+    }
     return false;
   }
   function itemChance(s, key) {
     var sum = 0;
     if (!s || !s.ownedItems) return 0;
     s.ownedItems.forEach(function (id) {
+      if (isWornId(s, id)) return; /* v3.4: 노후·고장 난 용품은 확률 보정도 사라진다 */
       var it = PERSONAL_MAP[id];
       if (it && it.chance && it.chance[key]) sum += it.chance[key];
     });
@@ -2137,7 +2180,138 @@
   /* =========================================================
      v3.2 돌발 시련(TRIALS) + 성격별 해고(짤림) 시스템
      ========================================================= */
-  var TRIALS = ['hospital', 'family', 'crash', 'auction'];
+  var TRIALS = ['work', 'family', 'interior', 'crash', 'auction', 'vehmaint'];
+  /* v3.4 직업별 업무 실수 시련 10종(+전직 2종) — 억지 병원비 대신 현실적인 배상·징계·위약금 */
+  var JOB_TRIALS = {
+    part: { icon: '🧾', kicker: '돌발 시련 · 알바 업무 실수', variants: [
+      { min: 600000, max: 1800000, mental: 5, title: '포스기 시재가 안 맞는다',
+        text: function (c) { return '마감 정산을 맞추는데 포스기 시재가 계속 안 맞는다. 거스름돈을 잘못 준 게 몇 건인지 못 찾아 결국 내 돈으로 차액을 메웠고, 재고 손실 배상까지 붙었다. 통장에서 ' + fmtShort(c) + '원이 빠져나갔다.'; },
+        short: '포스기·재고 정산 실수 배상' },
+      { min: 500000, max: 1500000, mental: 6, title: '교대 펑크로 매장이 뻗었다',
+        text: function (c) { return '약속이 겹쳐 교대 시간에 못 들어갔고, 매니저가 대신 나와 영업을 이어 갔다. 대타 수당·위약금·사과 연락에 더해진 배상금은 ' + fmtShort(c) + '원. 다음 주 근무표에서도 더는 내 이름을 부르지 않았다.'; },
+        short: '교대 펑크 위약금·대타 비용' }
+    ] },
+    civil: { icon: '📋', kicker: '돌발 시련 · 업무 집행 착오', variants: [
+      { min: 1500000, max: 4800000, mental: 6, title: '예산 집행 착오로 감사 소명',
+        text: function (c) { return '민원 처리 건에 붙은 지원금을 엉뚱한 항목에 집행했다. 감사실 소명 자료를 만들며 밤을 새웠고, 귀책 변상·정정 처리와 징계 대응 비용까지 ' + fmtShort(c) + '원이 들어갔다.'; },
+        short: '예산 집행 착오 변상·감사 소명' },
+      { min: 1200000, max: 3800000, mental: 7, title: '공문 기안 착오로 병목',
+        text: function (c) { return '결재 올릴 공문에 첨부 파일을 바꿔 올렸다. 잘못된 예산 수치가 그대로 시행되며 뒤처리에 며칠이 걸렸고, 징계 대응 준비와 지연에 따른 변상으로 ' + fmtShort(c) + '원을 들였다.'; },
+        short: '공문 기안 착오 징계 대응·변상' }
+    ] },
+    sales: { icon: '📞', kicker: '돌발 시련 · 영업 업무 실수', variants: [
+      { min: 2500000, max: 8000000, mental: 6, title: '견적서 단가를 잘못 발송했다',
+        text: function (c) { return '거래처에 보낸 견적서에 단가를 한 자리 낮게 적었다. 납기까지 걸려 있어 취소도 못 하고, 회사가 손해배상 분담을 요구했다. 개인 부담분 ' + fmtShort(c) + '원이 청구됐다.'; },
+        short: '견적서·납기 실수 손해배상' },
+      { min: 1000000, max: 3200000, mental: 5, title: '거래처 접대비가 내 카드로',
+        text: function (c) { return '거래처 미팅 자리가 길어지며 법인카드가 한도를 넘었고, 급한 대로 내 카드로 결제했다. 정산은 절반만 통과됐고, 나머지 접대비 ' + fmtShort(c) + '원은 내가 떠안았다.'; },
+        short: '거래처 접대비 덤터기' }
+    ] },
+    free: { icon: '🧑‍💻', kicker: '돌발 시련 · 프리랜서 업무 실수', variants: [
+      { min: 2500000, max: 8500000, mental: 7, title: '납기 하루 놓쳐 위약금 폭탄',
+        text: function (c) { return '클라이언트 런칭 일정에 맞춰야 했던 결과물을 하루 늦게 넘겼다. 계약서에 적힌 지연 위약금과 급하게 투입된 대체 인력 비용을 물어 ' + fmtShort(c) + '원을 배상했다.'; },
+        short: '클라이언트 납기 지연 위약금' },
+      { min: 1500000, max: 5000000, mental: 6, title: '원본 파일이 날아갔다',
+        text: function (c) { return '작업하던 외장 디스크가 뻑가며 원본 파일이 통째로 사라졌다. 백업도 없어 처음부터 다시 만들어야 했고, 급한 대로 외주 복구·재작업에 ' + fmtShort(c) + '원을 썼다.'; },
+        short: '원본 파일 유실 재작업·복구' }
+    ] },
+    sme: { icon: '🏢', kicker: '돌발 시련 · 사무 실수', variants: [
+      { min: 2000000, max: 7000000, mental: 6, title: '발주서에 0이 하나 더 붙었다',
+        text: function (c) { return '납품 발주서 수량을 입력하다 0을 하나 더 찍었다. 그대로 출고된 물량 때문에 창고가 가득 찼고, 반품·창고 보관비와 손실 배상 ' + fmtShort(c) + '원을 물었다.'; },
+        short: '발주 수량 오타 손실 배상' },
+      { min: 2000000, max: 7500000, mental: 6, title: '거래처 어음이 부도났다',
+        text: function (c) { return '믿었던 거래처의 어음이 부도 처리됐다. 담당자로서 신용 점검을 제대로 하지 않았다는 책임을 물어, 미수금 일부와 처리 비용 ' + fmtShort(c) + '원을 부담하게 됐다.'; },
+        short: '거래처 부도 여파·미수금 부담' }
+    ] },
+    it: { icon: '💻', kicker: '돌발 시련 · IT 업무 실수', variants: [
+      { min: 4000000, max: 12000000, mental: 8, title: '실서버 장애, DB가 날아갔다',
+        text: function (c) { return '새벽 배포에서 마이그레이션 쿼리를 잘못 돌려 실서버 DB가 날아갔다. 새벽 내내 복구에 매달렸지만, 장애 보상·긴급 외주 복구비로 ' + fmtShort(c) + '원이 청구됐다.'; },
+        short: '실서버 장애·DB 복구 배상' },
+      { min: 2500000, max: 7500000, mental: 6, title: '긴급 외주비를 내가 냈다',
+        text: function (c) { return '온콜 알림을 놓친 사이 결제 모듈이 멈췄다. 급한 대로 외주 엔지니어를 불러 새벽에 땜질했고, 그 비용과 지연 보상 ' + fmtShort(c) + '원을 개인 부담으로 떠안았다.'; },
+        short: '장애 대응 긴급 외주비' }
+    ] },
+    nurse: { icon: '🩺', kicker: '돌발 시련 · 병동 업무 실수', variants: [
+      { min: 1500000, max: 5000000, mental: 8, title: '투약·인계 착오로 징계',
+        text: function (c) { return '야간 교대 인계가 꼬이며 투약 시간을 착각했다. 환자 상태는 금방 안정됐지만 기록 오류로 징계 절차가 열렸고, 소명·변상에 ' + fmtShort(c) + '원이 들었다.'; },
+        short: '투약·인계 착오 징계·변상' },
+      { min: 1200000, max: 4000000, mental: 7, title: '교대 공백 분쟁 합의금',
+        text: function (c) { return '갑자기 빠진 교대를 메우지 못해 근무표가 틀어졌다. 동료와 병동 분쟁이 법무 검토로 번지며 합의금·대체 근무 비용 ' + fmtShort(c) + '원을 분담했다.'; },
+        short: '교대 공백 분쟁 합의금' }
+    ] },
+    delivery: { icon: '🛵', kicker: '돌발 시련 · 배달 업무 실수', variants: [
+      { min: 1200000, max: 4800000, mental: 7, title: '빗길 골목에서 접촉사고',
+        text: function (c) { return '비 오는 저녁, 골목 모퉁이에서 보행자 가방에 핸들이 스쳤다. 과실 비율은 내 쪽이 컸고, 치료·합의금에 자차 수리비까지 더해 ' + fmtShort(c) + '원을 냈다.'; },
+        short: '빗길 접촉사고 과실 배상' },
+      { min: 600000, max: 2200000, mental: 5, title: '배달 주소를 착각했다',
+        text: function (c) { return '같은 번지 다른 동에 배달을 놓고 왔다. 음식은 이미 식어 반품 처리됐고, 오배송 변상과 재배달 비용 ' + fmtShort(c) + '원이 내 몫으로 돌아왔다.'; },
+        short: '오배송 물품 변상' }
+    ] },
+    creator: { icon: '🎬', kicker: '돌발 시련 · 크리에이터 업무 실수', variants: [
+      { min: 3000000, max: 10000000, mental: 8, title: '배경음악 저작권 클레임',
+        text: function (c) { return '업로드한 영상에 넣은 배경음악이 상업 이용 금지곡이었다. 몇 달 지나 저작권사 클레임이 들어왔고, 합의금과 삭제·재업로드 비용 ' + fmtShort(c) + '원을 냈다.'; },
+        short: '저작권·음원 클레임 합의금' },
+      { min: 2000000, max: 7000000, mental: 6, title: '협찬 엠바고를 깨 버렸다',
+        text: function (c) { return '협찬사가 정한 공개 시각을 하루 앞당겨 영상을 올렸다. 경쟁사가 내용을 먼저 유출했고, 광고주는 위약금 청구와 계약 해지를 통보했다. ' + fmtShort(c) + '원을 배상했다.'; },
+        short: '협찬 엠바고 실수 위약금' }
+    ] },
+    shop: { icon: '☕', kicker: '돌발 시련 · 매장 업무 실수', variants: [
+      { min: 3000000, max: 9000000, mental: 7, title: '냉장고가 꺼져 식자재를 버렸다',
+        text: function (c) { return '밤새 냉장고 온도가 무너진 걸 아침에야 알았다. 신선 식자재가 전량 상해 폐기됐고, 대체 발주와 영업 중단 손실까지 ' + fmtShort(c) + '원을 썼다.'; },
+        short: '냉장고 고장 식자재 전량 폐기' },
+      { min: 2000000, max: 6500000, mental: 6, title: '배달 오주문 환불·위생 과태료',
+        text: function (c) { return '주문이 몰린 저녁 시간, 배달 앱 주문을 뒤바꿔 냈다. 전액 환불과 쿠폰 보상에 더해, 그날 놓친 위생 점검으로 과태료까지 ' + fmtShort(c) + '원이 나왔다.'; },
+        short: '배달 오주문 환불·위생 과태료' }
+    ] },
+    founder: { icon: '🚀', kicker: '돌발 시련 · 사업 운영 실수', variants: [
+      { min: 3000000, max: 9000000, mental: 7, title: '부가세 신고 착오로 가산세',
+        text: function (c) { return '세무 신고를 미루다 매입세액 공제를 빠뜨렸다. 수정 신고에 가산세·납부 지연 이자까지 붙어 ' + fmtShort(c) + '원을 한 번에 냈다.'; },
+        short: '세금 신고 착오 가산세' }
+    ] },
+    proinvestor: { icon: '📊', kicker: '돌발 시련 · 운용 업무 실수', variants: [
+      { min: 2000000, max: 7000000, mental: 7, title: '운용 보고 착오로 배상',
+        text: function (c) { return '고객 계좌 잔고를 착각해 정산을 두 번 처리했다. 되돌리지 못한 차액과 신뢰 회복 비용까지 ' + fmtShort(c) + '원을 배상했다.'; },
+        short: '운용 보고 착오 배상' }
+    ] }
+  };
+  /* 집 인테리어(벽지·장판·누수) 시련 비용 — 주거 tier 0~6별(원) */
+  var INT_COSTS = {
+    wall:  [700000, 1100000, 1500000, 1900000, 2700000, 3200000, 5200000],
+    floor: [850000, 1300000, 1800000, 2300000, 3200000, 3800000, 6200000],
+    leak:  [1100000, 1700000, 2400000, 3100000, 4500000, 5200000, 8500000]
+  };
+  /* v3.4 개인용품 내구도(턴) · 수리·교체비 · 노후 유지비 */
+  var PERSONAL_WEAR = {
+    p_laptop: { life: 5, repair: 600000, wornFee: 60000 },
+    p_tablet: { life: 5, repair: 320000, wornFee: 25000 },
+    p_suit: { life: 6, repair: 250000, wornFee: 30000 },
+    p_hacks: { life: 6, repair: 100000, wornFee: 15000 },
+    p_sneakers: { life: 4, repair: 70000, wornFee: 15000 },
+    p_bike: { life: 6, repair: 160000, wornFee: 25000 },
+    p_headphones: { life: 5, repair: 160000, wornFee: 15000 },
+    p_phone: { life: 4, repair: 270000, wornFee: 30000 }
+  };
+  /* v3.4 차량 노후·정비 — life 도달 시 큰 고장(수리 vs 폐차·해지), 중간 턴마다 소모품 정비 */
+  var VEHICLE_WEAR = {
+    v_usedcar: { life: 4, maintEvery: 2, maintCost: 140000, maintTitle: '중고차 소모품 정비',
+      maintText: '엔진오일·브레이크 패드·타이어를 갈았다', severeTitle: '중고차 엔진·미션에서 큰 고장',
+      severeText: '주행 중 엔진룸에서 톡톡 소리가 나고 변속이 뻑뻑하다. 정비소 진단 결과 엔진·미션 오버홀 판정이 나왔다.',
+      severeCost: 1800000, repairLabel: '큰 수리', disposeLabel: '폐차', disposeRefund: 250000, wornFee: 90000 },
+    v_newcar: { life: 8, maintEvery: 3, maintCost: 240000, maintTitle: '신차 타이어·소모품 교체',
+      maintText: '타이어 2본과 워셔·오일을 교체했다', severeTitle: '장기렌트 만기 — 정비·재계약 시점',
+      severeText: '약정 주행거리를 훌쩍 넘기고 차체 여기저기 흠집이 생겼다. 만기 정산과 재계약, 또는 반납을 결정해야 한다.',
+      severeCost: 800000, repairLabel: '만기 정비·재계약', disposeLabel: '반납', disposeRefund: 250000, wornFee: 60000 },
+    v_luxury: { life: 6, maintEvery: 2, maintCost: 780000, maintTitle: '명품차 정기 정비',
+      maintText: '에어서스펜션 점검과 순정 부품 교체를 했다', severeTitle: '에어서스펜션·변속기 큰 정비',
+      severeText: '계기판에 서스펜션 경고등이 떴다. 공식 서비스센터 견적은 으리으리하다.',
+      severeCost: 2600000, repairLabel: '큰 정비', disposeLabel: '렌트 해지', disposeRefund: 480000, wornFee: 150000 },
+    v_ev: { life: 7, maintEvery: 3, maintCost: 170000, maintTitle: '전기차 타이어·냉각 점검',
+      maintText: '편마모된 타이어를 갈고 배터리 냉각수를 점검했다', severeTitle: '배터리 냉각·타이어 큰 교체',
+      severeText: '배터리 냉각 계통 경고와 함께 타이어 4본 교체 시기가 왔다. 수리해서 더 타거나 매각을 결정해야 한다.',
+      severeCost: 1400000, repairLabel: '큰 정비', disposeLabel: '매각', disposeRefund: 7000000, wornFee: 70000 }
+  };
+  /* 가구별 내구도(턴) — 지정 없으면 가격·현금흐름으로 자동 산정 */
+  var FURN_LIFE = { f_bed: 7, f_sofa: 7, f_ac: 5, f_tv: 6, f_fridge: 5, f_coffee: 5, f_robot: 4, f_console: 5, f_piano: 6, t_jacuzzi: 6 };
   var FIRE_CAUSE = {
     gambler: '상사·회사 방침과 정면충돌',
     workaholic: '번아웃 상태에서 치명적 실수',
@@ -2190,67 +2364,112 @@
   function healthGearCount(s) {
     var n = 0;
     if (!s) return 0;
-    ['p_sneakers', 'p_bike'].forEach(function (id) { if (s.ownedItems && s.ownedItems.indexOf(id) >= 0) n++; });
-    if (s.ownedFurn && s.ownedFurn.indexOf('f_homegym') >= 0) n++;
+    ['p_sneakers', 'p_bike'].forEach(function (id) { if (s.ownedItems && s.ownedItems.indexOf(id) >= 0 && !isWornId(s, id)) n++; });
+    if (s.ownedFurn && s.ownedFurn.indexOf('f_homegym') >= 0 && !isWornId(s, 'f_homegym')) n++;
     return n;
   }
   function trialWeights(s) {
     var nw = Math.max(0, s.netWorth || 0);
     var tier = housingCfg(s.housing).tier || 0;
+    var tenure = Math.max(0, (s.turn || 0) - (s.homeSinceTurn || 0));
+    var wall = (s.interior && s.interior.wall != null) ? s.interior.wall : 100;
+    var flr = (s.interior && s.interior.floor != null) ? s.interior.floor : 100;
     return {
-      hospital: Math.max(4, 30 + (s.mental < 45 ? 14 : 0) - healthGearCount(s) * 5 + (s.emergency ? -5 : 0)),
-      family: Math.max(4, 27 + (s.emergency ? -6 : 0) + (s.housing === '펜트하우스' ? 4 : 0)),
-      crash: nw >= 6000000 ? 17 + (s.indexETF ? 7 : 0) + (s.extraRate > 0.002 ? 5 : 0) : 0,
-      auction: (tier >= 1 ? 10 + tier * 4 : 4) + (s.housing === '전세 아파트' ? 12 : 0) + (s.housing === '자가' ? 6 : 0)
+      work: Math.max(4, 34 + (s.mental < 45 ? 6 : 0) - healthGearCount(s) * 1),
+      family: Math.max(4, 24 + (Math.floor((s.turn || 0) / 2) >= 2 ? 5 : 0) + (s.housing === '펜트하우스' ? 4 : 0) + (s.emergency ? -5 : 0)),
+      interior: 12 + tier * 2 + Math.min(12, tenure * 1.1) + (wall < 50 ? 12 : 0) + (flr < 50 ? 12 : 0),
+      crash: nw >= 6000000 ? 15 + (s.indexETF ? 6 : 0) + (s.extraRate > 0.002 ? 4 : 0) : 0,
+      auction: (tier >= 1 ? 8 + tier * 3 : 3) + (s.housing === '전세 아파트' ? 10 : 0) + (s.housing === '자가' ? 5 : 0)
     };
   }
+  var TRIAL_MAX_RANDOM = 5; /* v3.4: 무작위 돌발 시련 한 판 최대 5회(차량 정비·고장은 별도) */
   function maybeTriggerTrial(s, turnIdx) {
     if (!s) return null;
-    if (turnIdx < 1) return null;                       /* 2027 상반기(첫 턴)는 제외 */
-    if ((s.trialCount || 0) >= 3) return null;          /* 한 판 최대 3회 */
-    if (s.lastTrialTurn === turnIdx - 1) return null;   /* 연속 턴 연발 방지 */
-    var base = 0.09 + Math.min(0.035, Math.floor(turnIdx / 2) * 0.0035);
-    if (s.mental < 35) base += 0.06;
-    if (s.netWorth < 0) base -= 0.05;
+    if (s.wearQueue && s.wearQueue.length) return 'vehmaint'; /* 차량 정비·큰 고장은 예약대로 강제 발생 */
+    if (turnIdx < 1) return null;                            /* 2027 상반기(첫 턴)는 제외 */
+    if ((s.randomTrialCount || 0) >= TRIAL_MAX_RANDOM) return null;
+    if (s.lastTrialTurn === turnIdx - 1 && Math.random() < 0.55) return null; /* 연속 턴 연발은 절반 확률만 허용 */
+    var base = 0.22 + Math.min(0.06, Math.floor(turnIdx / 2) * 0.007);
+    if (s.mental < 35) base += 0.05;
+    if (s.netWorth < 0) base -= 0.08;
     if (Math.random() > base) return null;
     var w = trialWeights(s), keys = Object.keys(w), sum = 0;
     keys.forEach(function (k) { sum += Math.max(0, w[k]); });
     if (sum <= 0) return null;
     var r = Math.random() * sum;
+    var picked = keys[keys.length - 1];
     for (var i = 0; i < keys.length; i++) {
       r -= Math.max(0, w[keys[i]]);
-      if (r <= 0) return keys[i];
+      if (r <= 0) { picked = keys[i]; break; }
     }
-    return keys[keys.length - 1];
+    s.randomTrialCount = (s.randomTrialCount || 0) + 1;
+    return picked;
   }
-  function applyTrial(s, type) {
+  function applyTrial(s, type, opts) {
     if (!s || TRIALS.indexOf(type) < 0) return null;
+    opts = opts || {};
     var before = { netWorth: s.netWorth, mental: s.mental, housing: s.housing, jobId: s.jobId, salary: s.salary };
-    var out = { type: type, icon: '', kicker: '', title: '', text: '', deltas: [], tag: '', summary: '', fired: false, year: turnYear(s.turn), half: turnHalf(s.turn), turn: s.turn };
-    if (type === 'hospital') {
-      var hCost = rndBand(1500000, 4000000);
-      var hNote = [];
-      if (s.emergency) { hCost = Math.round(hCost * 0.62 / 10000) * 10000; hNote.push('비상금으로 치료비 일부를 막았다'); }
-      var gN = healthGearCount(s);
-      if (gN > 0) { hCost = Math.round(hCost * (1 - Math.min(0.30, gN * 0.12)) / 10000) * 10000; hNote.push('평소 건강관리 덕에 회복이 빨랐다'); }
-      s.netWorth -= hCost; mLoss(s, 5);
-      out.icon = '🏥'; out.kicker = '돌발 시련 · 본인 건강 이상'; out.title = '밤새 앓다가 응급실 행';
-      out.text = '퇴근길 갑자기 가슴이 답답하고 고열이 났다. 응급실에서 검사를 받고 며칠 입원했다. 병원비 ' + fmtShort(hCost) + '원이 통장에서 빠져나갔다.' + (hNote.length ? ' ' + hNote.join('. ') + '.' : '');
-      out.summary = '돌발 시련: 응급 입원으로 병원비 ' + fmtShort(hCost) + '원을 쓰고 멘탈이 흔들렸다.';
-      out.tag = '🏥 돌발 시련 · 응급 입원';
-      if (!isSecureJob(s)) {
-        var hfp = 0.10 + (s.pers === 'optimist' ? 0.06 : 0) + (s.mental < 30 ? 0.06 : 0);
-        tryFire(s, hfp, '장기 결근으로 권고사직', out);
-      }
+    var out = { type: type, icon: '', kicker: '', title: '', text: '', deltas: [], tag: '', summary: '', fired: false, actions: null, ctx: null, year: turnYear(s.turn), half: turnHalf(s.turn), turn: s.turn };
+    var inf = inflationFactor(s);
+    var vehDelta = null;
+    if (type === 'work') {
+      var jobId = s.jobId;
+      var jt = JOB_TRIALS[jobId] || JOB_TRIALS.sme;
+      var v = (opts.variant != null) ? jt.variants[((opts.variant % jt.variants.length) + jt.variants.length) % jt.variants.length] : jt.variants[Math.floor(Math.random() * jt.variants.length)];
+      var baseSal = (JOBS[jobId] && JOBS[jobId].baseSalary) ? JOBS[jobId].baseSalary : 2000000;
+      var salRatio = clamp((s.salary || baseSal) / baseSal, 1, 2.4);
+      var wCost = Math.round(rndBand(v.min, v.max) * inf * salRatio / 10000) * 10000;
+      s.netWorth -= wCost; mLoss(s, v.mental || 5);
+      out.icon = jt.icon; out.kicker = jt.kicker; out.title = v.title;
+      out.text = v.text(wCost);
+      out.summary = '돌발 시련: ' + v.short + ' — ' + fmtShort(wCost) + '원을 잃었다.';
+      out.tag = jt.icon + ' ' + jt.kicker;
     } else if (type === 'family') {
-      var fCost = rndBand(2000000, 6000000);
+      var fCost = Math.round(rndBand(2200000, 7000000) * inf / 10000) * 10000;
       var fNote = [];
-      if (s.emergency) { fCost = Math.round(fCost * 0.70 / 10000) * 10000; fNote.push('비상금으로 급한 불을 일부 껐다'); }
+      if (s.emergency) { fCost = Math.round(fCost * 0.72 / 10000) * 10000; fNote.push('비상금 덕에 급한 불은 일부 막았다'); }
       s.netWorth -= fCost; mLoss(s, 3);
-      out.icon = '🚑'; out.kicker = '돌발 시련 · 가족 사고'; out.title = '가족에게서 급한 전화가 왔다';
-      out.text = '밤늦게 걸려온 전화. 가족이 크게 다쳐 응급 수술을 받았다. 병원비와 급한 부조로 ' + fmtShort(fCost) + '원이 순식간에 나갔다.' + (fNote.length ? ' ' + fNote.join('. ') + '.' : '');
-      out.summary = '돌발 시련: 가족 사고로 병원비·부조 ' + fmtShort(fCost) + '원을 급하게 썼다.';
-      out.tag = '🚑 돌발 시련 · 가족 사고';
+      out.icon = '💌'; out.kicker = '돌발 시련 · 경조사비 폭탄'; out.title = '청첩장 세 장, 그리고 부의금·칠순';
+      out.text = '같은 달에 청첩장이 세 장 날아왔고, 이어 친척 부의금에 부모님 칠순 잔치 몫까지 한꺼번에 겹쳤다. 축의금·조의금·식대·선물을 합치니 ' + fmtShort(fCost) + '원이 순식간에 빠져나갔다.' + (fNote.length ? ' ' + fNote.join('. ') + '.' : '');
+      out.summary = '돌발 시련: 경조사비 폭탄(청첩장 3장·부의금·칠순)으로 ' + fmtShort(fCost) + '원을 썼다.';
+      out.tag = '💌 돌발 시련 · 경조사비 폭탄';
+    } else if (type === 'interior') {
+      var tier = housingCfg(s.housing).tier || 0;
+      var tenure = Math.max(0, (s.turn || 0) - (s.homeSinceTurn || 0));
+      if (!s.interior) s.interior = { wall: 100, floor: 100 };
+      var wW = 36, fW = 30, lW = 24 + Math.min(30, tenure * 3) + tier * 2;
+      var which = opts.which;
+      if (which !== 'wall' && which !== 'floor' && which !== 'leak') {
+        var roll = Math.random() * (wW + fW + lW);
+        which = roll < lW ? 'leak' : (roll < lW + wW ? 'wall' : 'floor');
+      }
+      var iCost = Math.round(INT_COSTS[which][tier] * inf * (1 + Math.min(0.3, tenure * 0.02)) / 10000) * 10000;
+      s.netWorth -= iCost; s.wearSpend = (s.wearSpend || 0) + iCost; mLoss(s, 4);
+      if (which === 'wall') {
+        s.interior.wall = 100;
+        out.icon = '🧱'; out.kicker = '돌발 시련 · 집 인테리어 노후'; out.title = '벽지에 곰팡이가 피고 들떴다';
+        out.text = '장마가 지난 뒤 벽지 곳곳에 곰팡이가 번지고 벽지가 들뜨기 시작했다. 그냥 두면 냄새와 습기가 온 방에 퍼져서, 결국 다 뜯어내고 새로 도배했다. 도배비 ' + fmtShort(iCost) + '원을 썼다.';
+        out.summary = '돌발 시련: 벽지 곰팡이·들뜸으로 도배비 ' + fmtShort(iCost) + '원을 썼다.';
+        out.tag = '🧱 돌발 시련 · 벽지 노후';
+      } else if (which === 'floor') {
+        s.interior.floor = 100;
+        out.icon = '🧶'; out.kicker = '돌발 시련 · 집 인테리어 노후'; out.title = '장판이 갈라지고 찢어졌다';
+        out.text = '발이 걸릴 만큼 장판이 들쭉날쭉 갈라지고 찢어졌다. 가구를 모두 들어내고 장판을 새로 깔았다. 장판 교체비 ' + fmtShort(iCost) + '원이 나갔다.';
+        out.summary = '돌발 시련: 장판 찢어짐·들뜸으로 교체비 ' + fmtShort(iCost) + '원을 썼다.';
+        out.tag = '🧶 돌발 시련 · 장판 노후';
+      } else {
+        s.interior.wall = Math.max(s.interior.wall, 80);
+        out.icon = '🚿'; out.kicker = '돌발 시련 · 집 시설 누수';
+        if (s.housing === '옥탑방') {
+          out.title = '옥상 방수층에 균열, 천장에서 물이 샌다';
+          out.text = '비가 오는 날이면 천장에서 물방울이 떨어진다. 옥상 방수층에 균열이 간 것을 뒤늦게 발견해 급하게 방수 보수와 배관 수리를 했다. 수리비 ' + fmtShort(iCost) + '원을 썼다.';
+        } else {
+          out.title = (tier >= 4 ? '배관이 터져 아랫집 천장까지 물이 샜다' : '보일러 배관이 터져 집이 물바다가 됐다');
+          out.text = '욕실 배관이 터지며 물이 마루까지 번졌고, 아래층 천장까지 얼룩이 졌다. 누수 수리비에 아랫집 배상금을 더해 ' + fmtShort(iCost) + '원을 냈다.';
+        }
+        out.summary = '돌발 시련: 시설 누수 수리·배상으로 ' + fmtShort(iCost) + '원을 썼다.';
+        out.tag = '🚿 돌발 시련 · 시설 누수';
+      }
     } else if (type === 'crash') {
       var pct = 0.15 + Math.random() * 0.13;
       if (s.pers === 'realist') pct *= 0.85; else if (s.pers === 'optimist') pct *= 0.9; else if (s.pers === 'gambler') pct *= 1.08;
@@ -2263,7 +2482,7 @@
       out.summary = '돌발 시련: 주식·코인 폭락으로 순자산 ' + fmtShort(cLoss) + '원이 증발하고 운용 수익률이 하락했다.';
       out.tag = '📉 돌발 시련 · 폭락장';
     } else if (type === 'auction') {
-      var h = s.housing, tier = housingCfg(h).tier || 0;
+      var h = s.housing, tier2 = housingCfg(h).tier || 0;
       var rawBond = 1000000, drop = 1;
       if (h === '옥탑방') { rawBond = rndBand(1000000, 2000000); drop = 0; }
       else if (h === '원룸') { rawBond = rndBand(2000000, 4000000); drop = 1; }
@@ -2276,27 +2495,277 @@
       var bondLoss = Math.min(rawBond, bondCap);
       var moveCost = rndBand(500000, 1200000);
       s.netWorth -= (bondLoss + moveCost); mLoss(s, 5);
-      var downTo = tier > 0 ? Math.max(0, tier - Math.max(1, drop)) : 0;
+      var downTo = tier2 > 0 ? Math.max(0, tier2 - Math.max(1, drop)) : 0;
       var newHome = HOUSING_ORDER[downTo];
       if (newHome !== h) moveHousing(s, newHome);
-      out.icon = '🏚️'; out.kicker = '돌발 시련 · 집 경매 위기'; out.title = (tier > 0 && newHome !== h) ? (h + '가 경매로 넘어갔다') : '집주인 빚으로 보증금이 묶였다';
-      out.text = '집주인이 빚을 못 갚아 살던 집이 경매에 나왔다. 보증금 ' + fmtShort(bondLoss) + '원을 날리고 이사비 ' + fmtShort(moveCost) + '원까지 썼다.' + ((tier > 0 && newHome !== h) ? ' 그날 밤 바로 ' + newHome + '(으)로 짐을 옮겼다.' : ' 당장 갈 곳이 없어 겨우 방을 구했다.');
+      out.icon = '🏚️'; out.kicker = '돌발 시련 · 집 경매 위기'; out.title = (tier2 > 0 && newHome !== h) ? (h + '가 경매로 넘어갔다') : '집주인 빚으로 보증금이 묶였다';
+      out.text = '집주인이 빚을 못 갚아 살던 집이 경매에 나왔다. 보증금 ' + fmtShort(bondLoss) + '원을 날리고 이사비 ' + fmtShort(moveCost) + '원까지 썼다.' + ((tier2 > 0 && newHome !== h) ? ' 그날 밤 바로 ' + newHome + '(으)로 짐을 옮겼다.' : ' 당장 갈 곳이 없어 겨우 방을 구했다.');
       out.summary = '돌발 시련: 집이 경매로 넘어가 보증금 ' + fmtShort(bondLoss) + '원을 잃었다.' + ((newHome !== h) ? ' ' + h + ' → ' + newHome + '(으)로 강제 이사했다.' : ' ' + h + '에서 근근이 버텼다.');
       out.tag = '🏚️ 돌발 시련 · 집 경매 위기';
+    } else if (type === 'vehmaint') {
+      var ev = (s.wearQueue && s.wearQueue.length) ? s.wearQueue.shift() : null;
+      if (ev) {
+        var vit = VEHICLE_MAP[ev.id], vw = VEHICLE_WEAR[ev.id];
+        if (vit && vw && s.ownedItems && s.ownedItems.indexOf(ev.id) >= 0) {
+          if (ev.kind === 'maint') {
+            var mCost = Math.round((vw.maintCost || 100000) * inf / 1000) * 1000;
+            s.netWorth -= mCost; s.wearSpend = (s.wearSpend || 0) + mCost; mLoss(s, 2);
+            out.icon = '🔧'; out.kicker = '차량 정비 · ' + vit.name; out.title = vw.maintTitle || (vit.name + ' 소모품 교체');
+            out.text = (vw.maintText || '타이어·오일 같은 소모품을 갈았다') + '. 정비 공임과 부품비로 ' + fmtShort(mCost) + '원이 나갔다.';
+            out.summary = '차량 정비: ' + vit.name + ' — ' + fmtShort(mCost) + '원.';
+            out.tag = '🔧 차량 정비 · ' + vit.name;
+            out.isWear = true;
+          } else {
+            var sCost = Math.round(vw.severeCost * inf / 10000) * 10000;
+            out.icon = '🚨'; out.kicker = '차량 노후·고장 · ' + vit.name; out.title = vw.severeTitle;
+            out.text = (vw.severeText || '차량 곳곳에서 이상음이 난다.') + ' 수리해서 계속 타려면 ' + fmtShort(sCost) + '원이 들고, ' + vw.disposeLabel + ' 처리하고 다른 차로 갈아탈 수도 있다.';
+            out.summary = '차량 노후: ' + vit.name + ' — ' + vw.severeTitle + ' (수리 ' + fmtShort(sCost) + '원 또는 ' + vw.disposeLabel + ')';
+            out.tag = '🚨 차량 노후 · ' + vit.name;
+            out.actions = [
+              { id: 'veh_repair', label: '🔧 ' + vw.repairLabel + ' · ' + fmtShort(sCost) + '원 지불', primary: true },
+              { id: 'veh_dispose', label: '♻️ ' + vw.disposeLabel + '하고 다른 차로 교체', primary: false }
+            ];
+            out.ctx = { vehicleId: ev.id, cost: sCost };
+            vehDelta = { ico: '🚗', label: '차량 상태', text: vit.name + ' · 노후·고장 (효과 상실)', tone: 'down' };
+            out.isWear = true;
+          }
+        }
+      }
     }
+    if (!out.title) return null;
     s.trialCount = (s.trialCount || 0) + 1;
-    s.lastTrialTurn = s.turn;
+    if (type !== 'vehmaint') s.lastTrialTurn = s.turn;
     if (out.fired) {
       out.text += ' 게다가 장기 결근으로 회사에서 권고사직을 통보받아 편의점 알바로 전락했다.';
       out.summary += ' ' + out.fireCause + '(으)로 권고사직까지 당했다.';
     }
     if (s.netWorth !== before.netWorth) out.deltas.push({ ico: '💰', label: '순자산', text: fmtSigned(s.netWorth - before.netWorth), tone: s.netWorth > before.netWorth ? 'up' : 'down' });
+    if (vehDelta) out.deltas.push(vehDelta);
     if (s.housing !== before.housing) out.deltas.push({ ico: '🏠', label: '주거', text: before.housing + ' → ' + s.housing, tone: 'down' });
     if (s.jobId !== before.jobId) out.deltas.push({ ico: '💼', label: '직업', text: JOBS[before.jobId].name + ' → ' + JOBS[s.jobId].name, tone: 'down' });
     if (s.mental !== before.mental) out.deltas.push({ ico: '🔥', label: '멘탈', text: (s.mental > before.mental ? '+' : '-') + Math.abs(s.mental - before.mental), tone: s.mental > before.mental ? 'up' : 'down' });
     (s.trialLog = s.trialLog || []).push({ year: out.year, half: turnHalfShort(s.turn), turn: s.turn, type: type, icon: out.icon, label: out.title, summary: out.summary });
     recalc(s);
     return out;
+  }
+
+  /* =========================================================
+     v3.4 WEAR / AGING — 가구·개인용품·차량 노후화 + 집 인테리어(벽지·장판) 상태
+     ========================================================= */
+  function furnLife(it) {
+    if (!it) return 6;
+    if (FURN_LIFE[it.id]) return FURN_LIFE[it.id];
+    if (it.effect && it.effect.cashflow) return 5;
+    if (it.price >= 700000) return 5;
+    if (it.price >= 350000) return 6;
+    return 7;
+  }
+  function furnRepairCost(it) {
+    if (!it) return 0;
+    return Math.max(30000, Math.round(it.price * 0.42 / 10000) * 10000);
+  }
+  function personalLife(it) {
+    if (!it) return 5;
+    var w = PERSONAL_WEAR[it.id];
+    return (w && w.life) ? w.life : 6;
+  }
+  function personalRepairCost(it) {
+    if (!it) return 0;
+    var w = PERSONAL_WEAR[it.id];
+    if (w && w.repair) return w.repair;
+    return Math.max(30000, Math.round(it.price * 0.45 / 10000) * 10000);
+  }
+  function personalWornFee(it) {
+    var w = it ? PERSONAL_WEAR[it.id] : null;
+    return (w && w.wornFee) ? w.wornFee : 0;
+  }
+  function wearLifeOf(id) {
+    if (FURN_MAP[id]) return furnLife(FURN_MAP[id]);
+    if (VEHICLE_WEAR[id]) return VEHICLE_WEAR[id].life || 6;
+    if (PERSONAL_MAP[id]) return personalLife(PERSONAL_MAP[id]);
+    return 6;
+  }
+  function wearAgeOf(s, id) { return (s && s.wear && s.wear[id]) || 0; }
+  function isWornId(s, id) {
+    if (!s || !id) return false;
+    if (!FURN_MAP[id] && !PERSONAL_MAP[id]) return false;
+    return wearAgeOf(s, id) >= wearLifeOf(id);
+  }
+  function isPlacedIn(s, id) {
+    if (!s || !s.placed) return false;
+    var it = FURN_MAP[id]; if (!it) return false;
+    var arr = s.placed[it.space] || [];
+    return arr.indexOf(id) >= 0;
+  }
+  function interiorPenalty(s) {
+    if (!s || !s.interior) return 0;
+    var p = 0;
+    if (s.interior.wall < 50) p += Math.round((50 - s.interior.wall) / 5);
+    if (s.interior.floor < 50) p += Math.round((50 - s.interior.floor) / 5);
+    return Math.min(20, p);
+  }
+  /* 노후·고장 난 용품·차량 때문에 매달 추가로 나가는 유지·수리비 + 직업 연계 페널티 */
+  function wearPenaltyOf(s) {
+    var res = { total: 0, lines: [] };
+    if (!s || !s.ownedItems) return res;
+    function add(label, amt) { if (!amt) return; res.total += amt; res.lines.push({ label: label, amt: amt }); }
+    s.ownedItems.forEach(function (id) {
+      var it = PERSONAL_MAP[id];
+      if (!it || it.vehicle) return;
+      if (!isWornId(s, id)) return;
+      add(it.name + ' 노후 유지비', personalWornFee(it));
+    });
+    s.ownedItems.forEach(function (id) {
+      if (!VEHICLE_MAP[id]) return;
+      if (!isWornId(s, id)) return;
+      var vw = VEHICLE_WEAR[id] || {};
+      add(VEHICLE_MAP[id].name + ' 노후 정비 적립', vw.wornFee || 60000);
+      if (s.jobId === 'delivery') add('배달 콜 페널티 · 차량 노후', 120000);
+    });
+    if ((s.jobId === 'it' || s.jobId === 'free' || s.jobId === 'creator') && s.ownedItems.indexOf('p_laptop') >= 0 && isWornId(s, 'p_laptop')) {
+      add('느려진 노트북 · 부업·본업 수익 페널티', 150000);
+    }
+    if (s.jobId === 'delivery') {
+      if (s.ownedItems.indexOf('p_sneakers') >= 0 && isWornId(s, 'p_sneakers')) add('낡은 운동화 · 배달 페널티', 60000);
+      if (s.ownedItems.indexOf('p_bike') >= 0 && isWornId(s, 'p_bike')) add('자전거 노후 · 배달 페널티', 60000);
+    }
+    if (s.jobId === 'sales' && s.ownedItems.indexOf('p_suit') >= 0 && isWornId(s, 'p_suit')) add('낡은 정장 · 거래처 응대 페널티', 40000);
+    if (s.jobId === 'nurse' && s.ownedItems.indexOf('p_sneakers') >= 0 && isWornId(s, 'p_sneakers')) add('낡은 근무화 · 교대 부담', 40000);
+    return res;
+  }
+  function interiorRepairCost(s, which) {
+    if (!s) return 0;
+    var tier = housingCfg(s.housing).tier || 0;
+    var cond = (s.interior && s.interior[which] != null) ? s.interior[which] : 100;
+    var full = (INT_COSTS[which] || INT_COSTS.wall)[tier];
+    return Math.round(full * inflationFactor(s) * (0.4 + 0.6 * (100 - cond) / 100) / 10000) * 10000;
+  }
+  function wearLogAdd(s, icon, label, summary) {
+    (s.wearLog = s.wearLog || []).push({ year: turnYear(s.turn), half: turnHalfShort(s.turn), turn: s.turn, icon: icon, label: label, summary: summary });
+  }
+  function repairInterior(which) {
+    if (!state || !state.interior) return false;
+    if (which !== 'wall' && which !== 'floor') return false;
+    var cond = state.interior[which];
+    if (cond >= 95) { toast(which === 'wall' ? '벽지가 아직 깨끗해요.' : '장판이 아직 멀쩡해요.'); return false; }
+    var cost = interiorRepairCost(state, which);
+    state.netWorth -= cost; state.totalSpent += cost; state.wearSpend = (state.wearSpend || 0) + cost;
+    state.interior[which] = 100;
+    var nm = which === 'wall' ? '벽지 도배' : '장판 교체';
+    wearLogAdd(state, which === 'wall' ? '🧱' : '🧶', nm, nm + ' — ' + fmtShort(cost) + '원');
+    toast(nm + ' 완료! ' + fmtShort(cost) + '원 지출');
+    refreshAll();
+    return true;
+  }
+  function repairFurniture(id) {
+    var it = FURN_MAP[id]; if (!it || !state) return false;
+    if (!isWornId(state, id)) { toast('아직 새 상태예요.'); return false; }
+    var cost = furnRepairCost(it);
+    state.netWorth -= cost; state.totalSpent += cost; state.wearSpend = (state.wearSpend || 0) + cost;
+    state.wear[id] = 0;
+    if (isPlacedIn(state, id)) addEffect(state, it.effect, 1);
+    wearLogAdd(state, '🔧', it.name + ' 수리·교체', it.icon + ' ' + it.name + ' 수리·교체 — ' + fmtShort(cost) + '원');
+    toast('「' + it.name + '」 수리·교체 완료 — ' + fmtShort(cost) + '원 지출');
+    refreshAll();
+    return true;
+  }
+  function repairPersonalItem(id) {
+    var it = PERSONAL_MAP[id]; if (!it || it.vehicle || !state) return false;
+    if (state.ownedItems.indexOf(id) < 0) return false;
+    if (!isWornId(state, id)) { toast('아직 새 상태예요.'); return false; }
+    var cost = personalRepairCost(it);
+    state.netWorth -= cost; state.totalSpent += cost; state.wearSpend = (state.wearSpend || 0) + cost;
+    state.wear[id] = 0;
+    addEffect(state, it.effect, 1);
+    wearLogAdd(state, '🔧', it.name + ' 수리·교체', it.icon + ' ' + it.name + ' 수리·교체 — ' + fmtShort(cost) + '원');
+    toast('「' + it.name + '」 수리·교체 완료 — ' + fmtShort(cost) + '원 지출');
+    refreshAll();
+    return true;
+  }
+  function repairVehicle(id) {
+    var it = VEHICLE_MAP[id]; if (!it || !state) return false;
+    if (state.ownedItems.indexOf(id) < 0) return false;
+    if (!isWornId(state, id)) { toast('아직 정상 상태예요.'); return false; }
+    var vw = VEHICLE_WEAR[id] || {};
+    var cost = Math.round((vw.severeCost || 1000000) * inflationFactor(state) / 10000) * 10000;
+    state.netWorth -= cost; state.totalSpent += cost; state.wearSpend = (state.wearSpend || 0) + cost;
+    state.wear[id] = 0;
+    addEffect(state, it.effect, 1);
+    wearLogAdd(state, '🔧', it.name + ' ' + (vw.repairLabel || '큰 수리'), it.icon + ' ' + it.name + ' ' + (vw.repairLabel || '큰 수리') + ' — ' + fmtShort(cost) + '원');
+    toast('「' + it.name + '」 ' + (vw.repairLabel || '큰 수리') + ' 완료 — ' + fmtShort(cost) + '원 지출');
+    refreshAll();
+    return true;
+  }
+  function disposeVehicle(id) {
+    var it = VEHICLE_MAP[id]; if (!it || !state) return false;
+    var idx = state.ownedItems.indexOf(id); if (idx < 0) return false;
+    var vw = VEHICLE_WEAR[id] || {};
+    var wasWorn = isWornId(state, id);
+    if (!wasWorn) addEffect(state, it.effect, -1);
+    state.ownedItems.splice(idx, 1);
+    if (state.wear) delete state.wear[id];
+    if (state.vehMaintAge) delete state.vehMaintAge[id];
+    var refund = vw.disposeRefund || 0;
+    state.netWorth += refund;
+    wearLogAdd(state, '♻️', it.name + ' ' + (vw.disposeLabel || '처분'), it.icon + ' ' + it.name + ' ' + (vw.disposeLabel || '처분') + ' — ' + (refund ? fmtShort(refund) + '원 회수' : '환급 없음'));
+    toast('「' + it.name + '」 ' + (vw.disposeLabel || '처분') + ' 완료' + (refund ? ' — ' + fmtShort(refund) + '원 회수' : '') + '. 내 차고에서 다른 차를 골라 보세요.');
+    refreshAll();
+    return true;
+  }
+  function onBecomeWorn(s, id) {
+    var fIt = FURN_MAP[id], pIt = PERSONAL_MAP[id];
+    if (fIt) {
+      if (isPlacedIn(s, id)) addEffect(s, fIt.effect, -1);
+      mLoss(s, 2);
+      wearLogAdd(s, '🔧', fIt.name + ' 노후·고장', fIt.icon + ' ' + fIt.name + ' 노후·고장 — 효과 상실, 수리·교체 필요');
+    } else if (VEHICLE_WEAR[id] && pIt) {
+      addEffect(s, pIt.effect, -1);
+      mLoss(s, 3);
+      var vw = VEHICLE_WEAR[id] || {};
+      wearLogAdd(s, '🚨', pIt.name + ' 노후·고장', pIt.icon + ' ' + pIt.name + ' — ' + (vw.severeTitle || '노후·고장'));
+      (s.wearQueue = s.wearQueue || []).push({ kind: 'severe', id: id });
+    } else if (pIt) {
+      addEffect(s, pIt.effect, -1);
+      mLoss(s, 2);
+      wearLogAdd(s, '🔧', pIt.name + ' 노후', pIt.icon + ' ' + pIt.name + ' 노후 — 효과 상실, 수리·교체 필요');
+    }
+  }
+  function tickWear(s) {
+    if (!s) return;
+    if (!s.wear) s.wear = {};
+    if (!s.vehMaintAge) s.vehMaintAge = {};
+    if (!s.wearQueue) s.wearQueue = [];
+    if (!s.wearLog) s.wearLog = [];
+    var ids = [];
+    (s.ownedFurn || []).forEach(function (id) { ids.push(id); });
+    (s.ownedItems || []).forEach(function (id) { ids.push(id); });
+    ids.forEach(function (id) {
+      if (!FURN_MAP[id] && !PERSONAL_MAP[id]) return;
+      var life = wearLifeOf(id);
+      var prev = s.wear[id] || 0;
+      if (prev >= life) return;
+      var next = Math.min(life, prev + 1);
+      s.wear[id] = next;
+      if (next >= life) { onBecomeWorn(s, id); return; }
+      if (VEHICLE_WEAR[id]) {
+        var vw = VEHICLE_WEAR[id];
+        if (vw.maintEvery && next > 0 && next % vw.maintEvery === 0 && (s.vehMaintAge[id] || 0) !== next) {
+          s.vehMaintAge[id] = next;
+          s.wearQueue.push({ kind: 'maint', id: id });
+        }
+      }
+    });
+    /* 집 인테리어(벽지·장판) 노후도 — 거주 턴이 쌓일수록, 집이 비쌀수록 빨리 낡는다 */
+    if (!s.interior) s.interior = { wall: 100, floor: 100 };
+    var tier = housingCfg(s.housing).tier || 0;
+    var tenure = Math.max(0, (s.turn || 0) - (s.homeSinceTurn || 0));
+    var wallRate = 5 + tier * 1.1 + Math.min(2.5, tenure * 0.25);
+    var floorRate = 4 + tier * 1.0 + Math.min(2.5, tenure * 0.25);
+    s.interior.wall = Math.max(0, Math.round(s.interior.wall - wallRate));
+    s.interior.floor = Math.max(0, Math.round(s.interior.floor - floorRate));
+    if (s.interior.wall < 40) mLoss(s, 1);
+    if (s.interior.floor < 35) mLoss(s, 1);
+    recalc(s);
   }
 
   /* =========================================================
@@ -2384,9 +2853,12 @@
     var living = Math.max(0, infRound(LIVING_BASE * inf) - (cuts.comm || 0));
     var vc = vehicleCostOf(s);
     var vehicle = vc.total;
+    var wp = wearPenaltyOf(s);
+    var wear = wp.total;
     var extra = Math.max(0, s.fixedExtra || 0);
-    var total = rent + maint + food + living + vehicle + extra;
+    var total = rent + maint + food + living + vehicle + extra + wear;
     return { rent: rent, maint: maint, food: food, living: living, vehicle: vehicle, vehicleRent: vc.rent, vehicleInsurance: vc.insurance, vehicleUpkeep: vc.upkeep, vehicleCount: vc.count,
+      wear: wear, wearLines: wp.lines,
       extra: extra, total: total, cuts: cuts, housing: s.housing, rentLabel: h.rentLabel || '월세', infl: inf, inflPct: Number(((inf - 1) * 100).toFixed(1)) };
   }
   function recalc(s) {
@@ -2426,6 +2898,7 @@
     if (fb.cuts.rent) parts.push('주거비 절감 ' + fmtShort(fb.cuts.rent));
     if (fb.cuts.maint) parts.push('관리비 절감 ' + fmtShort(fb.cuts.maint));
     if (fb.vehicle) parts.push('차량 렌트·보험 ' + fmtShort(fb.vehicle) + (fb.vehicleCount ? ' (' + fb.vehicleCount + '대)' : ''));
+    if (fb.wear) parts.push('노후·고장 유지비 ' + fmtShort(fb.wear));
     if (fb.extra) parts.push('기타(할부·구독 등) ' + fmtShort(fb.extra));
     if (fb.inflPct > 0) parts.push('물가상승 +' + fb.inflPct + '% 반영');
     return parts.join(' · ') || '절감 항목 없음 · 고정지출은 매달 월급에서 자동으로 빠집니다.';
@@ -2434,6 +2907,7 @@
     var fb = fixedBreakdown(s);
     var arr = ['월세 ' + fmtShort(fb.rent), '관리 ' + fmtShort(fb.maint), '식비 ' + fmtShort(fb.food), '통신·교통·보험 ' + fmtShort(fb.living)];
     if (fb.vehicle) arr.push('차량 렌트·보험 ' + fmtShort(fb.vehicle));
+    if (fb.wear) arr.push('노후·유지 ' + fmtShort(fb.wear));
     if (fb.extra) arr.push('기타 ' + fmtShort(fb.extra));
     return arr.join(' · ');
   }
@@ -2542,7 +3016,9 @@
     { id: 'p_bike', icon: '🚲', name: '자전거', price: 400000, score: 1, effect: { mental: 4, cashflow: 20000, luck: 2 },
       perk: '', desc: '교통비를 아끼고 취미도 생겼다.' },
     { id: 'p_headphones', icon: '🎧', name: '노이즈캔슬링 헤드폰', price: 400000, score: 1, effect: { mental: 4, knowledge: 2 },
-      perk: '', desc: '출퇴근 지하철이 조용한 서재로 바뀐다.' }
+      perk: '', desc: '출퇴근 지하철이 조용한 서재로 바뀐다.' },
+    { id: 'p_phone', icon: '📱', name: '스마트폰', price: 600000, score: 1, effect: { mental: 3, knowledge: 1, luck: 1 }, chance: { nego: 0.03 },
+      perk: '수명 4턴 — 배터리·성능이 닳으면 교체해야 해요', desc: '일정·은행·교통까지 손안에. 손에서 떨어지지 않는 전자기기.' }
   ];
 
   /* =========================================================
@@ -4023,7 +4499,8 @@
       placed: { room: [], living: [], terrace: [], exterior: [] },
       totalSaving: 0, totalReturn: 0, totalSpent: 0, peakNW: job.startCash,
       yearStartNW: job.startCash, halfSaving: 0,
-      trialCount: 0, trialLog: [], lastTrialTurn: -9, firedCount: 0, lastFired: null
+      trialCount: 0, trialLog: [], randomTrialCount: 0, lastTrialTurn: -9, firedCount: 0, lastFired: null,
+      homeSinceTurn: 0, interior: { wall: 100, floor: 100 }, wear: {}, vehMaintAge: {}, wearQueue: [], wearLog: [], wearSpend: 0
     };
     SPACE_ORDER.forEach(function (sp) {
       for (var i = 0; i < PLACED_CAP[sp]; i++) st.placed[sp].push(null);
@@ -4085,6 +4562,8 @@
   function moveHousing(s, name) {
     if (!HOUSING[name] || s.housing === name) return;
     s.housing = name;
+    s.homeSinceTurn = s.turn || 0;
+    s.interior = { wall: 100, floor: 100 }; /* 새 집은 벽지·장판이 새것에서 시작 */
     trimPlacementsForHousing(s);
     recalc(s);
   }
@@ -4150,9 +4629,9 @@
     if (!state) return 0;
     var s = 0;
     SPACE_ORDER.forEach(function (sp) {
-      state.placed[sp].forEach(function (id) { if (id && FURN_MAP[id]) s += FURN_MAP[id].score; });
+      state.placed[sp].forEach(function (id) { if (id && FURN_MAP[id] && !isWornId(state, id)) s += FURN_MAP[id].score; });
     });
-    return s;
+    return Math.max(0, s - interiorPenalty(state));
   }
   function placedCount() {
     if (!state) return 0;
@@ -4166,7 +4645,7 @@
     if (!state) return 0;
     var c = 0;
     SPACE_ORDER.forEach(function (sp) {
-      state.placed[sp].forEach(function (id) { if (id && FURN_MAP[id] && FURN_MAP[id].effect.cashflow) c += FURN_MAP[id].effect.cashflow; });
+      state.placed[sp].forEach(function (id) { if (id && FURN_MAP[id] && !isWornId(state, id) && FURN_MAP[id].effect.cashflow) c += FURN_MAP[id].effect.cashflow; });
     });
     return c;
   }
@@ -4244,6 +4723,7 @@
       ? '<em>렌트 ' + fmtFee(fb.vehicleRent) + ' · 보험 ' + fmtFee(fb.vehicleInsurance) + (fb.vehicleUpkeep ? ' · 유지 ' + fmtFee(fb.vehicleUpkeep) : '') + '</em>'
       : '<em>보유 차량 없음</em>') + '</span><b>-' + flowFmt(fb.vehicle) + '</b></div>';
     if (fb.extra) rows += '<div class="fp-row minus"><span>💳 기타 고정지출<em>할부·구독 등</em></span><b>-' + flowFmt(fb.extra) + '</b></div>';
+    if (fb.wear) rows += '<div class="fp-row minus"><span>🔧 노후·고장 유지비<em>' + escapeHtml(fb.wearLines.map(function (l) { return l.label + ' ' + fmtFee(l.amt); }).join(' · ')) + '</em></span><b>-' + flowFmt(fb.wear) + '</b></div>';
     rows += '<div class="fp-row sum"><span>🧾 고정지출 합계</span><b>-' + flowFmt(fb.total) + '</b></div>';
     rows += '<div class="fp-row sum"><span>💰 월 순저축</span><b>' + (state.cashflow >= 0 ? '+' : '-') + flowFmt(Math.abs(state.cashflow)) + '</b></div>';
     $('hudFixedRows').innerHTML = rows;
@@ -4393,7 +4873,7 @@
       var slots = cfg ? cfg.slots : 0;
       var arr = s.placed[sp];
       for (var i = slots; i < PLACED_CAP[sp]; i++) {
-        if (arr[i]) { addEffect(s, FURN_MAP[arr[i]].effect, -1); arr[i] = null; }
+        if (arr[i]) { if (!isWornId(s, arr[i])) addEffect(s, FURN_MAP[arr[i]].effect, -1); arr[i] = null; }
       }
     });
   }
@@ -4436,6 +4916,7 @@
   }
 
   function settleAfterTurn(s) {
+    tickWear(s); /* v3.4: 반기 경과 — 가구·용품·차량 노후화, 차량 정비 예약, 벽지·장판 노후도 */
     var i = s.turn;
     var year = turnYear(i);
     var saving = s.cashflow * 6;
@@ -4559,7 +5040,7 @@
     $('sheetHint').textContent = pending.turnIdx === TOTAL_TURNS - 1
       ? '닫은 뒤 집을 마지막으로 꾸미고 10년 결산(엔딩)을 확인하세요.'
       : '닫은 뒤 자유롭게 집을 꾸미고 쇼핑한 다음, 다음 반기로 넘어가세요.';
-    if (pending.trial) $('sheetHint').textContent = '⚠ 닫는 순간, 이번 반기의 돌발 시련이 찾아옵니다…';
+    if (pending.trial) $('sheetHint').textContent = '⚠ 닫는 순간, 이번 반기의 시련·정비 이벤트가 찾아옵니다…';
 
     updateHUD();
 
@@ -4596,12 +5077,37 @@
     $('trialDeltas').innerHTML = trial.deltas.map(function (d) {
       return '<div class="delta-row"><span class="d-ico" aria-hidden="true">' + d.ico + '</span><span class="d-label">' + escapeHtml(d.label) + '</span><span class="d-val ' + d.tone + '">' + escapeHtml(d.text) + '</span></div>';
     }).join('');
+    var acts = trial.actions || [];
+    ui.trialCtx = trial.ctx || null;
+    $('trialActions').hidden = !acts.length;
+    $('trialActions').innerHTML = acts.map(function (a) {
+      return '<button type="button" class="btn ' + (a.primary ? 'primary' : 'ghost') + '" data-trial-action="' + a.id + '">' + escapeHtml(a.label) + '</button>';
+    }).join('');
+    $('btnTrialOk').textContent = acts.length ? '나중에 결정하기 · 내 차고에서 고치기' : '하… 알겠어';
     $('trialModal').hidden = false;
     document.body.classList.add('locked');
     updateHUD();
   }
+  function handleTrialAction(act) {
+    if (!state || !ui.trialCtx) return false;
+    var ctx = ui.trialCtx;
+    var ok = false;
+    if (act === 'veh_repair') ok = repairVehicle(ctx.vehicleId);
+    else if (act === 'veh_dispose') ok = disposeVehicle(ctx.vehicleId);
+    if (ok) {
+      ui.trialCtx = null;
+      $('trialActions').hidden = true;
+      $('trialActions').innerHTML = '';
+      $('trialModal').hidden = true;
+      if ($('slotModal').hidden && $('modal').hidden && $('resultSheet').hidden) document.body.classList.remove('locked');
+    }
+    return ok;
+  }
   function closeTrialModal() {
     $('trialModal').hidden = true;
+    ui.trialCtx = null;
+    $('trialActions').hidden = true;
+    $('trialActions').innerHTML = '';
     if ($('slotModal').hidden && $('modal').hidden && $('resultSheet').hidden) document.body.classList.remove('locked');
   }
 
@@ -4650,9 +5156,17 @@
     $('houseDesc').textContent = cfg.desc;
     var cfBonus = placedCfBonus();
     var fb = fixedBreakdown(state);
+    var wallC = (state.interior && state.interior.wall != null) ? state.interior.wall : 100;
+    var floorC = (state.interior && state.interior.floor != null) ? state.interior.floor : 100;
+    var wornPlaced = 0, k;
+    SPACE_ORDER.forEach(function (sp) {
+      state.placed[sp].forEach(function (id) { if (id && FURN_MAP[id] && isWornId(state, id)) wornPlaced++; });
+    });
     $('houseChips').innerHTML =
       '<span class="hs-chip">🛋️ 인테리어 <b>' + decorScore() + '점</b></span>' +
-      '<span class="hs-chip">🪑 배치 가구 <b>' + placedCount() + '개</b></span>' +
+      '<span class="hs-chip' + (wallC < 50 ? ' warm' : '') + '">🧱 벽지 <b>' + wallC + '%</b></span>' +
+      '<span class="hs-chip' + (floorC < 50 ? ' warm' : '') + '">🧶 장판 <b>' + floorC + '%</b></span>' +
+      '<span class="hs-chip">🪑 배치 가구 <b>' + placedCount() + '개</b>' + (wornPlaced ? ' · 🔧 노후 ' + wornPlaced : '') + '</span>' +
       '<span class="hs-chip">🎒 개인용품 <b>' + state.ownedItems.filter(function (id) { return PERSONAL_MAP[id] && !PERSONAL_MAP[id].vehicle; }).length + '개</b>' + (vehicleCostOf(state).count ? ' · 🚗 차량 ' + vehicleCostOf(state).count + '대' : '') + '</span>' +
       '<span class="hs-chip">📐 <b>' + cfg.pyeong + '</b> · ' + escapeHtml(cfg.type) + '</span>' +
       '<span class="hs-chip warm">🏠 ' + escapeHtml(fb.rentLabel) + ' <b>' + fmtShort(fb.rent) + '원</b></span>' +
@@ -4660,9 +5174,25 @@
       '<span class="hs-chip warm">🍚 식비 <b>' + fmtShort(fb.food) + '원</b></span>' +
       '<span class="hs-chip warm">📱 통신·교통·보험 <b>' + fmtShort(fb.living) + '원</b></span>' +
       '<span class="hs-chip warm">🚗 차량 렌트·보험 <b>' + fmtShort(fb.vehicle) + '원</b>' + (fb.vehicleCount ? ' · ' + fb.vehicleCount + '대' : '') + '</span>' +
+      (fb.wear ? '<span class="hs-chip warm">🔧 노후·고장 유지비 <b>' + fmtShort(fb.wear) + '원</b></span>' : '') +
       '<span class="hs-chip warm">🧾 총 고정지출 <b>' + fmtShort(fb.total) + '원</b></span>' +
       (fb.inflPct > 0 ? '<span class="hs-chip warm">📈 물가상승 <b>+' + fb.inflPct + '%</b></span>' : '') +
       (cfBonus ? '<span class="hs-chip">💸 가구 수입 <b>' + fmtSigned(cfBonus) + '</b></span>' : '');
+
+    /* v3.4 집 인테리어(벽지·장판) 노후도 패널 — 돈을 들여 도배·장판 교체, 방치 시 멘탈·주거 점수 하락 */
+    var intRow = function (which, ico, nm, cond) {
+      var cls = cond < 30 ? ' bad' : (cond < 55 ? ' warn' : '');
+      var status = cond < 30 ? '곰팡이·찢어짐 위험' : (cond < 55 ? '노후 시작 · 수리 필요' : (cond < 80 ? '조금 낡음' : '깨끗함'));
+      var cost = interiorRepairCost(state, which);
+      return '<div class="int-row' + cls + '"><span class="int-ico" aria-hidden="true">' + ico + '</span>' +
+        '<div class="int-main"><div class="int-name">' + nm + ' 노후도 <span class="wear-txt">' + cond + '%</span><em>' + status + '</em></div>' +
+        '<div class="int-bar"><i style="width:' + cond + '%"></i></div></div>' +
+        (cond >= 95 ? '<span class="si-owned">깨끗</span>' : '<button type="button" class="btn mini ' + (cond < 55 ? 'primary' : 'ghost') + '" data-repair-interior="' + which + '">' + (which === 'wall' ? '🧱 도배' : '🧶 장판 교체') + ' ' + fmtShort(cost) + '원</button>') + '</div>';
+    };
+    $('houseInterior').innerHTML =
+      '<div class="int-head"><b>🏠 집 인테리어 상태</b><span>낡을수록 멘탈·주거 점수 ↓ · 방치하면 시련 위험 ↑</span></div>' +
+      intRow('wall', '🧱', '벽지', wallC) + intRow('floor', '🧶', '장판', floorC) +
+      '<div class="scene-cap">' + (interiorPenalty(state) ? '⚠️ 인테리어 노후 페널티: 주거 점수 -' + interiorPenalty(state) + '점' : '벽지·장판을 깨끗하게 유지하면 주거 점수와 멘탈이 지켜집니다.') + '</div>';
 
     if (ui.houseView !== 'floorplan') ui.houseView = 'exterior';
     $('houseViewSwitch').innerHTML = [
@@ -4698,7 +5228,8 @@
     });
     $('houseEffects').innerHTML = items.length
       ? items.map(function (o) {
-          return '<div class="eff-row"><span class="er-ico" aria-hidden="true">' + o.it.icon + '</span><span class="er-main"><b>' + escapeHtml(o.it.name) + '</b> <span style="color:#94a3b8;font-weight:700">· ' + escapeHtml(spaceName(h, o.sp)) + '</span> · ' + escapeHtml(effectPlain(o.it.effect)) + '</span><span class="er-eff">+ ' + o.it.score + '점</span></div>';
+          var wd = isWornId(state, o.it.id);
+          return '<div class="eff-row' + (wd ? ' worn' : '') + '"><span class="er-ico" aria-hidden="true">' + o.it.icon + '</span><span class="er-main"><b>' + escapeHtml(o.it.name) + '</b> <span style="color:#94a3b8;font-weight:700">· ' + escapeHtml(spaceName(h, o.sp)) + '</span> · ' + (wd ? '🔧 노후·고장 — 효과 상실, 수리·교체 필요' : escapeHtml(effectPlain(o.it.effect))) + '</span><span class="er-eff">' + (wd ? '0점' : '+ ' + o.it.score + '점') + '</span></div>';
         }).join('')
       : '<div class="eff-empty">아직 배치한 가구가 없어요.<br>아래 <b>도면에서 집꾸미기</b>에서 가구를 사서 직접 배치해 보세요.</div>';
 
@@ -4720,6 +5251,7 @@
     state.netWorth -= it.price;
     state.totalSpent += it.price;
     state.ownedFurn.push(id);
+    state.wear[id] = 0;
     state.purchaseLog.push({ year: turnYear(state.turn), half: turnHalfShort(state.turn), turn: state.turn, kind: 'furn', id: id, name: it.name, icon: it.icon, price: it.price });
     if (!silent) toast('「' + it.name + '」 구매 완료! 배치할 자리를 눌러 주세요.');
     return true;
@@ -4734,17 +5266,17 @@
     var existingPos = -1, i;
     for (i = 0; i < PLACED_CAP[space]; i++) { if (arr[i] === id) existingPos = i; }
     var prevAt = arr[idx];
-    if (prevAt && prevAt !== id) addEffect(state, FURN_MAP[prevAt].effect, -1);
+    if (prevAt && prevAt !== id && !isWornId(state, prevAt)) addEffect(state, FURN_MAP[prevAt].effect, -1);
     if (existingPos >= 0 && existingPos !== idx) arr[existingPos] = null;
     arr[idx] = id;
-    if (existingPos < 0) addEffect(state, it.effect, 1);
+    if (existingPos < 0 && !isWornId(state, it.id)) addEffect(state, it.effect, 1);
     return true;
   }
 
   function unplaceSlot(space, idx) {
     var arr = state && state.placed[space];
     if (!arr || !arr[idx]) return false;
-    addEffect(state, FURN_MAP[arr[idx]].effect, -1);
+    if (!isWornId(state, arr[idx])) addEffect(state, FURN_MAP[arr[idx]].effect, -1);
     arr[idx] = null;
     return true;
   }
@@ -4779,10 +5311,13 @@
     $('decorOwnedTray').innerHTML = owned.length
       ? owned.map(function (it) {
           var si = placedSlotOf(it.id);
-          return '<button type="button" class="tray-item' + (si ? ' placed' : '') + (ui.placing === it.id ? ' active' : '') + '" data-tray-item="' + it.id + '" aria-label="' + escapeHtml(it.name + (si ? ' · 자리 ' + (si.idx + 1) + '에 배치됨, 눌러서 옮기기' : ' · 눌러서 배치')) + '">' +
+          var wr = isWornId(state, it.id);
+          var stCls = 'ti-status' + (wr ? ' worn' : (si ? '' : ' off'));
+          var stTxt = wr ? '🔧 노후' : (si ? '자리 ' + (si.idx + 1) : '미배치');
+          return '<button type="button" class="tray-item' + (si ? ' placed' : '') + (wr ? ' worn' : '') + (ui.placing === it.id ? ' active' : '') + '" data-tray-item="' + it.id + '" aria-label="' + escapeHtml(it.name + (wr ? ' · 노후·고장, 수리 필요' : '') + (si ? ' · 자리 ' + (si.idx + 1) + '에 배치됨, 눌러서 옮기기' : ' · 눌러서 배치')) + '">' +
             '<span class="ti-ico" aria-hidden="true">' + it.icon + '</span>' +
             '<span class="ti-name">' + escapeHtml(it.short || it.name) + '</span>' +
-            '<span class="ti-status' + (si ? '' : ' off') + '">' + (si ? '자리 ' + (si.idx + 1) : '미배치') + '</span>' +
+            '<span class="' + stCls + '">' + stTxt + '</span>' +
           '</button>';
         }).join('')
       : '<div class="tray-empty">아직 이 공간에 가구가 없어요.<br>아래 상점에서 첫 가구를 장만해 보세요.</div>';
@@ -4790,15 +5325,22 @@
     $('decorShop').innerHTML = FURNITURE.filter(function (it) { return it.space === ui.decorSpace; }).map(function (it) {
       var ownedIt = state.ownedFurn.indexOf(it.id) >= 0;
       var afford = state.netWorth >= it.price;
-      return '<div class="shop-item' + (ownedIt ? ' owned' : '') + '" data-shop-item="' + it.id + '">' +
+      var wornF = ownedIt && isWornId(state, it.id);
+      var ageF = wearAgeOf(state, it.id), lifeF = furnLife(it);
+      var wearChip = ownedIt
+        ? '<span class="eff-chip ' + (wornF ? 'worn' : 'wear') + '">' + (wornF ? '🔧 노후·고장 (효과 상실)' : '🛠 내구도 ' + ageF + '/' + lifeF + '턴') + '</span>'
+        : '<span class="eff-chip wear">🛠 수명 ' + lifeF + '턴</span>';
+      return '<div class="shop-item' + (ownedIt ? ' owned' : '') + (wornF ? ' worn' : '') + '" data-shop-item="' + it.id + '">' +
         '<span class="si-ico" aria-hidden="true">' + it.icon + '</span>' +
         '<div class="si-main">' +
           '<div class="si-name">' + escapeHtml(it.name) + '</div>' +
           '<div class="si-desc">' + escapeHtml(it.desc) + '</div>' +
-          '<div class="si-chips">' + effectChipsHtml(it.effect) + '<span class="eff-chip alt">인테리어 +' + it.score + '점</span></div>' +
+          '<div class="si-chips">' + effectChipsHtml(it.effect) + '<span class="eff-chip alt">인테리어 +' + it.score + '점</span>' + wearChip + '</div>' +
         '</div>' +
         '<div class="si-buy">' + (ownedIt
-          ? '<span class="si-owned">보유 중</span>'
+          ? (wornF
+              ? '<span class="si-owned off">🔧 노후</span><button type="button" class="btn mini repair" data-repair-furn="' + it.id + '">🔧 수리·교체 ' + fmtShort(furnRepairCost(it)) + '원</button>'
+              : '<span class="si-owned">보유 중</span>')
           : '<span class="si-price">' + fmtWon(it.price) + '</span><button type="button" class="btn mini primary" data-buy-furn="' + it.id + '"' + (afford ? '' : ' disabled') + '>' + (afford ? '구매' : '자산 부족') + '</button>') +
         '</div></div>';
     }).join('');
@@ -4865,6 +5407,7 @@
     state.netWorth -= it.price;
     state.totalSpent += it.price;
     state.ownedItems.push(id);
+    state.wear[id] = 0;
     addEffect(state, it.effect, 1);
     state.purchaseLog.push({ year: turnYear(state.turn), half: turnHalfShort(state.turn), turn: state.turn, kind: 'item', id: id, name: it.name, icon: it.icon, price: it.price });
     toast('「' + it.name + '」 구매·장착 완료!');
@@ -4900,6 +5443,9 @@
     state.netWorth -= it.price;
     state.totalSpent += it.price;
     state.ownedItems.push(id);
+    state.wear[id] = 0;
+    state.vehMaintAge = state.vehMaintAge || {};
+    state.vehMaintAge[id] = 0;
     addEffect(state, it.effect, 1);
     state.purchaseLog.push({ year: turnYear(state.turn), half: turnHalfShort(state.turn), turn: state.turn, kind: 'vehicle', id: id, name: (it.kind === 'lease' ? '렌트 계약: ' : '차량 구매: ') + it.name, icon: it.icon, price: it.price });
     toast('「' + it.name + '」 ' + (it.kind === 'lease' ? '렌트 계약 완료' : '구매 완료') + '! 매달 ' + fmtFee(vehicleMonthlyOf(it)) + '원이 차량 렌트·보험비로 잡힙니다.');
@@ -4911,9 +5457,13 @@
     if (!it || !state) return false;
     var idx = state.ownedItems.indexOf(id);
     if (idx < 0) return false;
+    var wasWorn = isWornId(state, id);
     var refund = Math.round(it.price * (it.resale || 0) / 10000) * 10000;
+    if (wasWorn) refund = Math.round(refund * 0.55 / 10000) * 10000; /* 노후 차량은 처분가 하락 */
     state.ownedItems.splice(idx, 1);
-    addEffect(state, it.effect, -1);
+    if (!wasWorn) addEffect(state, it.effect, -1);
+    if (state.wear) delete state.wear[id];
+    if (state.vehMaintAge) delete state.vehMaintAge[id];
     state.netWorth += refund;
     state.purchaseLog.push({ year: turnYear(state.turn), half: turnHalfShort(state.turn), turn: state.turn, kind: 'vehicle', id: id, name: (it.kind === 'lease' ? '렌트 해지: ' : '차량 매각: ') + it.name, icon: it.icon, price: -refund });
     toast('「' + it.name + '」 ' + (it.kind === 'lease' ? '렌트 해지' : '매각') + ' 완료 — ' + fmtShort(refund) + '원 회수, 월 고정지출 ' + fmtFee(vehicleMonthlyOf(it)) + '원 해제');
@@ -4921,6 +5471,10 @@
     return true;
   }
 
+  function wearBarHtml(age, life, worn, warn) {
+    var pct = Math.max(4, Math.round(Math.min(1, age / Math.max(1, life)) * 100));
+    return '<span class="wear-bar' + (worn ? ' worn' : (warn ? ' warn' : '')) + '"><i style="width:' + pct + '%"></i></span>';
+  }
   function renderItems() {
     if (!state) return;
     var ownedAll = state.ownedItems.map(function (id) { return PERSONAL_MAP[id]; }).filter(Boolean);
@@ -4929,27 +5483,48 @@
     var vc = vehicleCostOf(state);
     var tot = { knowledge: 0, mental: 0, luck: 0, cashflow: 0 };
     ownedAll.forEach(function (it) {
+      if (isWornId(state, it.id)) return; /* 노후·고장 품목은 효과가 사라진 상태 */
       tot.knowledge += it.effect.knowledge || 0; tot.mental += it.effect.mental || 0;
       tot.luck += it.effect.luck || 0; tot.cashflow += it.effect.cashflow || 0;
     });
+    var wp = wearPenaltyOf(state);
+    var wornPersonal = owned.filter(function (it) { return isWornId(state, it.id); }).length;
+    var wornVeh = ownedVeh.filter(function (it) { return isWornId(state, it.id); }).length;
+    var wornFurn = (state.ownedFurn || []).filter(function (id) { return isWornId(state, id); }).length;
+    var wornTotal = wornPersonal + wornVeh + wornFurn;
     $('itemsSummary').innerHTML =
       '장착 중 <b>' + owned.length + '개</b>' + (vc.count ? ' · 🚗 차량 <b>' + vc.count + '대</b> (월 렌트·보험 <b>' + fmtShort(vc.total) + '원</b>)' : '') + ' · 보유 용품 합계: ' +
       '<b>금융지식 +' + tot.knowledge + '</b> · <b>멘탈 +' + tot.mental + '</b> · <b>운 +' + tot.luck + '</b> · <b>월 수입/고정지출 ' + fmtMan(tot.cashflow) + '</b>' +
-      '<div class="is-chips"><span class="eff-chip alt">👔 정장·💻 노트북·📱 태블릿 → 연봉 협상·이직·승진 확률 보정</span><span class="eff-chip alt">💻 노트북 → AI 부업 보너스 · 1인 창업 지식 조건 완화</span><span class="eff-chip alt">🚗 차량 → 매달 렌트·보험·유지비가 HUD 고정지출에 별도 반영</span></div>';
+      (wornTotal
+        ? '<div class="wear-row"><span class="eff-chip worn">🔧 노후·고장 ' + wornTotal + '개 (효과 상실)</span><span class="eff-chip wear">월 유지·수리비 ' + fmtShort(wp.total) + '원</span></div>'
+        : '') +
+      '<div class="is-chips"><span class="eff-chip alt">👔 정장·💻 노트북·📱 태블릿 → 연봉 협상·이직·승진 확률 보정</span><span class="eff-chip alt">💻 노트북 → AI 부업 보너스 · 1인 창업 지식 조건 완화</span><span class="eff-chip alt">🚗 차량 → 매달 렌트·보험·유지비가 HUD 고정지출에 별도 반영</span><span class="eff-chip wear">🔧 가구·용품·차량은 턴이 지나면 노후화 — 수리·교체로 복구</span></div>';
 
     /* ---- 내 차고 ---- */
-    $('vehiclesOwnedMeta').textContent = vc.count ? '· ' + vc.count + '대 보유 · 월 차량비 ' + fmtWon(vc.total) : '· 아직 차량 없음';
+    $('vehiclesOwnedMeta').textContent = vc.count ? '· ' + vc.count + '대 보유 · 월 차량비 ' + fmtWon(vc.total) + (wornVeh ? ' · 🔧 노후 ' + wornVeh + '대' : '') : '· 아직 차량 없음';
     $('vehiclesOwned').innerHTML = ownedVeh.length
       ? ownedVeh.map(function (it) {
           var v = it.vehicle;
-          return '<div class="shop-item owned" data-owned-vehicle="' + it.id + '">' +
+          var vw = VEHICLE_WEAR[it.id] || {};
+          var age = wearAgeOf(state, it.id), life = vw.life || 6;
+          var wornV = isWornId(state, it.id);
+          var repairCost = Math.round((vw.severeCost || 0) * inflationFactor(state) / 10000) * 10000;
+          var wearNote = wornV
+            ? '⚠️ 노후·고장 — ' + (vw.severeTitle || '정비 필요') + ' (효과 상실)'
+            : '내구도 ' + age + '/' + life + '턴' + (vw.maintEvery ? ' · ' + vw.maintEvery + '턴마다 소모품 정비 ' + fmtFee(vw.maintCost) : '');
+          return '<div class="shop-item owned' + (wornV ? ' worn' : '') + '" data-owned-vehicle="' + it.id + '">' +
             '<span class="si-ico" aria-hidden="true">' + it.icon + '</span>' +
             '<div class="si-main"><div class="si-name">' + escapeHtml(it.name) + '<span class="veh-badge ' + (it.kind === 'lease' ? 'lease' : 'buy') + '">' + (it.kind === 'lease' ? '장기렌트' : '일시불 구매') + '</span></div>' +
               vehicleFeeChipsHtml(it) +
-              '<div class="si-chips">' + effectChipsHtml(it.effect) + (it.chance ? '<span class="eff-chip alt">협상·이직 +' + Math.round(it.chance.nego * 100) + '%p</span>' : '') + '</div>' +
+              '<div class="wear-row">' + wearBarHtml(age, life, wornV, age >= life - 1) + '<span class="wear-txt' + (wornV ? ' worn' : '') + '">' + escapeHtml(wearNote) + '</span></div>' +
+              '<div class="si-chips">' + (wornV ? '<span class="eff-chip worn">🔧 차량 노후 (보너스 상실)</span>' : '') + effectChipsHtml(it.effect) + (it.chance ? '<span class="eff-chip alt">협상·이직 +' + Math.round(it.chance.nego * 100) + '%p</span>' : '') + '</div>' +
               '<div class="si-perk">💡 ' + escapeHtml(it.perk) + '</div></div>' +
-            '<div class="si-buy"><span class="veh-own-flag' + (it.kind === 'lease' ? ' lease' : '') + '">' + (it.kind === 'lease' ? '렌트 중' : '보유 중') + '</span>' +
-              '<button type="button" class="btn mini sell" data-sell-vehicle="' + it.id + '">' + (it.kind === 'lease' ? '렌트 해지' : '매각') + '</button></div></div>';
+            '<div class="si-buy"><span class="veh-own-flag' + (it.kind === 'lease' ? ' lease' : '') + '">' + (wornV ? '🔧 정비 필요' : (it.kind === 'lease' ? '렌트 중' : '보유 중')) + '</span>' +
+              (wornV
+                ? '<button type="button" class="btn mini repair" data-repair-vehicle="' + it.id + '">🔧 ' + escapeHtml(vw.repairLabel || '큰 수리') + ' ' + fmtShort(repairCost) + '원</button>' +
+                  '<button type="button" class="btn mini ghost2" data-dispose-vehicle="' + it.id + '">♻️ ' + escapeHtml(vw.disposeLabel || '폐차') + ' 후 교체</button>'
+                : '<button type="button" class="btn mini sell" data-sell-vehicle="' + it.id + '">' + (it.kind === 'lease' ? '렌트 해지' : '매각') + '</button>') +
+            '</div></div>';
         }).join('')
       : '<div class="tray-empty">아직 보유·계약 중인 차량이 없어요.<br>1턴부터 아래에서 중고차·국산 신차 렌트·수입 명품차 장기렌트를 계약할 수 있어요.</div>';
 
@@ -4957,17 +5532,22 @@
       var has = state.ownedItems.indexOf(it.id) >= 0;
       var afford = state.netWorth >= it.price;
       var verb = it.kind === 'lease' ? '렌트 계약' : '구매';
-      return '<div class="shop-item' + (has ? ' owned' : '') + '" data-vehicle-item="' + it.id + '">' +
+      var vw = VEHICLE_WEAR[it.id] || {};
+      var wornS = has && isWornId(state, it.id);
+      return '<div class="shop-item' + (has ? ' owned' : '') + (wornS ? ' worn' : '') + '" data-vehicle-item="' + it.id + '">' +
         '<span class="si-ico" aria-hidden="true">' + it.icon + '</span>' +
         '<div class="si-main">' +
           '<div class="si-name">' + escapeHtml(it.name) + '<span class="veh-badge ' + (it.kind === 'lease' ? 'lease' : 'buy') + '">' + (it.kind === 'lease' ? '장기렌트' : '일시불 구매') + '</span></div>' +
           '<div class="si-desc">' + escapeHtml(it.desc) + '</div>' +
           vehicleFeeChipsHtml(it) +
-          '<div class="si-chips">' + effectChipsHtml(it.effect) + (it.chance ? '<span class="eff-chip alt">협상·이직 +' + Math.round(it.chance.nego * 100) + '%p</span>' : '') + '</div>' +
+          '<div class="si-chips">' + effectChipsHtml(it.effect) + (it.chance ? '<span class="eff-chip alt">협상·이직 +' + Math.round(it.chance.nego * 100) + '%p</span>' : '') +
+            '<span class="eff-chip wear">🛠 수명 ' + (vw.life || 6) + '턴 · ' + (vw.maintEvery || 3) + '턴마다 정비 ' + fmtFee(vw.maintCost || 0) + ' · 큰 고장 수리 ' + fmtFee(vw.severeCost || 0) + '</span></div>' +
           '<div class="si-perk">💡 ' + escapeHtml(it.perk) + '</div>' +
         '</div>' +
         '<div class="si-buy">' + (has
-          ? '<span class="si-owned">' + (it.kind === 'lease' ? '렌트 중' : '보유 중') + '</span>'
+          ? (wornS
+              ? '<span class="si-owned off">🔧 노후</span><button type="button" class="btn mini repair" data-repair-vehicle="' + it.id + '">🔧 ' + escapeHtml(vw.repairLabel || '큰 수리') + ' ' + fmtShort(Math.round((vw.severeCost || 0) * inflationFactor(state) / 10000) * 10000) + '원</button>'
+              : '<span class="si-owned">' + (it.kind === 'lease' ? '렌트 중' : '보유 중') + '</span>')
           : '<span class="si-price">' + (it.kind === 'lease' ? '보증금 ' : '') + fmtWon(it.price) + '</span><button type="button" class="btn mini primary" data-buy-vehicle="' + it.id + '"' + (afford ? '' : ' disabled') + '>' + (afford ? verb : '자산 부족') + '</button>') +
         '</div></div>';
     }).join('');
@@ -4975,27 +5555,37 @@
     /* ---- 개인용품 ---- */
     $('itemsOwned').innerHTML = owned.length
       ? owned.map(function (it) {
-          return '<div class="shop-item owned"><span class="si-ico" aria-hidden="true">' + it.icon + '</span>' +
+          var age = wearAgeOf(state, it.id), life = personalLife(it);
+          var wornP = isWornId(state, it.id);
+          return '<div class="shop-item owned' + (wornP ? ' worn' : '') + '" data-personal-owned="' + it.id + '"><span class="si-ico" aria-hidden="true">' + it.icon + '</span>' +
             '<div class="si-main"><div class="si-name">' + escapeHtml(it.name) + '</div>' +
-            '<div class="si-chips">' + effectChipsHtml(it.effect) + (it.chance ? '<span class="eff-chip alt">협상·이직 +' + Math.round(it.chance.nego * 100) + '%p</span>' : '') + '</div>' +
+            '<div class="wear-row">' + wearBarHtml(age, life, wornP, age >= life - 1) + '<span class="wear-txt' + (wornP ? ' worn' : '') + '">' + (wornP ? '⚠️ 노후·고장 — 효과 상실, 수리·교체 필요 (월 유지비 ' + fmtWon(personalWornFee(it)) + ')' : '내구도 ' + age + '/' + life + '턴') + '</span></div>' +
+            '<div class="si-chips">' + (wornP ? '<span class="eff-chip worn">🔧 노후·고장 (효과 상실)</span>' : '') + effectChipsHtml(it.effect) + (it.chance ? '<span class="eff-chip alt">협상·이직 +' + Math.round(it.chance.nego * 100) + '%p</span>' : '') + '</div>' +
             (it.perk ? '<div class="si-perk">💡 ' + escapeHtml(it.perk) + '</div>' : '') + '</div>' +
-            '<div class="si-buy"><span class="si-owned">장착 중</span></div></div>';
+            '<div class="si-buy">' + (wornP
+              ? '<span class="si-owned off">🔧 노후</span><button type="button" class="btn mini repair" data-repair-item="' + it.id + '">🔧 수리·교체 ' + fmtShort(personalRepairCost(it)) + '원</button>'
+              : '<span class="si-owned">장착 중</span>') + '</div></div>';
         }).join('')
       : '<div class="tray-empty">아직 보유한 개인용품이 없어요.<br>아래 상점에서 첫 용품을 장만해 보세요.</div>';
 
     $('itemsShop').innerHTML = PERSONAL.map(function (it) {
       var has = state.ownedItems.indexOf(it.id) >= 0;
       var afford = state.netWorth >= it.price;
-      return '<div class="shop-item' + (has ? ' owned' : '') + '" data-personal-item="' + it.id + '">' +
+      var wornS = has && isWornId(state, it.id);
+      var lifeS = personalLife(it);
+      return '<div class="shop-item' + (has ? ' owned' : '') + (wornS ? ' worn' : '') + '" data-personal-item="' + it.id + '">' +
         '<span class="si-ico" aria-hidden="true">' + it.icon + '</span>' +
         '<div class="si-main">' +
           '<div class="si-name">' + escapeHtml(it.name) + '</div>' +
           '<div class="si-desc">' + escapeHtml(it.desc) + '</div>' +
-          '<div class="si-chips">' + effectChipsHtml(it.effect) + (it.chance ? '<span class="eff-chip alt">협상·이직 +' + Math.round(it.chance.nego * 100) + '%p</span>' : '') + '</div>' +
+          '<div class="si-chips">' + effectChipsHtml(it.effect) + (it.chance ? '<span class="eff-chip alt">협상·이직 +' + Math.round(it.chance.nego * 100) + '%p</span>' : '') +
+            '<span class="eff-chip ' + (wornS ? 'worn' : 'wear') + '">' + (wornS ? '🔧 노후·고장 (효과 상실)' : (has ? '🛠 내구도 ' + wearAgeOf(state, it.id) + '/' + lifeS + '턴' : '🛠 수명 ' + lifeS + '턴')) + '</span></div>' +
           (it.perk ? '<div class="si-perk">💡 ' + escapeHtml(it.perk) + '</div>' : '') +
         '</div>' +
         '<div class="si-buy">' + (has
-          ? '<span class="si-owned">장착 중</span>'
+          ? (wornS
+              ? '<span class="si-owned off">🔧 노후</span><button type="button" class="btn mini repair" data-repair-item="' + it.id + '">🔧 수리·교체 ' + fmtShort(personalRepairCost(it)) + '원</button>'
+              : '<span class="si-owned">장착 중</span>')
           : '<span class="si-price">' + fmtWon(it.price) + '</span><button type="button" class="btn mini primary" data-buy-item="' + it.id + '"' + (afford ? '' : ' disabled') + '>' + (afford ? '구매' : '자산 부족') + '</button>') +
         '</div></div>';
     }).join('');
@@ -5050,6 +5640,12 @@
         if (trials.length) {
           html += trials.map(function (tr) {
             return '<div class="yrow trial"><span class="yhalf h2">시련</span><span class="yrow-txt">' + tr.icon + ' ' + escapeHtml(tr.summary) + '</span></div>';
+          }).join('');
+        }
+        var wears = (state.wearLog || []).filter(function (p) { return p.year === year; });
+        if (wears.length) {
+          html += wears.map(function (wr) {
+            return '<div class="yrow trial wear"><span class="yhalf h2">🔧</span><span class="yrow-txt">' + wr.icon + ' ' + escapeHtml(wr.summary) + '</span></div>';
           }).join('');
         }
         if (buys.length || careers.length) {
@@ -5226,7 +5822,7 @@
     $('finalMental').textContent = s.mental;
     $('finalLuck').textContent = s.luck;
     var pers = persOf(s);
-    $('finalHomeSummary').innerHTML = '🏠 최종 거주: <b>' + escapeHtml(housingCfg(s.housing).emoji + ' ' + s.housing) + '</b> · 💼 직업: <b>' + escapeHtml(j.emoji + ' ' + j.name + ' Lv.' + s.jobLevel) + '</b> · 🎭 성격: <b>' + escapeHtml(pers.emoji + ' ' + pers.name) + '</b><br>🧾 월 고정지출 <b>' + escapeHtml(fmtShort(s.fixedTotal) + '원') + '</b> (' + escapeHtml(fixedEmShort(s)) + ')<br>🛋️ 인테리어 <b>' + decorScore() + '점</b> (배치 가구 ' + placedCount() + '개 · 개인용품 ' + s.ownedItems.filter(function (id) { return !isVehicleId(id); }).length + '개 · 🚗 차량 ' + vehicleCostOf(s).count + '대) · 🛍️ 쇼핑 지출 ' + fmtWon(s.totalSpent);
+    $('finalHomeSummary').innerHTML = '🏠 최종 거주: <b>' + escapeHtml(housingCfg(s.housing).emoji + ' ' + s.housing) + '</b> · 💼 직업: <b>' + escapeHtml(j.emoji + ' ' + j.name + ' Lv.' + s.jobLevel) + '</b> · 🎭 성격: <b>' + escapeHtml(pers.emoji + ' ' + pers.name) + '</b><br>🧾 월 고정지출 <b>' + escapeHtml(fmtShort(s.fixedTotal) + '원') + '</b> (' + escapeHtml(fixedEmShort(s)) + ')<br>🛋️ 인테리어 <b>' + decorScore() + '점</b> (배치 가구 ' + placedCount() + '개 · 개인용품 ' + s.ownedItems.filter(function (id) { return !isVehicleId(id); }).length + '개 · 🚗 차량 ' + vehicleCostOf(s).count + '대 · 🧱 벽지 ' + ((s.interior && s.interior.wall != null) ? s.interior.wall : 100) + '% · 🧶 장판 ' + ((s.interior && s.interior.floor != null) ? s.interior.floor : 100) + '%) · 🔧 노후·정비 지출 ' + fmtShort(s.wearSpend || 0) + '원 · 🛍️ 쇼핑 지출 ' + fmtWon(s.totalSpent);
 
     renderChart(e.accent);
 
@@ -5248,6 +5844,8 @@
       '<div class="sum-item"><span>🛋️ 인테리어 점수</span><b>' + decorScore() + '점 · 가구 ' + placedCount() + '개</b></div>' +
       '<div class="sum-item"><span>🛍️ 쇼핑 지출 (가구·용품·차량)</span><b>' + escapeHtml(fmtWon(s.totalSpent)) + '</b></div>' +
       '<div class="sum-item"><span>⚡ 돌발 시련</span><b>' + (s.trialCount || 0) + '회</b></div>' +
+      '<div class="sum-item"><span>🔧 노후·정비 지출</span><b>' + escapeHtml(fmtShort(s.wearSpend || 0) + '원') + '</b></div>' +
+      '<div class="sum-item"><span>🧱 인테리어(벽지·장판)</span><b>벽지 ' + ((s.interior && s.interior.wall != null) ? s.interior.wall : 100) + '% · 장판 ' + ((s.interior && s.interior.floor != null) ? s.interior.floor : 100) + '%</b></div>' +
       '<div class="sum-item"><span>💥 해고·권고사직</span><b>' + (s.firedCount || 0) + '회</b></div>' +
       '<div class="sum-item"><span>선택 성향</span><b>' + escapeHtml(tend.label) + '</b></div>' +
       '<div class="sum-item" style="grid-column:1/-1"><span>가장 많이 고른 선택</span><b>' + escapeHtml(tend.summary) + '</b></div>';
@@ -5290,6 +5888,7 @@
       '🏠 주거: ' + s.housing + ' · 인테리어 ' + decorScore() + '점 (가구 ' + placedCount() + '개 · 개인용품 ' + s.ownedItems.filter(function (id) { return !isVehicleId(id); }).length + '개' + (vehicleCostOf(s).count ? ' · 차량 ' + vehicleCostOf(s).count + '대' : '') + ')',
       (vehicleCostOf(s).count ? '🚗 차량: ' + vehicleCostOf(s).items.map(function (it) { return it.name; }).join(', ') + ' (월 렌트·보험·유지 ' + fmtShort(vehicleCostOf(s).total) + '원)' : null),
       '📊 금융지식 ' + s.knowledge + ' · 멘탈 ' + s.mental + ' · 운 ' + s.luck,
+      '🧱 인테리어: 벽지 ' + ((s.interior && s.interior.wall != null) ? s.interior.wall : 100) + '% · 장판 ' + ((s.interior && s.interior.floor != null) ? s.interior.floor : 100) + '% · 🔧 노후·정비 지출 ' + fmtShort(s.wearSpend || 0) + '원',
       '⚡ 돌발 시련 ' + (s.trialCount || 0) + '회 · 💥 해고·권고사직 ' + (s.firedCount || 0) + '회',
       '',
       '내 핵심 선택 3줄:',
@@ -5721,12 +6320,27 @@
       toast('「' + FURN_MAP[id].name + '」' + (placedSlotOf(id) ? '을(를) 옮길' : '을(를) 놓을') + ' 자리를 누르세요.');
       refreshAll();
     });
-    /* decor: shop buy */
+    /* decor: shop buy / worn furniture repair */
     $('decorShop').addEventListener('click', function (ev) {
+      if (!state) return;
+      var rb = ev.target.closest ? ev.target.closest('[data-repair-furn]') : null;
+      if (rb) { repairFurniture(rb.getAttribute('data-repair-furn')); return; }
       var b = ev.target.closest ? ev.target.closest('[data-buy-furn]') : null;
-      if (!b || b.disabled || !state) return;
+      if (!b || b.disabled) return;
       var id = b.getAttribute('data-buy-furn');
       if (buyFurniture(id)) { ui.placing = id; refreshAll(); }
+    });
+    /* house: interior (wallpaper / flooring) repair */
+    $('houseInterior').addEventListener('click', function (ev) {
+      var rb = ev.target.closest ? ev.target.closest('[data-repair-interior]') : null;
+      if (!rb || !state) return;
+      repairInterior(rb.getAttribute('data-repair-interior'));
+    });
+    /* trial modal actions (vehicle repair / dispose) */
+    $('trialActions').addEventListener('click', function (ev) {
+      var b = ev.target.closest ? ev.target.closest('[data-trial-action]') : null;
+      if (!b || !state) return;
+      handleTrialAction(b.getAttribute('data-trial-action'));
     });
     /* slot modal actions */
     $('slotModalBody').addEventListener('click', function (ev) {
@@ -5764,21 +6378,34 @@
         return;
       }
     });
-    /* items: buy */
-    $('itemsShop').addEventListener('click', function (ev) {
+    /* items: buy / worn item repair */
+    var onItemRepair = function (ev) {
+      if (!state) return;
+      var rb = ev.target.closest ? ev.target.closest('[data-repair-item]') : null;
+      if (rb) { repairPersonalItem(rb.getAttribute('data-repair-item')); return; }
       var b = ev.target.closest ? ev.target.closest('[data-buy-item]') : null;
-      if (!b || b.disabled || !state) return;
+      if (!b || b.disabled) return;
       buyPersonalItem(b.getAttribute('data-buy-item'));
-    });
-    /* vehicles: buy / lease / sell / cancel */
+    };
+    $('itemsShop').addEventListener('click', onItemRepair);
+    $('itemsOwned').addEventListener('click', onItemRepair);
+    /* vehicles: buy / lease / repair / dispose / sell */
     $('vehiclesShop').addEventListener('click', function (ev) {
+      if (!state) return;
+      var rb2 = ev.target.closest ? ev.target.closest('[data-repair-vehicle]') : null;
+      if (rb2) { repairVehicle(rb2.getAttribute('data-repair-vehicle')); return; }
       var b = ev.target.closest ? ev.target.closest('[data-buy-vehicle]') : null;
-      if (!b || b.disabled || !state) return;
+      if (!b || b.disabled) return;
       buyVehicle(b.getAttribute('data-buy-vehicle'));
     });
     $('vehiclesOwned').addEventListener('click', function (ev) {
+      if (!state) return;
+      var rb = ev.target.closest ? ev.target.closest('[data-repair-vehicle]') : null;
+      if (rb) { repairVehicle(rb.getAttribute('data-repair-vehicle')); return; }
+      var db = ev.target.closest ? ev.target.closest('[data-dispose-vehicle]') : null;
+      if (db) { disposeVehicle(db.getAttribute('data-dispose-vehicle')); return; }
       var b = ev.target.closest ? ev.target.closest('[data-sell-vehicle]') : null;
-      if (!b || !state) return;
+      if (!b) return;
       sellVehicle(b.getAttribute('data-sell-vehicle'));
     });
     rollTrait(false);
@@ -5935,12 +6562,14 @@
       salary: Math.round(s.salary), fixedTotal: Math.round(s.fixedTotal), sideIncome: Math.round(s.sideIncome),
       knowledge: s.knowledge, mental: s.mental, luck: s.luck, pers: s.pers,
       trialCount: s.trialCount || 0, trialTypes: (s.trialLog || []).map(function (x) { return x.type; }),
-      firedCount: s.firedCount || 0
+      firedCount: s.firedCount || 0, wearSpend: Math.round(s.wearSpend || 0),
+      interiorWall: (s.interior && s.interior.wall != null) ? s.interior.wall : 100,
+      interiorFloor: (s.interior && s.interior.floor != null) ? s.interior.floor : 100
     };
   }
   function simBatch(n, opts) {
     var res = { n: n, policy: (opts && opts.policy) || 'random', endings: {}, neg: 0, penthouse: 0, nws: [], samples: [],
-      trials: {}, trialRuns: 0, totalTrials: 0, firedRuns: 0, firedJobs: {} };
+      trials: {}, trialRuns: 0, totalTrials: 0, firedRuns: 0, firedJobs: {}, totalWearSpend: 0 };
     for (var i = 0; i < n; i++) {
       var r = simRun(opts);
       res.endings[r.endingId] = (res.endings[r.endingId] || 0) + 1;
@@ -5950,9 +6579,11 @@
       if (res.samples.length < 3) res.samples.push(r);
       if (r.trialCount > 0) res.trialRuns++;
       res.totalTrials += r.trialCount || 0;
+      res.totalWearSpend += r.wearSpend || 0;
       (r.trialTypes || []).forEach(function (tp) { res.trials[tp] = (res.trials[tp] || 0) + 1; });
       if (r.firedCount > 0) { res.firedRuns++; res.firedJobs[r.jobId] = (res.firedJobs[r.jobId] || 0) + 1; }
     }
+    res.avgWearSpend = Math.round(res.totalWearSpend / n);
     res.nws.sort(function (a, b) { return a - b; });
     res.minNW = res.nws[0];
     res.maxNW = res.nws[res.nws.length - 1];
@@ -6129,9 +6760,9 @@
     tryFire: tryFire,
     healthGearCount: healthGearCount,
     inflationFactor: inflationFactor,
-    debugTrial: function (type) {
+    debugTrial: function (type, opts) {
       if (!state) return null;
-      var out = applyTrial(state, type);
+      var out = applyTrial(state, type, opts);
       if (out) {
         pending = pending || { trial: null };
         pending.trial = out; pending.trialShown = true;
@@ -6149,7 +6780,31 @@
     },
     closeTrialModal: closeTrialModal,
     optPickIndex: optPickIndex,
-    jobSalary: jobSalary
+    jobSalary: jobSalary,
+    isWornId: isWornId,
+    wearAgeOf: wearAgeOf,
+    wearLifeOf: wearLifeOf,
+    wearPenaltyOf: wearPenaltyOf,
+    interiorPenalty: interiorPenalty,
+    interiorRepairCost: interiorRepairCost,
+    repairInterior: repairInterior,
+    repairFurniture: repairFurniture,
+    repairPersonalItem: repairPersonalItem,
+    repairVehicle: repairVehicle,
+    disposeVehicle: disposeVehicle,
+    tickWear: tickWear,
+    furnLife: furnLife,
+    furnRepairCost: furnRepairCost,
+    personalLife: personalLife,
+    personalRepairCost: personalRepairCost,
+    personalWornFee: personalWornFee,
+    handleTrialAction: handleTrialAction,
+    JOB_TRIALS: JOB_TRIALS,
+    VEHICLE_WEAR: VEHICLE_WEAR,
+    PERSONAL_WEAR: PERSONAL_WEAR,
+    FURN_LIFE: FURN_LIFE,
+    INT_COSTS: INT_COSTS,
+    TRIAL_MAX_RANDOM: TRIAL_MAX_RANDOM
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
