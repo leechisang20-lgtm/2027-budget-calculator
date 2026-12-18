@@ -2205,7 +2205,7 @@
     var living = Math.max(0, infRound(LIVING_BASE * inf) - (cuts.comm || 0));
     var extra = Math.max(0, s.fixedExtra || 0);
     var total = rent + maint + food + living + extra;
-    return { rent: rent, maint: maint, food: food, living: living, extra: extra, total: total, cuts: cuts, housing: s.housing, rentLabel: h.rentLabel || '월세', infl: inf, inflPct: Math.round((inf - 1) * 100) };
+    return { rent: rent, maint: maint, food: food, living: living, extra: extra, total: total, cuts: cuts, housing: s.housing, rentLabel: h.rentLabel || '월세', infl: inf, inflPct: Number(((inf - 1) * 100).toFixed(1)) };
   }
   function recalc(s) {
     if (!s) return 0;
@@ -4373,6 +4373,7 @@
     pending = null;
     if (wasLast) { finishGame(); return; }
     state.turn += 1;
+    recalc(state);
     state.jobTenure = (state.jobTenure || 0) + 1;
     state.careerTurn = -1;
     ui.tab = 'play';
