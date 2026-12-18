@@ -1,0 +1,1781 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>월세방에서 10억까지 : 2027 재테크 커리어 시뮬레이터</title>
+<meta name="description" content="2027년 월세방에서 시작해 10억까지! 매년 3개의 선택지 중 하나를 고르며 10년간 재테크 커리어를 키우는 무료 웹 시뮬레이터. 엔딩 8종 수집과 결과 카드 공유까지.">
+<meta name="theme-color" content="#0f766e">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://leechisang20-lgtm.github.io/2027-budget-calculator/game/">
+<meta property="og:title" content="월세방에서 10억까지 : 2027 재테크 커리어 시뮬레이터">
+<meta property="og:description" content="10년, 10번의 선택. 당신의 통장은 어디까지 갈까? 지금 무료로 플레이하고 결과 카드를 공유해 보세요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://leechisang20-lgtm.github.io/2027-budget-calculator/game/">
+<meta property="og:site_name" content="2027 재테크 커리어 시뮬레이터">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://leechisang20-lgtm.github.io/2027-budget-calculator/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="월세방에서 10억까지 : 2027 재테크 커리어 시뮬레이터">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="월세방에서 10억까지 : 2027 재테크 커리어 시뮬레이터">
+<meta name="twitter:description" content="10년, 10번의 선택. 당신의 통장은 어디까지 갈까? 지금 무료로 플레이하고 결과 카드를 공유해 보세요.">
+<meta name="twitter:image" content="https://leechisang20-lgtm.github.io/2027-budget-calculator/og-image.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230d9488'/%3E%3Ctext x='50' y='70' font-size='56' font-weight='900' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%E2%82%A9%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#f4f6f8; --card:#fff; --ink:#0f172a; --muted:#64748b; --line:#e2e8f0; --line2:#cbd5e1;
+    --brand:#0d9488; --brand-dk:#0f766e; --brand-soft:#ccfbf1;
+    --gold:#f59e0b; --danger:#ef4444; --indigo:#4f46e5;
+    --font:"Pretendard","Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic","Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink); font-family:var(--font);
+    font-size:15px; line-height:1.6; word-break:keep-all; -webkit-font-smoothing:antialiased;
+    -webkit-tap-highlight-color:transparent;
+  }
+  body::before{
+    content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background:
+      radial-gradient(700px 520px at 12% -6%, rgba(13,148,136,.16), transparent 60%),
+      radial-gradient(620px 520px at 104% 8%, rgba(245,158,11,.13), transparent 60%),
+      radial-gradient(720px 620px at 50% 112%, rgba(79,70,229,.10), transparent 60%);
+  }
+  button{font-family:inherit; color:inherit}
+  img{max-width:100%}
+  a{color:var(--brand-dk)}
+  [hidden]{display:none !important}
+  body.locked{overflow:hidden}
+
+  .app{width:100%; max-width:480px; margin:0 auto; padding:0 16px 36px; position:relative; min-height:100vh;}
+  @media (min-width:640px){
+    body{background:#e9eef3}
+    .app{background:var(--bg); border-radius:32px; margin:28px auto; min-height:auto; padding-bottom:34px;
+      box-shadow:0 40px 100px -45px rgba(15,23,42,.45), 0 0 0 1px rgba(15,23,42,.06);}
+    .topline{padding-top:20px}
+  }
+  .screen{padding-bottom:8px}
+
+  /* ---------- buttons ---------- */
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; border:0; cursor:pointer;
+    font-weight:800; border-radius:14px; font-size:15px; padding:12px 16px; min-height:48px; letter-spacing:-.01em;
+    transition:transform .12s, box-shadow .12s, border-color .12s, background .12s;}
+  .btn:active{transform:scale(.985)}
+  .btn:focus-visible{outline:3px solid #14b8a6; outline-offset:2px}
+  .btn.primary{background:linear-gradient(135deg,#0d9488,#0f766e); color:#fff; box-shadow:0 10px 22px -12px rgba(13,148,136,.9)}
+  .btn.primary:hover{box-shadow:0 14px 26px -12px rgba(13,148,136,1)}
+  .btn.big{width:100%; padding:16px 18px; font-size:16.5px; border-radius:16px; min-height:56px}
+  .btn.ghost{background:#fff; color:var(--ink); border:1.5px solid var(--line2)}
+  .btn.ghost:hover{border-color:var(--brand); color:var(--brand-dk)}
+
+  /* ---------- start screen ---------- */
+  .topline{display:flex; justify-content:space-between; align-items:center; padding:14px 2px 8px; gap:8px}
+  .brand{display:inline-flex; align-items:center; gap:8px; font-size:12.5px; font-weight:800; color:var(--muted); text-decoration:none}
+  .brand .logo{width:26px; height:26px; border-radius:8px; background:linear-gradient(135deg,#0d9488,#38bdf8); color:#fff;
+    display:grid; place-items:center; font-weight:900; font-size:13px}
+  .pillbtn{border:1px solid var(--line); background:#fff; border-radius:999px; padding:7px 12px; font-size:12.5px;
+    font-weight:800; color:var(--ink); cursor:pointer; display:inline-flex; gap:5px; align-items:center; white-space:nowrap}
+  .pillbtn b{color:var(--brand-dk)}
+
+  .hero{position:relative; border-radius:24px; padding:24px 22px 22px; color:#f8fafc; overflow:hidden; margin-top:6px;
+    background:
+      radial-gradient(120% 90% at 100% 0%, rgba(245,158,11,.34), transparent 55%),
+      radial-gradient(95% 85% at 0% 100%, rgba(20,184,166,.46), transparent 62%),
+      linear-gradient(160deg,#0b1220 0%, #0f2a2a 100%);
+    box-shadow:0 24px 60px -30px rgba(15,23,42,.85);}
+  .hero::after{content:"₩"; position:absolute; right:-10px; bottom:-52px; font-size:190px; font-weight:900;
+    color:rgba(255,255,255,.045); line-height:1; pointer-events:none}
+  .hero-kicker{font-size:11.5px; font-weight:800; letter-spacing:.05em; color:#5eead4; display:inline-block;
+    border:1px solid rgba(94,234,212,.35); background:rgba(94,234,212,.1); padding:5px 10px; border-radius:999px}
+  .hero-title{margin:14px 0 10px; font-size:40px; line-height:1.08; letter-spacing:-.045em; font-weight:900}
+  .hero-title .gold{background:linear-gradient(180deg,#fde68a,#f59e0b); -webkit-background-clip:text; background-clip:text; color:transparent}
+  .hero-sub{margin:0; font-size:13.5px; line-height:1.65; color:#cbd5e1}
+  .hero-chips{display:flex; gap:6px; flex-wrap:wrap; margin-top:14px}
+  .hero-chips span{font-size:11.5px; font-weight:800; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.14);
+    padding:5px 9px; border-radius:8px; color:#e2e8f0}
+
+  .card{background:#fff; border:1px solid var(--line); border-radius:18px; padding:16px;
+    box-shadow:0 1px 2px rgba(15,23,42,.04), 0 10px 26px -22px rgba(15,23,42,.35)}
+  .trait-card{margin-top:14px}
+  .trait-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:10px}
+  .label{font-size:12px; font-weight:800; color:var(--muted); letter-spacing:.02em}
+  .linkbtn{border:0; background:var(--brand-soft); color:var(--brand-dk); font-weight:800; font-size:12.5px;
+    border-radius:999px; padding:7px 12px; cursor:pointer; min-height:32px}
+  .linkbtn:active{transform:scale(.97)}
+  .trait-body{display:flex; gap:12px; align-items:center}
+  .trait-emoji{width:54px; height:54px; border-radius:16px; flex:none; display:grid; place-items:center; font-size:27px;
+    background:linear-gradient(135deg,#ecfdf5,#e0f2fe)}
+  .trait-name{font-size:17px; font-weight:900; letter-spacing:-.02em; line-height:1.3}
+  .trait-desc{font-size:12.5px; color:var(--muted); line-height:1.5; margin-top:1px}
+  #btnStart{margin-top:14px}
+  .start-meta{text-align:center; font-size:12px; color:var(--muted); margin-top:10px; font-weight:700}
+  .info-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:16px}
+  .info-card{background:#fff; border:1px solid var(--line); border-radius:14px; padding:10px 6px; text-align:center}
+  .info-card .ii{font-size:19px; line-height:1.2}
+  .info-card b{display:block; font-size:12px; letter-spacing:-.02em; margin-top:3px}
+  .info-card span.it{display:block; font-size:10.5px; color:var(--muted); line-height:1.4; margin-top:2px}
+  .fineprint{margin:18px 4px 0; font-size:11px; color:#94a3b8; line-height:1.65; text-align:center}
+
+  /* ---------- HUD ---------- */
+  .hud{position:sticky; top:0; z-index:30; margin:0 -16px; padding:10px 16px 9px;
+    background:rgba(244,246,248,.93); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(226,232,240,.9)}
+  @media (min-width:640px){ .hud{border-radius:32px 32px 0 0} }
+  .hud-top{display:flex; align-items:center; gap:6px}
+  .turn-pill{background:#0f766e; color:#fff; font-size:11.5px; font-weight:900; padding:3px 8px; border-radius:999px;
+    font-variant-numeric:tabular-nums; white-space:nowrap}
+  .hud-year{font-size:15px; font-weight:900; letter-spacing:-.02em}
+  .hud-home{font-size:11.5px; font-weight:800; background:#fff; border:1px solid var(--line); padding:3px 8px; border-radius:999px; white-space:nowrap}
+  .hud-rank{flex:1; min-width:0; font-size:11px; font-weight:800; color:var(--brand-dk); text-align:right; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .hud-collect{flex:none; border:1px solid var(--line); background:#fff; border-radius:999px; padding:4px 8px; font-size:11px; font-weight:900; cursor:pointer; white-space:nowrap; min-height:28px}
+  .hud-collect span{color:var(--brand-dk)}
+  .hud-money{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px}
+  .money-cell{background:#fff; border:1px solid var(--line); border-radius:12px; padding:6px 10px 7px; min-width:0}
+  .money-label{font-size:10.5px; color:var(--muted); font-weight:700; line-height:1.4}
+  .money-val{font-size:clamp(15px,4.4vw,18px); font-weight:900; letter-spacing:-.03em; line-height:1.35; font-variant-numeric:tabular-nums; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .money-val.pos{color:#0f766e}
+  .money-val.neg{color:#dc2626}
+  .hud-stats{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:8px}
+  .mini-stat{min-width:0}
+  .mini-stat .ms-top{display:flex; justify-content:space-between; align-items:baseline; font-size:10.5px; font-weight:800; color:var(--muted); line-height:1.4}
+  .mini-stat b{font-size:11.5px; font-weight:900; color:var(--ink); font-variant-numeric:tabular-nums}
+  .bar{display:block; height:4px; border-radius:99px; background:#e2e8f0; margin-top:3px; overflow:hidden}
+  .bar i{display:block; height:100%; border-radius:99px; transition:width .35s ease}
+  .bar-k i{background:#0d9488}.bar-m i{background:#f59e0b}.bar-l i{background:#6366f1}
+
+  /* ---------- play ---------- */
+  .play{padding-top:16px}
+  .turn-meta{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+  .turn-chapter{font-size:12.5px; font-weight:900; color:var(--brand-dk); letter-spacing:.01em}
+  .turn-kicker{font-size:11px; font-weight:800; color:#92400e; background:#fef3c7; border-radius:999px; padding:3px 8px}
+  .turn-title{font-size:24px; line-height:1.25; letter-spacing:-.035em; font-weight:900; margin:8px 0 12px}
+  .scene-card{display:flex; gap:12px; background:#fff; border:1px solid var(--line); border-radius:18px; padding:15px 15px 15px 14px;
+    box-shadow:0 1px 2px rgba(15,23,42,.04), 0 10px 26px -22px rgba(15,23,42,.3)}
+  .scene-emoji{flex:none; width:46px; height:46px; border-radius:14px; display:grid; place-items:center; font-size:24px;
+    background:linear-gradient(135deg,#ecfdf5,#eff6ff)}
+  .scene-text{margin:0; font-size:14px; line-height:1.7; color:#1e293b}
+  .choices-label{display:flex; align-items:baseline; gap:8px; margin:18px 2px 8px; font-size:13px; font-weight:900; letter-spacing:-.01em}
+  .choices-label span{font-size:11.5px; color:var(--muted); font-weight:700}
+  .choices{display:flex; flex-direction:column; gap:10px}
+  .choice{width:100%; display:flex; align-items:flex-start; gap:12px; text-align:left; background:#fff; border:1.5px solid var(--line);
+    border-radius:18px; padding:13px 12px 13px 13px; cursor:pointer; min-height:76px;
+    transition:border-color .15s, box-shadow .15s, transform .12s; box-shadow:0 1px 2px rgba(15,23,42,.04)}
+  .choice:hover{border-color:#5eead4; box-shadow:0 12px 26px -18px rgba(13,148,136,.6)}
+  .choice:active{transform:scale(.99)}
+  .choice:focus-visible{outline:3px solid #14b8a6; outline-offset:2px}
+  .choice-ico{flex:none; width:44px; height:44px; border-radius:13px; display:grid; place-items:center; font-size:22px;
+    background:linear-gradient(135deg,#f0fdfa,#e0f2fe)}
+  .choice-main{flex:1; min-width:0; display:flex; flex-direction:column; gap:3px}
+  .cat-chip{display:inline-block; font-size:10.5px; font-weight:900; padding:2px 7px; border-radius:6px; letter-spacing:.02em; align-self:flex-start; line-height:1.5}
+  .c-fin{background:#ccfbf1;color:#0f766e}.c-spend{background:#fef3c7;color:#92400e}.c-side{background:#ede9fe;color:#5b21b6}
+  .c-invest{background:#dbeafe;color:#1d4ed8}.c-career{background:#fce7f3;color:#9d174d}.c-crisis{background:#fee2e2;color:#b91c1c}
+  .c-home{background:#e2e8f0;color:#334155}.c-life{background:#dcfce7;color:#166534}.c-startup{background:#e0e7ff;color:#3730a3}
+  .choice-label{font-size:15.5px; font-weight:900; letter-spacing:-.02em; line-height:1.35; color:var(--ink)}
+  .choice-desc{font-size:12.5px; color:var(--muted); line-height:1.5}
+  .choice-hints{display:flex; flex-wrap:wrap; gap:4px; margin-top:5px}
+  .hint{font-size:10.5px; font-weight:800; padding:2px 6px; border-radius:6px; background:#f1f5f9; color:#475569; line-height:1.55; white-space:nowrap}
+  .hint.up{background:#ccfbf1; color:#0f766e}
+  .hint.down{background:#fee2e2; color:#b91c1c}
+  .hint.warn{background:#fef3c7; color:#92400e}
+  .hint.ok{background:#dcfce7; color:#166534}
+  .hint.luck{background:#ede9fe; color:#5b21b6}
+  .choice-arrow{flex:none; align-self:center; color:#94a3b8; font-weight:900; font-size:17px}
+  .choice.locked{opacity:.62; cursor:not-allowed; background:#f8fafc}
+  .choice.locked:hover{border-color:var(--line); box-shadow:none}
+
+  /* ---------- result sheet ---------- */
+  .sheet{position:fixed; inset:0; z-index:60; display:flex; align-items:flex-end; justify-content:center}
+  .sheet-backdrop{position:absolute; inset:0; background:rgba(15,23,42,.52); opacity:0; transition:opacity .2s}
+  .sheet.open .sheet-backdrop{opacity:1}
+  .sheet-panel{position:relative; width:100%; max-width:480px; background:#fff; border-radius:26px 26px 0 0;
+    box-shadow:0 -20px 60px -20px rgba(15,23,42,.55); display:flex; flex-direction:column; max-height:88vh; max-height:88dvh;
+    transform:translateY(26px); opacity:.5; transition:transform .24s cubic-bezier(.2,.8,.2,1), opacity .2s}
+  .sheet.open .sheet-panel{transform:none; opacity:1}
+  .sheet-grip{width:42px; height:5px; border-radius:99px; background:#cbd5e1; margin:8px auto 0; flex:none}
+  .sheet-scroll{overflow-y:auto; padding:8px 18px 8px; -webkit-overflow-scrolling:touch}
+  .sheet-foot{padding:10px 18px calc(14px + env(safe-area-inset-bottom)); border-top:1px solid var(--line); background:#fff; flex:none}
+  .result-head{display:flex; gap:10px; align-items:center; margin:4px 0 10px}
+  .result-ico{width:42px; height:42px; border-radius:12px; background:#f0fdfa; display:grid; place-items:center; font-size:21px; flex:none}
+  .result-kicker{font-size:11px; font-weight:900; color:var(--brand-dk); letter-spacing:.03em}
+  .result-title{font-size:16px; font-weight:900; letter-spacing:-.02em; line-height:1.35}
+  .comment{margin:0 0 12px; padding:12px 14px; background:#f8fafc; border-left:4px solid #14b8a6; border-radius:0 12px 12px 0;
+    font-size:13.5px; font-weight:700; color:#1e293b; line-height:1.62}
+  .delta-list{display:flex; flex-direction:column; gap:5px; margin-bottom:13px}
+  .delta-row{display:flex; align-items:center; gap:8px; font-size:13px; padding:6px 10px; border-radius:10px; background:#f8fafc}
+  .delta-row .d-ico{font-size:14px}
+  .delta-row .d-label{color:var(--muted); font-weight:700}
+  .delta-row .d-val{margin-left:auto; font-weight:900; font-variant-numeric:tabular-nums; white-space:nowrap}
+  .d-val.up{color:#0f766e}.d-val.down{color:#dc2626}.d-val.neutral{color:#334155}
+  .settle-card{background:linear-gradient(160deg,#0f172a,#134e4a); color:#f8fafc; border-radius:16px; padding:14px 14px 12px; margin-bottom:4px}
+  .settle-title{font-size:12px; font-weight:900; color:#5eead4; letter-spacing:.03em; margin-bottom:6px}
+  .settle-row{display:flex; justify-content:space-between; align-items:baseline; gap:10px; font-size:12.5px; padding:4px 0; color:#cbd5e1}
+  .settle-row em{display:block; font-style:normal; font-size:10.5px; color:#94a3b8; line-height:1.45}
+  .settle-row b{font-weight:800; color:#e2e8f0; white-space:nowrap; font-variant-numeric:tabular-nums}
+  .settle-row.total{border-top:1px solid rgba(255,255,255,.14); margin-top:6px; padding-top:8px; color:#f8fafc; font-size:13.5px; font-weight:800}
+  .settle-row.total b{color:#fde68a; font-size:16.5px}
+  .settle-chg{margin-top:3px; font-size:11.5px; color:#94a3b8; text-align:right; font-weight:700; font-variant-numeric:tabular-nums}
+
+  /* ---------- ending ---------- */
+  .ending-top{font-size:12px; font-weight:800; color:var(--muted); text-align:center; padding:16px 0 8px; letter-spacing:.03em}
+  .ending-hero{--accent:#fbbf24; --badgeA:#f59e0b; --badgeB:#fde68a; --badgeText:#451a03; --glow:rgba(251,191,36,.32);
+    position:relative; border-radius:24px; padding:20px 20px 18px; color:#f8fafc; overflow:hidden;
+    background:radial-gradient(120% 95% at 100% 0%, var(--glow), transparent 58%), linear-gradient(160deg,#0b1220,#0f2a2a);
+    box-shadow:0 24px 60px -30px rgba(15,23,42,.85)}
+  .ending-head{display:flex; align-items:center; gap:14px}
+  .ending-badge{width:88px; height:88px; flex:none; border-radius:22px; display:grid; place-items:center; font-size:42px; font-weight:900;
+    letter-spacing:-.05em; color:var(--badgeText); background:linear-gradient(135deg,var(--badgeA),var(--badgeB));
+    transform:rotate(-3deg); box-shadow:0 14px 30px -12px rgba(0,0,0,.65)}
+  .ending-label{font-size:11px; font-weight:800; color:#94a3b8; letter-spacing:.05em}
+  .ending-title{font-size:27px; font-weight:900; letter-spacing:-.04em; line-height:1.2; margin:2px 0 3px}
+  .ending-tag{font-size:12.5px; font-weight:800; color:var(--accent)}
+  .ending-desc{margin:14px 0 0; font-size:13.5px; line-height:1.68; color:#cbd5e1}
+  .new-best{display:inline-block; margin-top:10px; font-size:11.5px; font-weight:800; background:rgba(251,191,36,.18);
+    color:#fde68a; border:1px solid rgba(251,191,36,.4); padding:4px 9px; border-radius:999px}
+
+  .stats-card{margin-top:12px; text-align:center}
+  .final-nw-label{font-size:12px; font-weight:800; color:var(--muted); letter-spacing:.02em}
+  .final-nw{font-size:29px; font-weight:900; letter-spacing:-.03em; line-height:1.25; margin-top:2px; font-variant-numeric:tabular-nums; word-break:break-all}
+  .final-sub{font-size:12px; color:var(--muted); font-weight:700; margin-top:2px}
+  .stat-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-top:12px}
+  .stat-box{background:#f8fafc; border:1px solid var(--line); border-radius:12px; padding:8px 3px}
+  .stat-box span{display:block; font-size:10.5px; color:var(--muted); font-weight:700}
+  .stat-box b{display:block; font-size:13.5px; font-weight:900; letter-spacing:-.02em; margin-top:2px; white-space:nowrap}
+  .chart-card,.story-card,.summary-card{margin-top:12px}
+  .chart-head{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:6px}
+  .card-h{font-size:13px; font-weight:900; letter-spacing:-.01em}
+  .chart-max{font-size:11px; font-weight:800; color:var(--brand-dk); font-variant-numeric:tabular-nums}
+  .chart-svg{display:block; width:100%; height:auto}
+  .chart-legend{display:flex; justify-content:space-between; font-size:10.5px; color:var(--muted); font-weight:700; margin-top:2px}
+  .story-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px}
+  .story-list li{display:flex; gap:9px; font-size:13px; line-height:1.55; align-items:flex-start}
+  .story-list .num{flex:none; width:22px; height:22px; border-radius:7px; background:var(--brand); color:#fff; font-size:11.5px;
+    font-weight:900; display:grid; place-items:center; margin-top:1px}
+  .story-list li b{color:var(--brand-dk); font-weight:900; margin-right:5px}
+  .summary-grid{display:grid; grid-template-columns:1fr 1fr; gap:6px}
+  .sum-item{background:#f8fafc; border:1px solid var(--line); border-radius:12px; padding:8px 10px}
+  .sum-item span{display:block; font-size:10.5px; color:var(--muted); font-weight:700}
+  .sum-item b{display:block; font-size:13px; font-weight:900; letter-spacing:-.02em; margin-top:1px; line-height:1.4}
+  .share-row{margin-top:12px; display:flex; flex-direction:column; gap:8px}
+  .share-two{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+  .share-two .btn{font-size:13px; padding:12px 8px}
+  .share-preview{white-space:pre-wrap; background:#0f172a; color:#e2e8f0; border-radius:14px; padding:12px 14px;
+    font-size:11.5px; line-height:1.62; font-family:var(--font); margin:0; overflow-x:auto}
+  .card-preview{background:#fff; border:1px solid var(--line); border-radius:14px; padding:10px; text-align:center}
+  .card-preview img{display:block; width:100%; border-radius:10px}
+  .card-preview p{margin:8px 0 0; font-size:11px; color:var(--muted)}
+
+  /* ---------- CTA ---------- */
+  .cta-section{margin-top:24px}
+  .cta-kicker{font-size:11.5px; font-weight:900; color:var(--brand-dk); letter-spacing:.06em}
+  .cta-title{font-size:19px; font-weight:900; letter-spacing:-.03em; margin:3px 0 4px; line-height:1.32}
+  .cta-sub{font-size:12.5px; color:var(--muted); margin:0 0 12px; line-height:1.6}
+  .cta-group{margin-top:12px}
+  .cta-group-title{font-size:12px; font-weight:900; color:#334155; margin:0 2px 7px; letter-spacing:-.01em}
+  .rec-card{display:flex; align-items:center; gap:11px; background:#fff; border:1px solid var(--line); border-radius:16px;
+    padding:12px; text-decoration:none; color:inherit; margin-bottom:8px; transition:border-color .15s, box-shadow .15s;
+    box-shadow:0 1px 2px rgba(15,23,42,.04)}
+  .rec-card:hover{border-color:#5eead4; box-shadow:0 12px 26px -18px rgba(13,148,136,.55)}
+  .rec-card:focus-visible{outline:3px solid #14b8a6; outline-offset:2px}
+  .rec-card.free{background:linear-gradient(135deg,#f0fdfa,#fff); border-color:#99f6e4}
+  .rec-ico{flex:none; width:42px; height:42px; border-radius:12px; background:#f1f5f9; display:grid; place-items:center; font-size:20px}
+  .rec-card.free .rec-ico{background:#ccfbf1}
+  .rec-main{flex:1; min-width:0; display:flex; flex-direction:column; gap:1px}
+  .rec-badge{font-size:10.5px; font-weight:900; color:var(--brand-dk); letter-spacing:.02em}
+  .rec-name{font-size:14.5px; font-weight:900; letter-spacing:-.02em; line-height:1.35}
+  .rec-desc{font-size:11.5px; color:var(--muted); line-height:1.5}
+  .rec-go{flex:none; color:#94a3b8; font-weight:900}
+  .cta-more{margin-top:12px}
+  .cta-more>span{display:block; font-size:11.5px; font-weight:800; color:#475569; margin:0 2px 6px}
+  .calc-chips{display:flex; flex-wrap:wrap; gap:6px}
+  .calc-chips a{font-size:11.5px; font-weight:800; color:var(--brand-dk); background:#fff; border:1px solid #99f6e4;
+    padding:6px 10px; border-radius:999px; text-decoration:none; min-height:32px; display:inline-flex; align-items:center}
+  .calc-chips a:hover{background:#f0fdfa}
+  .inflearn-block{margin-top:16px; background:#fff; border:1px solid var(--line); border-radius:16px; padding:14px;
+    box-shadow:0 1px 2px rgba(15,23,42,.04), 0 10px 26px -22px rgba(15,23,42,.35)}
+  .affiliate-disclosure{background:#f0fdfa; border:1px solid #99f6e4; border-radius:12px; padding:10px 12px; margin-bottom:10px}
+  .affiliate-disclosure .disc-first{font-size:12.5px; font-weight:800; color:#0f766e; margin:0 0 3px; line-height:1.5}
+  .affiliate-disclosure .disc-legal{font-size:12px; color:#475569; margin:0; line-height:1.5}
+  .inf-kicker{font-size:13px; font-weight:900; letter-spacing:-.01em; margin:0 0 2px}
+  .inf-kicker span{font-size:10.5px; color:var(--muted); font-weight:700}
+  .inf-notice{font-size:12px; color:#475569; margin:0 0 8px; line-height:1.5}
+  .inf-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px}
+  .inf-list a{display:flex; align-items:center; gap:9px; padding:9px 10px; border-radius:12px; border:1px solid var(--line);
+    text-decoration:none; color:inherit; background:#fff; min-height:50px}
+  .inf-list a:hover{border-color:#5eead4}
+  .inf-ico{font-size:18px; flex:none}
+  .inf-list b{display:block; font-size:13.5px; font-weight:900; letter-spacing:-.01em; line-height:1.3}
+  .inf-list i{display:block; font-style:normal; font-size:11px; color:var(--muted); line-height:1.4}
+  .inf-list em{font-style:normal; margin-left:auto; font-size:11.5px; font-weight:800; color:var(--brand-dk); white-space:nowrap}
+  .hruk-block{margin-top:12px}
+  .hruk-notice{font-size:11.5px; color:#475569; background:#f8fafc; border:1px solid var(--line); border-radius:10px;
+    padding:8px 10px; line-height:1.5; margin:0 0 6px}
+
+  .ending-actions{display:flex; flex-direction:column; gap:8px; margin-top:16px}
+  .timeline{margin-top:14px; background:#fff; border:1px solid var(--line); border-radius:16px; padding:0 14px}
+  .timeline summary{cursor:pointer; font-size:13px; font-weight:900; padding:12px 0; list-style:none}
+  .timeline summary::-webkit-details-marker{display:none}
+  .timeline summary::after{content:"▾"; float:right; color:#94a3b8}
+  .timeline[open] summary::after{content:"▴"}
+  .timeline-body{padding:0 0 12px; display:flex; flex-direction:column; gap:6px}
+  .tl-row{display:flex; gap:8px; font-size:11.5px; line-height:1.5; color:#334155; align-items:baseline}
+  .tl-year{font-weight:900; color:var(--brand-dk); flex:none; width:32px}
+  .tl-choice{flex:1; min-width:0}
+  .tl-nw{flex:none; font-weight:800; color:var(--muted); font-variant-numeric:tabular-nums; text-align:right}
+
+  /* ---------- modal / toast ---------- */
+  .modal{position:fixed; inset:0; z-index:80; display:flex; align-items:center; justify-content:center; padding:16px}
+  .modal-backdrop{position:absolute; inset:0; background:rgba(15,23,42,.56)}
+  .modal-panel{position:relative; width:100%; max-width:460px; max-height:84vh; max-height:84dvh; background:#fff; border-radius:22px;
+    box-shadow:0 30px 80px -20px rgba(15,23,42,.6); display:flex; flex-direction:column; overflow:hidden}
+  .modal-head{display:flex; align-items:center; justify-content:space-between; padding:15px 18px 10px; border-bottom:1px solid var(--line); flex:none}
+  .modal-head h3{margin:0; font-size:17px; font-weight:900; letter-spacing:-.03em}
+  .modal-x{border:0; background:#f1f5f9; width:32px; height:32px; border-radius:999px; font-size:13px; font-weight:900; cursor:pointer; color:#475569}
+  .modal-body{overflow-y:auto; padding:12px 16px 18px}
+  .col-summary{font-size:12.5px; color:var(--muted); margin-bottom:10px; line-height:1.6}
+  .col-summary b{color:var(--brand-dk)}
+  .col-list{display:flex; flex-direction:column; gap:7px}
+  .col-item{display:flex; gap:11px; align-items:center; background:#f8fafc; border:1px solid var(--line); border-radius:14px; padding:10px}
+  .col-item.got{background:#fff; box-shadow:0 1px 2px rgba(15,23,42,.05)}
+  .col-grade{flex:none; width:46px; height:46px; border-radius:12px; display:grid; place-items:center; font-weight:900; font-size:17px;
+    background:#e2e8f0; color:#64748b; letter-spacing:-.03em}
+  .col-item.got .col-grade{background:linear-gradient(135deg,var(--badgeA),var(--badgeB)); color:var(--badgeText)}
+  .col-item b{display:block; font-size:13.5px; font-weight:900; letter-spacing:-.01em; line-height:1.35}
+  .col-item p{margin:1px 0 0; font-size:11.5px; color:var(--muted); line-height:1.5}
+  .col-item .cond{display:block; font-size:10.5px; color:#94a3b8; margin-top:2px; font-weight:700}
+  .toast{position:fixed; left:50%; bottom:26px; transform:translate(-50%,16px); background:#0f172a; color:#fff; font-weight:800;
+    font-size:13px; padding:11px 16px; border-radius:999px; z-index:100; box-shadow:0 16px 40px -12px rgba(15,23,42,.6);
+    opacity:0; transition:opacity .2s, transform .2s; pointer-events:none; max-width:90vw; text-align:center}
+  .toast.show{opacity:1; transform:translate(-50%,0)}
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important; animation:none !important}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ============ START ============ -->
+  <section id="screen-start" class="screen">
+    <div class="topline">
+      <a class="brand" href="https://leechisang20-lgtm.github.io/2027-budget-calculator/" target="_blank" rel="noopener">
+        <span class="logo" aria-hidden="true">₩</span><span>2027 예산 계산기</span>
+      </a>
+      <button class="pillbtn" id="btnCollectionTop" type="button">📖 엔딩 도감 <b id="collectionCountTop">0/8</b></button>
+    </div>
+
+    <div class="hero">
+      <span class="hero-kicker">2027 재테크 커리어 시뮬레이터</span>
+      <h1 class="hero-title">월세방에서<br><span class="gold">10억</span>까지</h1>
+      <p class="hero-sub">2027년 1월, 서울. 월세 45만 원 월세방에 사는 사회초년생.<br>통장 잔고 120만 원, 월 실수령 248만 원.<br>오늘부터 10년, 매년 한 번의 선택이 당신의 순자산을 바꿉니다.</p>
+      <div class="hero-chips"><span>🕐 10년 · 10턴</span><span>🎭 엔딩 8종</span><span>⚡ 약 3분</span></div>
+    </div>
+
+    <div class="card trait-card">
+      <div class="trait-head">
+        <span class="label">2027년 내 초기 특성</span>
+        <button class="linkbtn" id="btnReroll" type="button">🎲 다시 뽑기</button>
+      </div>
+      <div class="trait-body">
+        <div class="trait-emoji" id="traitEmoji" aria-hidden="true">🧮</div>
+        <div>
+          <div class="trait-name" id="traitName">절약 본능</div>
+          <div class="trait-desc" id="traitDesc">월 현금흐름 +12만 원. 새는 돈이 눈에 보인다.</div>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn primary big" id="btnStart" type="button">2027년 시작하기 <span aria-hidden="true">→</span></button>
+    <div class="start-meta" id="bestRecord">🏅 최고 기록: 아직 없음 — 첫 도전을 기다리는 중</div>
+
+    <div class="info-grid">
+      <div class="info-card"><div class="ii">🎯</div><b>매년 선택 1개</b><span class="it">재테크·소비·부업·투자 중 하나</span></div>
+      <div class="info-card"><div class="ii">📈</div><b>연말 결산</b><span class="it">12개월 저축 + 운용 수익</span></div>
+      <div class="info-card"><div class="ii">🏆</div><b>엔딩 8종</b><span class="it">S+부터 D까지 도감 수집</span></div>
+    </div>
+
+    <footer class="fineprint">재미로 즐기는 시뮬레이션입니다. 실제 투자 권유나 수익 보장이 아닙니다.<br>기록은 이 브라우저에만 저장됩니다.</footer>
+  </section>
+
+  <!-- ============ GAME ============ -->
+  <section id="screen-game" class="screen" hidden>
+    <header class="hud" id="hud">
+      <div class="hud-top">
+        <span class="turn-pill" id="hudTurn">1/10</span>
+        <span class="hud-year" id="hudYear">2027</span>
+        <span class="hud-home" id="hudHome">🏚️ 월세방</span>
+        <span class="hud-rank" id="hudRank">월세방 새내기</span>
+        <button class="hud-collect" id="hudCollect" type="button" aria-label="엔딩 도감 열기">📖 <span id="hudCollectCount">0/8</span></button>
+      </div>
+      <div class="hud-money">
+        <div class="money-cell"><div class="money-label">순자산</div><div class="money-val" id="hudNetWorth">6,200,000원</div></div>
+        <div class="money-cell"><div class="money-label">월 현금흐름</div><div class="money-val pos" id="hudCashflow">+670,000원</div></div>
+      </div>
+      <div class="hud-stats">
+        <div class="mini-stat"><div class="ms-top"><span>📚 금융지식</span><b id="hudKnowledge">25</b></div><span class="bar bar-k"><i id="barKnowledge" style="width:25%"></i></span></div>
+        <div class="mini-stat"><div class="ms-top"><span>🔥 멘탈</span><b id="hudMental">70</b></div><span class="bar bar-m"><i id="barMental" style="width:70%"></i></span></div>
+        <div class="mini-stat"><div class="ms-top"><span>🍀 운</span><b id="hudLuck">50</b></div><span class="bar bar-l"><i id="barLuck" style="width:50%"></i></span></div>
+      </div>
+    </header>
+
+    <main class="play" id="playArea">
+      <div class="turn-meta">
+        <span class="turn-chapter" id="turnChapter">1년 차 · 2027</span>
+        <span class="turn-kicker" id="turnKicker">첫 월급</span>
+      </div>
+      <h2 class="turn-title" id="turnTitle">첫 월급, 그리고 월세방</h2>
+      <div class="scene-card">
+        <div class="scene-emoji" id="turnEmoji" aria-hidden="true">🌱</div>
+        <p class="scene-text" id="turnScene"></p>
+      </div>
+      <div class="choices-label">이번 해의 선택 <span>하나를 고르세요</span></div>
+      <div id="choices" class="choices"></div>
+    </main>
+  </section>
+
+  <!-- ============ ENDING ============ -->
+  <section id="screen-ending" class="screen" hidden>
+    <div class="ending-top">🏁 2036년 · 10년의 결산</div>
+
+    <div class="ending-hero" id="endingHero">
+      <div class="ending-head">
+        <div class="ending-badge" id="endingGrade" aria-hidden="true">S+</div>
+        <div>
+          <div class="ending-label">최종 등급 · 칭호</div>
+          <h2 class="ending-title" id="endingTitle">월세방의 전설</h2>
+          <div class="ending-tag" id="endingTag">🏆 10억 자산 달성</div>
+        </div>
+      </div>
+      <p class="ending-desc" id="endingDesc"></p>
+      <div class="new-best" id="newBest" hidden>🎉 새 최고 기록!</div>
+    </div>
+
+    <div class="card stats-card">
+      <div class="final-nw-label">최종 순자산</div>
+      <div class="final-nw" id="finalNW">0원</div>
+      <div class="final-sub" id="finalNWSub"></div>
+      <div class="stat-grid">
+        <div class="stat-box"><span>주거</span><b id="finalHome">🏚️ 월세방</b></div>
+        <div class="stat-box"><span>금융지식</span><b id="finalKnowledge">0</b></div>
+        <div class="stat-box"><span>멘탈</span><b id="finalMental">0</b></div>
+        <div class="stat-box"><span>운</span><b id="finalLuck">0</b></div>
+      </div>
+    </div>
+
+    <div class="card chart-card">
+      <div class="chart-head"><span class="card-h">📊 10년 순자산 그래프</span><span class="chart-max" id="chartMax"></span></div>
+      <div id="chartWrap"></div>
+      <div class="chart-legend"><span>2027 시작</span><span>2036 결산</span></div>
+    </div>
+
+    <div class="card story-card">
+      <div class="card-h" style="margin-bottom:8px">🧭 핵심 선택 스토리 3줄</div>
+      <ol id="storyList" class="story-list"></ol>
+    </div>
+
+    <div class="card summary-card">
+      <div class="card-h" style="margin-bottom:8px">📋 플레이 요약</div>
+      <div id="playSummary" class="summary-grid"></div>
+    </div>
+
+    <div class="share-row">
+      <button class="btn primary big" id="btnCopy" type="button">📋 카톡 공유 문구 복사</button>
+      <div class="share-two">
+        <button class="btn ghost" id="btnCard" type="button">🖼️ 결과 카드 이미지 저장</button>
+        <button class="btn ghost" id="btnCopyLink" type="button">🔗 링크 복사</button>
+      </div>
+      <pre id="sharePreview" class="share-preview" hidden></pre>
+      <div id="cardPreviewWrap" class="card-preview" hidden>
+        <img id="cardPreview" alt="월세방에서 10억까지 결과 카드 미리보기">
+        <p>이미지가 저장되지 않으면 위 이미지를 길게 눌러 저장하세요.</p>
+      </div>
+    </div>
+
+    <section class="cta-section" id="ctaSection" aria-label="다음 스텝 추천"></section>
+
+    <div class="ending-actions">
+      <button class="btn primary big" id="btnRetry" type="button">🔄 다시 도전하기</button>
+      <button class="btn ghost" id="btnCollection" type="button">📖 엔딩 도감 <b id="collectionCount">0/8</b></button>
+    </div>
+
+    <details class="timeline" id="timelineBox">
+      <summary>📜 10년 연대기 로그 보기</summary>
+      <div id="timelineList"></div>
+    </details>
+
+    <footer class="fineprint">재미로 즐기는 시뮬레이션입니다. 실제 투자 권유나 수익 보장이 아닙니다.<br>기록은 이 브라우저에만 저장됩니다.</footer>
+  </section>
+
+</div><!-- /.app -->
+
+<!-- result sheet -->
+<div id="resultSheet" class="sheet" hidden>
+  <div class="sheet-backdrop" aria-hidden="true"></div>
+  <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="resTitle">
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <div class="sheet-scroll" id="sheetScroll">
+      <div class="result-head">
+        <span class="result-ico" id="resIcon" aria-hidden="true">📊</span>
+        <div>
+          <div class="result-kicker" id="resKicker">선택 결과</div>
+          <div class="result-title" id="resTitle"></div>
+        </div>
+      </div>
+      <blockquote class="comment" id="resComment"></blockquote>
+      <div class="delta-list" id="resDeltas"></div>
+      <div class="settle-card">
+        <div class="settle-title"><span id="settleYear">2027년</span> 결산</div>
+        <div class="settle-row" id="settleSaving"></div>
+        <div class="settle-row" id="settleReturn"></div>
+        <div class="settle-row total"><span>연말 순자산</span><b id="settleTotal"></b></div>
+        <div class="settle-chg" id="settleChg"></div>
+      </div>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn primary big" id="btnNext" type="button">2028년으로 →</button>
+    </div>
+  </div>
+</div>
+
+<!-- collection modal -->
+<div id="modal" class="modal" hidden>
+  <div class="modal-backdrop" data-close="1"></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <h3 id="modalTitle">📖 엔딩 도감</h3>
+      <button class="modal-x" id="btnModalClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<canvas id="cardCanvas" width="1080" height="1350" hidden></canvas>
+
+<script>
+(function () {
+  'use strict';
+
+  /* =========================================================
+     CONSTANTS
+     ========================================================= */
+  var GAME_URL = 'https://leechisang20-lgtm.github.io/2027-budget-calculator/game/';
+  var CALC_BASE = 'https://leechisang20-lgtm.github.io/2027-budget-calculator/';
+  var STORE_KEY = 'budgetGame2027_v1';
+  var START_YEAR = 2027;
+  var TOTAL_TURNS = 10;
+  var START_NW = 6200000;
+  var START_CF = 670000;
+  var START_K = 25;
+  var START_M = 70;
+  var START_L = 50;
+  var TOTAL_ENDINGS = 8;
+  var FONT_STACK = '"Pretendard","Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic","Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,sans-serif';
+
+  /* ---- utils ---- */
+  var nf = new Intl.NumberFormat('ko-KR');
+  function $(id) { return document.getElementById(id); }
+  function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+  function fmtWon(n) { return nf.format(Math.round(n)) + '원'; }
+  function fmtSigned(n) { var r = Math.round(n); return (r >= 0 ? '+' : '-') + nf.format(Math.abs(r)) + '원'; }
+  function fmtShort(n) {
+    var sign = n < 0 ? '-' : '';
+    var a = Math.abs(n);
+    if (a >= 1e8) { var eok = a / 1e8; return sign + (eok >= 10 ? eok.toFixed(1) : eok.toFixed(2)).replace(/\.0+$/, '') + '억'; }
+    if (a >= 1e4) return sign + nf.format(Math.round(a / 1e4)) + '만';
+    return sign + nf.format(Math.round(a));
+  }
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  }
+  function catClass(cat) {
+    switch (cat) {
+      case '재테크': return 'c-fin';
+      case '소비': return 'c-spend';
+      case '부업': return 'c-side';
+      case '투자': return 'c-invest';
+      case '커리어': return 'c-career';
+      case '위기': return 'c-crisis';
+      case '주거': return 'c-home';
+      case '라이프': return 'c-life';
+      case '창업': return 'c-startup';
+      default: return 'c-home';
+    }
+  }
+  var HOMES = { '월세방': '🏚️', '오피스텔': '🏢', '전세 아파트': '🏠', '자가': '🏡' };
+  function homeEmoji(h) { return HOMES[h] || '🏠'; }
+  function rankLabel(nw) {
+    if (nw >= 1e9) return '10억 자산가';
+    if (nw >= 5e8) return '상위 1%';
+    if (nw >= 3e8) return '억대 자산가';
+    if (nw >= 1e8) return '중산층 진입';
+    if (nw >= 5e7) return '생활 안정권';
+    if (nw >= 2e7) return '사회초년생';
+    return '월세방 새내기';
+  }
+
+  /* =========================================================
+     TRAITS
+     ========================================================= */
+  var TRAITS = [
+    { id: 'saving', emoji: '🧮', name: '절약 본능', desc: '월 현금흐름 +12만 원. 새는 돈이 눈에 보인다.', mods: { cashflow: 120000 } },
+    { id: 'knowledge', emoji: '📚', name: '재테크 덕후', desc: '금융지식 +15. 남들보다 한 발 앞서 계산한다.', mods: { knowledge: 15 } },
+    { id: 'mental', emoji: '🔥', name: '체력왕', desc: '멘탈 +15. 출근도 운동도 거뜬하다.', mods: { mental: 15 } },
+    { id: 'luck', emoji: '🍀', name: '행운아', desc: '운 +18. 인생은 타이밍이다.', mods: { luck: 18 } },
+    { id: 'side', emoji: '🛵', name: '부업러', desc: '월 현금흐름 +6만 원, 멘탈 +5. 두 번째 월급을 만든다.', mods: { cashflow: 60000, mental: 5 } },
+    { id: 'plain', emoji: '🌱', name: '평범한 사회초년생', desc: '추가 자금 +50만 원. 무난한 게 제일 무섭다.', mods: { netWorth: 500000 } }
+  ];
+
+  /* =========================================================
+     CHANCES
+     ========================================================= */
+  function chanceT3(s)  { return clamp((s.luck * 0.8 + s.knowledge * 0.4) / 100, 0.2, 0.8); }
+  function chanceT3B(s) { return clamp(chanceT3(s) + 0.08, 0.2, 0.85); }
+  function chanceT8(s)  { return clamp((s.luck * 0.8 + s.knowledge * 0.5) / 100, 0.2, 0.8); }
+  function chanceT10(s) { return clamp((s.luck * 0.8 + s.knowledge * 0.4 + 5) / 100, 0.2, 0.8); }
+
+  /* =========================================================
+     TURNS (10 years)
+     ========================================================= */
+  var TURNS = [
+    {
+      kicker: '첫 월급', icon: '🌱',
+      title: '첫 월급, 그리고 월세방',
+      scene: '2027년 1월. 월세 45만 원짜리 월세방 창문에 성에가 끼었다. 통장에 첫 월급 248만 원이 찍혔다. 축하할까, 아니면 뜯어볼까.',
+      choices: [
+        { id: 't1a', cat: '재테크', icon: '📊', label: '50/30/20 가계부로 고정비 점검', desc: '종이 한 장에 고정비부터 적는다. 새는 돈을 먼저 막는다.', impact: 7,
+          hints: function () { return [{ text: '월 현금흐름 +', tone: 'up' }, { text: '금융지식 +', tone: 'up' }]; },
+          apply: function (s, r) { s.cashflow += 180000; s.knowledge += 8; s.mental -= 2;
+            r.comment = '월급은 들어오는 순간 이미 남의 돈이다. 먼저 떼는 사람이 결국 이긴다.';
+            r.summary = '50/30/20 가계부로 새는 고정비부터 잡았다.'; } },
+        { id: 't1b', cat: '소비', icon: '🍖', label: '첫 월급 기념 고기 파티', desc: '오늘만 산다. 내일의 나는 내일이 걱정하겠지.', impact: 3,
+          hints: function () { return [{ text: '멘탈 +', tone: 'up' }, { text: '순자산 -25만', tone: 'down' }]; },
+          apply: function (s, r) { s.netWorth -= 250000; s.mental += 12;
+            r.comment = '고기 한 점으로 위로받았다. 내일의 통장이 조금 얇아졌을 뿐이다.';
+            r.summary = '첫 월급은 고기 파티로 세상에 알렸다.'; } },
+        { id: 't1c', cat: '부업', icon: '🛵', label: '주말 배달 알바 시작', desc: '잠은 줄고 통장은 두꺼워진다. 허리는 조금씩.', impact: 5,
+          hints: function () { return [{ text: '월 현금흐름 ++', tone: 'up' }, { text: '멘탈 -', tone: 'down' }]; },
+          apply: function (s, r) { s.cashflow += 350000; s.mental -= 10; s.luck += 3;
+            r.comment = '오토바이 위에서 2027년이 시작됐다. 통장은 빠르게, 허리는 천천히 망가진다.';
+            r.summary = '주말 배달 알바로 월 현금흐름을 확 키웠다.'; } }
+      ]
+    },
+    {
+      kicker: '돌발 분기', icon: '🔔',
+      title: '유혹의 구독료',
+      scene: '2028년. 넷플릭스, 쿠팡와우, 음원, 클라우드, AI 앱…. 안 쓰는 구독이 매달 78,000원씩 빠져나간다. "다들 쓰는데 나만 끊으면 손해 같은데…"',
+      choices: [
+        { id: 't2a', cat: '재테크', icon: '🧹', label: '구독 전부 점검하고 정리', desc: '안 쓰는 건 해지, 쓰는 건 연간 결제로.', impact: 5,
+          hints: function () { return [{ text: '월 현금흐름 +', tone: 'up' }, { text: '금융지식 +', tone: 'up' }]; },
+          apply: function (s, r) { s.cashflow += 80000; s.knowledge += 5; s.mental -= 3;
+            r.comment = '구독은 조용히 새는 수도꼭지다. 잠깐만 들여다봐도 돈이 떨어진다.';
+            r.summary = '안 쓰는 구독료를 싹둑 잘라 고정비를 줄였다.'; } },
+        { id: 't2b', cat: '소비', icon: '✂️', label: '제일 비싼 하나만 남긴다', desc: '완벽한 절약은 못 해도 절반은 했다.', impact: 3,
+          hints: function () { return [{ text: '월 현금흐름 +', tone: 'up' }, { text: '멘탈 +', tone: 'up' }]; },
+          apply: function (s, r) { s.cashflow += 40000; s.mental += 2;
+            r.comment = '하나는 남겨뒀다. 인생의 작은 낙은 돈으로도 살 수 있다.';
+            r.summary = '구독 하나만 남기고 나머지는 덜어냈다.'; } },
+        { id: 't2c', cat: '소비', icon: '😌', label: '그냥 다 쓴다', desc: '편안하다. 그런데 매달 78,000원은 어디로?', impact: 2,
+          hints: function () { return [{ text: '멘탈 +', tone: 'up' }, { text: '지출 그대로', tone: 'warn' }]; },
+          apply: function (s, r) { s.mental += 6;
+            r.comment = '구독 서비스는 기억하지 않는다. 청구서만 기억한다.';
+            r.summary = '구독료는 그대로 두고 편안함을 택했다.'; } }
+      ]
+    },
+    {
+      kicker: '돌발 분기', icon: '📈',
+      title: '급등주 유혹',
+      scene: '2029년. 고등학교 동창이 급등주 이야기를 들고 왔다. "이번엔 진짜다. 두 배는 간대." 통장에는 2년 치 목돈이 쌓였다.',
+      choices: [
+        { id: 't3a', cat: '투자', icon: '🎲', label: '전 재산 급등주 올인', desc: '두 배 아니면 반토막. 운에 맡긴다.', impact: 9,
+          hints: function (s) { return [{ text: '운 판정', tone: 'luck' }, { text: '성공 확률 ' + Math.round(chanceT3(s) * 100) + '%', tone: 'luck' }, { text: '성공 ×2.1', tone: 'up' }, { text: '실패 ×0.45', tone: 'down' }]; },
+          apply: function (s, r) {
+            var win = Math.random() < chanceT3(s);
+            s.netWorth = Math.round(s.netWorth * (win ? 2.1 : 0.45)); s.mental -= 12;
+            r.tag = win ? '🎲 급등주 대박!' : '🎲 급등주 반토막…';
+            r.comment = win ? '두 배가 넘게 불었다. 하지만 이 돈은 실력이 아니라 운이 준 선물이다.' : '반토막. 급등주는 항상 "이번엔 진짜"라고 말한다.';
+            r.summary = win ? '전 재산을 급등주에 걸고 두 배로 불렸다.' : '전 재산을 급등주에 걸고 반토막을 맞았다.'; } },
+        { id: 't3b', cat: '투자', icon: '💼', label: '목돈의 20%만 베팅', desc: '기회는 잡되, 인생은 걸지 않는다.', impact: 6,
+          hints: function (s) { return [{ text: '운 판정', tone: 'luck' }, { text: '성공 확률 ' + Math.round(chanceT3B(s) * 100) + '%', tone: 'luck' }, { text: '성공 +30%', tone: 'up' }, { text: '실패 -14%', tone: 'down' }]; },
+          apply: function (s, r) {
+            var win = Math.random() < chanceT3B(s);
+            s.netWorth = Math.round(s.netWorth * (win ? 1.30 : 0.86)); s.knowledge += 5; s.mental -= 4;
+            r.tag = win ? '💼 소액 베팅 성공!' : '💼 소액 베팅 실패…';
+            r.comment = win ? '20%만 걸었는데도 제법 묵직하다. 리스크 관리는 잃어도 다시 일어날 수 있게 한다.' : '20%만 걸었을 뿐인데도 아프다. 그래도 80%는 지켰다. 그게 투자의 시작이다.';
+            r.summary = win ? '목돈의 20%만 급등주에 태워 짭짤하게 벌었다.' : '목돈의 20%만 급등주에 태웠다가 손실을 봤다.'; } },
+        { id: 't3c', cat: '투자', icon: '🛡️', label: '무시하고 지수 ETF 적립', desc: '급등주는 잊는다. 시장 전체를 산다.', impact: 7,
+          hints: function () { return [{ text: '금융지식 +', tone: 'up' }, { text: '연 수익률 +0.8%p', tone: 'up' }]; },
+          apply: function (s, r) { s.knowledge += 10; s.mental += 3; s.extraRate += 0.008;
+            r.comment = '아무것도 안 한 것 같지만, 시장 전체를 샀다. 지루함이 복리의 다른 이름이다.';
+            r.summary = '급등주 유혹을 뿌리치고 지수 ETF 적립을 시작했다.'; } }
+      ]
+    },
+    {
+      kicker: '커리어 분기', icon: '🤖',
+      title: 'AI 부업 제안',
+      scene: '2030년. 회사에서도 "AI로 일하라"는 말이 나온다. 퇴근 후 두 시간, 뭘 할까?',
+      choices: [
+        { id: 't4a', cat: '부업', icon: '🤖', label: 'AI 자동화 부업 시작', desc: '밤마다 템플릿을 만들고 판다. 잠은 줄고 수입은 는다.', impact: 8,
+          hints: function () { return [{ text: '월 현금흐름 ++', tone: 'up' }, { text: '금융지식 +', tone: 'up' }, { text: '멘탈 --', tone: 'down' }]; },
+          apply: function (s, r) { s.cashflow += 500000; s.knowledge += 8; s.mental -= 12; s.sideBiz = true;
+            r.comment = '남는 시간을 파는 사람은 월급을 두 번 받는다. 대신 몸이 두 번 일한다.';
+            r.summary = '퇴근 후 AI 자동화 부업으로 두 번째 월급을 만들었다.'; } },
+        { id: 't4b', cat: '커리어', icon: '📈', label: '회사에서 AI 성과로 승진', desc: '회사 안에서 정면 돌파. 연봉 인상이 기다린다.', impact: 6,
+          hints: function () { return [{ text: '월 현금흐름 +', tone: 'up' }, { text: '금융지식 +', tone: 'up' }, { text: '멘탈 -', tone: 'down' }]; },
+          apply: function (s, r) { s.cashflow += 300000; s.knowledge += 5; s.mental -= 6; s.luck += 2;
+            r.comment = '조직에서 인정받는 건 느리지만 확실하다. 연봉은 조용히 올라간다.';
+            r.summary = '회사에서 AI 성과를 내고 승진해 연봉을 올렸다.'; } },
+        { id: 't4c', cat: '라이프', icon: '🏃', label: '퇴근 후 러닝·헬스 시작', desc: '돈은 안 늘지만 몸과 멘탈이 회복된다.', impact: 5,
+          hints: function () { return [{ text: '멘탈 ++', tone: 'up' }, { text: '운 +', tone: 'up' }]; },
+          apply: function (s, r) { s.mental += 18; s.luck += 5;
+            r.comment = '통장은 그대로지만 심박수가 정상으로 돌아왔다. 몸도 자산이다.';
+            r.summary = '퇴근 후 러닝으로 무너진 체력과 멘탈을 챙겼다.'; } }
+      ]
+    },
+    {
+      kicker: '돌발 이벤트', icon: '🧾',
+      title: '연말정산 환급금 68만 원',
+      scene: '2031년 2월. 연말정산 환급금 68만 원이 입금됐다. 없던 돈이 생기면 사람은 달라진다.',
+      choices: [
+        { id: 't5a', cat: '재테크', icon: '🏦', label: '전액 비상금 통장으로', desc: '3개월치 비상금. 이제 갑자기 일이 생겨도 안 흔들린다.', impact: 6,
+          hints: function () { return [{ text: '순자산 +68만', tone: 'up' }, { text: '비상금 확보', tone: 'ok' }]; },
+          apply: function (s, r) { s.netWorth += 680000; s.emergency = true; s.mental += 4;
+            r.comment = '비상금은 쓰라고 있는 게 아니다. 안 써도 되는 날을 위해 있다.';
+            r.summary = '연말정산 환급금을 비상금 통장에 그대로 묻었다.'; } },
+        { id: 't5b', cat: '재테크', icon: '📚', label: '재테크 강의·책에 투자', desc: '환급금 대부분을 내 머리에 넣는다.', impact: 7,
+          hints: function () { return [{ text: '금융지식 ++', tone: 'up' }, { text: '순자산 +8만', tone: 'up' }]; },
+          apply: function (s, r) { s.netWorth += 80000; s.knowledge += 15;
+            r.comment = '강의료가 아깝다는 사람은 대부분 강의를 안 듣는다. 지식은 배당을 준다.';
+            r.summary = '환급금 대부분을 재테크 공부에 투자했다.'; } },
+        { id: 't5c', cat: '소비', icon: '🛍️', label: '그동안 수고했으니 지른다', desc: '환급금은 공돈이 아니다. 그래도 지르면 기분은 난다.', impact: 3,
+          hints: function () { return [{ text: '멘탈 +', tone: 'up' }, { text: '순자산 +18만', tone: 'up' }]; },
+          apply: function (s, r) { s.netWorth += 180000; s.mental += 14; s.luck += 2;
+            r.comment = '환급금은 실은 내가 미리 낸 세금이다. 기분 좋게 사라졌다.';
+            r.summary = '환급금 절반을 "수고비"라며 쇼핑에 썼다.'; } }
+      ]
+    },
+    {
+      kicker: '주거 분기', icon: '🏠',
+      title: '월세방 탈출, 이사 갈까?',
+      scene: '2032년. 월세방 재계약 시즌이다. 통장에도 제법 목돈이 모였다. 이 집에서 계속 살까, 아니면 나갈까?',
+      choices: [
+        { id: 't6a', cat: '주거', icon: '🏢', label: '오피스텔로 이사', desc: '월세는 오르지만 매일의 기분이 달라진다.', impact: 5,
+          hints: function () { return [{ text: '멘탈 +', tone: 'up' }, { text: '월 현금흐름 -20만', tone: 'down' }, { text: '주거 → 오피스텔', tone: 'up' }]; },
+          apply: function (s, r) { s.cashflow -= 200000; s.mental += 12; s.housing = '오피스텔';
+            r.comment = '주거는 사치가 아니라 생산 설비다. 다만 월세 20만 원이 더 빠져나간다.';
+            r.summary = '오피스텔로 이사해 월세를 더 내고 삶의 질을 올렸다.'; } },
+        { id: 't6b', cat: '주거', icon: '🏠', label: '전세 아파트로 확장', desc: '전세대출 이자만 내면 월세는 0원. 대신 빚이 생긴다.', impact: 6,
+          hints: function () { return [{ text: '월 현금흐름 -12만', tone: 'down' }, { text: '멘탈 +', tone: 'up' }, { text: '주거 → 전세 아파트', tone: 'up' }]; },
+          apply: function (s, r) { s.cashflow -= 120000; s.knowledge += 3; s.mental += 8; s.housing = '전세 아파트';
+            r.comment = '월세를 이자로 바꿨다. 셈만 맞으면 남의 집에 살아도 내 집처럼 산다.';
+            r.summary = '전세대출로 아파트에 들어가 월세를 이자로 바꿨다.'; } },
+        { id: 't6c', cat: '주거', icon: '🏚️', label: '월세방에 계속 산다', desc: '가장 싸다. 대신 끝없는 겨울이 온다.', impact: 4,
+          hints: function () { return [{ text: '월 현금흐름 +8만', tone: 'up' }, { text: '멘탈 -', tone: 'down' }]; },
+          apply: function (s, r) { s.cashflow += 80000; s.mental -= 6;
+            r.comment = '그 집은 당신의 자존감보다 당신의 잔고를 더 많이 지켜줬다.';
+            r.summary = '가장 싼 월세방에 눌러앉아 고정비를 아꼈다.'; } }
+      ]
+    },
+    {
+      kicker: '위기 분기', icon: '⚠️',
+      title: '비상금 위기: 구조조정',
+      scene: '2033년. 회사가 구조조정을 발표했다. 3개월 무급휴직 또는 권고사직. 통장 잔고를 보면…',
+      choices: [
+        { id: 't7a', cat: '위기', icon: '🧯', label: '비상금으로 버틴다', desc: '비상금이 있으면 무사히 넘긴다. 없으면 카드빚으로 메운다.', impact: 7,
+          hints: function (s) { return [s.emergency ? { text: '✅ 비상금 있음', tone: 'ok' } : { text: '⚠ 비상금 없음 · -450만 위험', tone: 'warn' }]; },
+          apply: function (s, r) {
+            if (s.emergency) { s.mental += 4; s.knowledge += 3;
+              r.tag = '🧯 비상금 방어 성공';
+              r.comment = '비상금의 가치는 위기가 왔을 때만 보인다. 다행히 준비돼 있다.';
+              r.summary = '무급휴직 위기를 비상금으로 무사히 넘겼다.';
+            } else { s.netWorth -= 4500000; s.mental -= 12;
+              r.tag = '⚠ 비상금 없음 · 카드빚 발생';
+              r.comment = '비상금이 없으면 위기가 한 달 만에 빚으로 바뀐다. 450만 원이 순식간에 사라졌다.';
+              r.summary = '비상금 없이 위기를 맞아 카드빚 450만 원을 냈다.'; } } },
+        { id: 't7b', cat: '커리어', icon: '🚀', label: '이직 스퍼트', desc: '위기는 기회. 포트폴리오를 들고 판을 옮긴다.', impact: 7,
+          hints: function () { return [{ text: '월 현금흐름 +', tone: 'up' }, { text: '금융지식 +', tone: 'up' }, { text: '멘탈 -', tone: 'down' }]; },
+          apply: function (s, r) { s.cashflow += 220000; s.knowledge += 4; s.mental -= 12; s.luck += 3;
+            r.comment = '구조조정은 무서웠지만, 그 덕에 이력서를 뒤집어썼다. 연봉이 조용히 올랐다.';
+            r.summary = '구조조정을 기회로 삼아 이직해 연봉을 올렸다.'; } },
+        { id: 't7c', cat: '커리어', icon: '🤝', label: '회사에 남아 버틴다', desc: '성과급과 잔류를 약속받았다. 대신 야근이 길어진다.', impact: 4,
+          hints: function () { return [{ text: '월 현금흐름 +', tone: 'up' }, { text: '멘탈 -', tone: 'down' }]; },
+          apply: function (s, r) { s.cashflow += 60000; s.mental -= 12;
+            r.comment = '살아남았다. 통장은 견뎠고, 마음은 조금 낡았다.';
+            r.summary = '구조조정을 야근으로 버텨내며 자리를 지켰다.'; } }
+      ]
+    },
+    {
+      kicker: '투자 분기', icon: '💹',
+      title: '투자의 시간',
+      scene: '2034년. 이제 통장에 "목돈"이라 부를 만한 숫자가 보인다. 어떻게 굴릴까?',
+      choices: [
+        { id: 't8a', cat: '투자', icon: '📈', label: '미국 지수 ETF 적립 계속', desc: '사고, 지우고, 잊는다. 10년의 복리를 맡긴다.', impact: 7,
+          hints: function () { return [{ text: '금융지식 +', tone: 'up' }, { text: '연 수익률 +1.5%p', tone: 'up' }]; },
+          apply: function (s, r) { s.knowledge += 8; s.mental += 3; s.extraRate += 0.015; s.indexETF = true;
+            r.comment = '시장을 이기려 하지 않았다. 시장을 사는 쪽이 결국 이겼다.';
+            r.summary = '매달 지수 ETF를 적립하며 복리의 기계를 돌렸다.'; } },
+        { id: 't8b', cat: '투자', icon: '🏢', label: '배당주·리츠로 현금흐름 만들기', desc: '주가가 흔들려도 배당은 들어온다.', impact: 6,
+          hints: function () { return [{ text: '월 현금흐름 +18만', tone: 'up' }, { text: '금융지식 +', tone: 'up' }]; },
+          apply: function (s, r) { s.cashflow += 180000; s.knowledge += 5;
+            r.comment = '돈이 일하게 만들었다. 잠 잘 때도 통장에 잔돈이 떨어진다.';
+            r.summary = '배당주와 리츠에서 매달 현금흐름을 만들었다.'; } },
+        { id: 't8c', cat: '투자', icon: '🪙', label: '코인·레버리지에 승부', desc: '두 배 아니면 반토막. 심장이 먼저 튀어나온다.', impact: 9,
+          hints: function (s) { return [{ text: '운 판정', tone: 'luck' }, { text: '성공 확률 ' + Math.round(chanceT8(s) * 100) + '%', tone: 'luck' }, { text: '성공 ×2.4', tone: 'up' }, { text: '실패 ×0.35', tone: 'down' }]; },
+          apply: function (s, r) {
+            var win = Math.random() < chanceT8(s);
+            s.netWorth = Math.round(s.netWorth * (win ? 2.4 : 0.35)); s.mental -= 15;
+            r.tag = win ? '🪙 레버리지 성공!' : '🪙 레버리지 청산…';
+            r.comment = win ? '하늘이 도왔다. 다음에는 안 도울 수도 있다는 게 문제다.' : '레버리지는 달콤했다. 청산은 냉정했다.';
+            r.summary = win ? '코인·레버리지에 승부를 걸고 두 배로 불렸다.' : '코인·레버리지에 승부를 걸었다가 반토막을 맞았다.'; } }
+      ]
+    },
+    {
+      kicker: '커리어 분기', icon: '🧗',
+      title: '10년 차, 판을 바꿀까?',
+      scene: '2035년. 사회초년생이던 당신도 이제 10년 차가 다가온다. 이대로 버틸까, 판을 바꿀까?',
+      choices: [
+        { id: 't9a', cat: '커리어', icon: '💼', label: '더 큰 회사로 이직', desc: '연봉 점프. 안정과 돈을 동시에 잡는다.', impact: 6,
+          hints: function () { return [{ text: '월 현금흐름 ++', tone: 'up' }, { text: '금융지식 +', tone: 'up' }, { text: '멘탈 -', tone: 'down' }]; },
+          apply: function (s, r) { s.cashflow += 550000; s.knowledge += 3; s.mental -= 8;
+            r.comment = '직장은 계단이다. 한 칸씩 올라가면 어느새 다른 풍경이 보인다.';
+            r.summary = '더 큰 회사로 이직하며 연봉을 크게 끌어올렸다.'; } },
+        { id: 't9b', cat: '창업', icon: '🚀', label: '1인 창업 도전', desc: 'AI 자동화 서비스로 독립. 금융지식 60 이상이면 성공한다.', impact: 9,
+          hints: function (s) { return [s.knowledge >= 60 ? { text: '✅ 성공 조건 충족 (지식 60+)', tone: 'ok' } : { text: '⚠ 지식 60 미만 · -600만 위험', tone: 'warn' }]; },
+          apply: function (s, r) {
+            if (s.knowledge >= 60) { s.cashflow += 1000000; s.mental -= 14; s.luck += 5; s.founder = true;
+              r.tag = '🚀 1인 창업 성공!';
+              r.comment = '월급쟁이 껍질을 벗었다. 매출은 내 책임, 퇴근은 내 마음대로.';
+              r.summary = '1인 AI 자동화 창업에 성공해 판을 키웠다.';
+            } else { s.cashflow += 150000; s.netWorth -= 6000000; s.mental -= 16; s.founder = false;
+              r.tag = '💥 1인 창업 실패…';
+              r.comment = '준비 없이 뛰어들었다. 1년 만에 창고에 남은 건 경험과 빚뿐이었다.';
+              r.summary = '준비 없이 1인 창업에 뛰어들어 600만 원을 잃었다.'; } } },
+        { id: 't9c', cat: '부업', icon: '🎬', label: '콘텐츠 크리에이터 시작', desc: '주제는 "월세방에서 10억". 내 이야기를 판다.', impact: 5,
+          hints: function () { return [{ text: '월 현금흐름 +', tone: 'up' }, { text: '운 +', tone: 'up' }, { text: '멘탈 -', tone: 'down' }]; },
+          apply: function (s, r) { s.cashflow += 400000; s.mental -= 10; s.luck += 8; s.creator = true;
+            r.comment = '사람들은 정보보다 이야기를 산다. 당신의 10년이 콘텐츠가 됐다.';
+            r.summary = '월세방 탈출기를 콘텐츠로 만들어 수익을 냈다.'; } }
+      ]
+    },
+    {
+      kicker: '마지막 선택', icon: '🏁',
+      title: '마지막 한 수',
+      scene: '2036년. 2027년 월세방에서 시작한 지 10년. 마지막 한 수를 둘 시간이다.',
+      choices: [
+        { id: 't10a', cat: '투자', icon: '🔥', label: '전 자산 승부수', desc: '마지막이니 크게 간다. 반은 하늘, 반은 땅.', impact: 9,
+          hints: function (s) { return [{ text: '운 판정', tone: 'luck' }, { text: '성공 확률 ' + Math.round(chanceT10(s) * 100) + '%', tone: 'luck' }, { text: '성공 ×2.0', tone: 'up' }, { text: '실패 ×0.55', tone: 'down' }]; },
+          apply: function (s, r) {
+            var win = Math.random() < chanceT10(s);
+            s.netWorth = Math.round(s.netWorth * (win ? 2.0 : 0.55)); s.mental -= 10;
+            r.tag = win ? '🔥 승부수 성공!' : '🔥 승부수 실패…';
+            r.comment = win ? '마지막 한 수가 통했다. 인생은 타이밍이지만, 타이밍은 준비된 자에게 온다.' : '마지막 승부수가 물거품이 됐다. 욕심은 복리를 먹는 가장 빠른 방법이다.';
+            r.summary = win ? '마지막 해, 전 자산을 승부수에 걸고 크게 웃었다.' : '마지막 해, 전 자산을 승부수에 걸었다가 크게 울었다.'; } },
+        { id: 't10b', cat: '주거', icon: '🏠', label: '내 집 마련', desc: '순자산 2억 원 이상이면 자기 집을 산다. 월세 0원, 마음의 안정.', impact: 9,
+          locked: function (s) { return s.netWorth < 200000000; },
+          lockText: function (s) { return '🔒 순자산 2억 원 이상 필요 (현재 ' + fmtShort(s.netWorth) + '원)'; },
+          hints: function () { return [{ text: '순자산 2억+ 필요', tone: 'warn' }, { text: '주거 → 자가', tone: 'up' }, { text: '멘탈 +', tone: 'up' }]; },
+          apply: function (s, r) { s.housing = '자가'; s.mental += 12; s.cashflow += 100000;
+            r.comment = '열쇠 하나가 생겼다. 10년 전 월세방 창문 너머로 보던 그 집이다.';
+            r.summary = '10년 끝에 자기 이름의 집을 샀다.'; } },
+        { id: 't10c', cat: '라이프', icon: '🌿', label: '워라밸 선언', desc: '돈을 더 벌기보다 주 4일제로 삶을 되찾는다.', impact: 5,
+          hints: function () { return [{ text: '멘탈 ++', tone: 'up' }, { text: '운 +', tone: 'up' }, { text: '월 현금흐름 -25만', tone: 'down' }]; },
+          apply: function (s, r) { s.cashflow -= 250000; s.mental += 18; s.luck += 5;
+            r.comment = '통장은 조금 얇아졌고, 하루는 조금 길어졌다. 후회는 없다.';
+            r.summary = '마지막 해, 주 4일제를 택해 삶의 속도를 낮췄다.'; } }
+      ]
+    }
+  ];
+
+  /* =========================================================
+     ENDINGS (8)
+     ========================================================= */
+  var ENDINGS = {
+    legend: { id: 'legend', grade: 'S+', emoji: '🏆', title: '월세방의 전설', tag: '10억 자산 달성',
+      desc: '2027년 월세방에서 시작해 마침내 10억. 이제 당신의 이야기는 전설이 됐다.',
+      condition: '최종 순자산 10억 원 이상',
+      accent: '#fbbf24', badgeA: '#f59e0b', badgeB: '#fde68a', badgeText: '#451a03', glow: 'rgba(251,191,36,.34)',
+      ctaTitle: '10억을 만든 당신, 이제 시스템을 굴릴 차례',
+      recs: ['ai', 'calcRoi', 'planner'] },
+    freedom: { id: 'freedom', grade: 'S', emoji: '🕊️', title: '경제적 자유인', tag: '5억 자산 달성',
+      desc: '최종 순자산 5억 원. 월급 없이도 숨 쉴 수 있는 진짜 자유를 손에 넣었다.',
+      condition: '최종 순자산 5억 원 이상',
+      accent: '#5eead4', badgeA: '#0d9488', badgeB: '#5eead4', badgeText: '#042f2e', glow: 'rgba(94,234,212,.30)',
+      ctaTitle: '돈 걱정에서 벗어난 당신, 남은 건 유지와 확장',
+      recs: ['planner', 'calcTax', 'ai'] },
+    owner: { id: 'owner', grade: 'A', emoji: '🏠', title: '내 집 마련의 신화', tag: '자가 보유',
+      desc: '월세방에서 시작해 전세를 거쳐, 마침내 자기 이름의 집. 열쇠 하나가 인생의 무게를 바꿨다.',
+      condition: '마지막 해 "내 집 마련" 선택 (자가 보유)',
+      accent: '#60a5fa', badgeA: '#2563eb', badgeB: '#60a5fa', badgeText: '#eff6ff', glow: 'rgba(96,165,250,.30)',
+      ctaTitle: '내 집 마련 성공! 이제 대출·세금·현금흐름을 다듬을 때',
+      recs: ['planner', 'calcTax', 'calcSalary'] },
+    cashflow: { id: 'cashflow', grade: 'A', emoji: '🚀', title: '현금흐름 머신', tag: '월 현금흐름 250만+',
+      desc: '월 현금흐름 250만 원 돌파. 잠들어도 통장이 일하는 구조를 만들었다.',
+      condition: '월 현금흐름 250만 원 이상',
+      accent: '#38bdf8', badgeA: '#0284c7', badgeB: '#38bdf8', badgeText: '#082f49', glow: 'rgba(56,189,248,.30)',
+      ctaTitle: '월 현금흐름 머신! 이 흐름을 시스템으로 굳히세요',
+      recs: ['ai', 'calcRoi', 'planner'] },
+    investor: { id: 'investor', grade: 'B', emoji: '📈', title: '깨어있는 투자자', tag: '금융지식 75+',
+      desc: '금융지식 75+. 남의 말에 흔들리지 않고 자기 기준으로 굴릴 줄 안다.',
+      condition: '금융지식 75 이상',
+      accent: '#a78bfa', badgeA: '#7c3aed', badgeB: '#a78bfa', badgeText: '#f5f3ff', glow: 'rgba(167,139,250,.30)',
+      ctaTitle: '지식이 수익이 된 당신, 다음 단계로',
+      recs: ['calcRoi', 'ai', 'planner'] },
+    saver: { id: 'saver', grade: 'B', emoji: '🐷', title: '50/30/20 수호자', tag: '순자산 1.5억+',
+      desc: '순자산 1.5억 원. 화려하진 않아도 새지 않는 통장이 결국 이긴다.',
+      condition: '최종 순자산 1.5억 원 이상',
+      accent: '#34d399', badgeA: '#059669', badgeB: '#34d399', badgeText: '#022c22', glow: 'rgba(52,211,153,.28)',
+      ctaTitle: '새지 않는 통장이 이겼습니다. 이제 불리는 법을 더하세요',
+      recs: ['planner', 'calcTax', 'calcBudget'] },
+    worker: { id: 'worker', grade: 'C', emoji: '🐣', title: '성실한 월급루팡', tag: '무난한 10년',
+      desc: '10년을 성실히 버텼다. 나쁘지 않다. 다만 조금만 더 굴려볼 수 있었다.',
+      condition: '위 조건에 해당하지 않는 경우',
+      accent: '#cbd5e1', badgeA: '#475569', badgeB: '#94a3b8', badgeText: '#f8fafc', glow: 'rgba(148,163,184,.26)',
+      ctaTitle: '성실한 10년, 조금만 더 굴리면 등급이 바뀝니다',
+      recs: ['calcBudget', 'calcSalary', 'planner'] },
+    broke: { id: 'broke', grade: 'D', emoji: '💸', title: '유혹에 진 사람', tag: '통장과 멘탈의 와해',
+      desc: '돈을 쫓다 통장이 텅 비었거나, 멘탈이 먼저 바닥났다. 유혹을 이기지 못한 10년. 하지만 다시 일어설 수 있다.',
+      condition: '멘탈 12 이하 또는 최종 순자산 3천만 원 미만',
+      accent: '#f87171', badgeA: '#b91c1c', badgeB: '#f87171', badgeText: '#fef2f2', glow: 'rgba(248,113,113,.30)',
+      ctaTitle: '먼저 새는 돈부터 막아야 다시 일어섭니다',
+      recs: ['calcLiving', 'calcBudget', 'planner'] }
+  };
+  var ENDING_ORDER = ['legend', 'freedom', 'owner', 'cashflow', 'investor', 'saver', 'worker', 'broke'];
+
+  function evaluateEnding(s) {
+    if (s.mental <= 12 || s.netWorth < 30000000) return 'broke';
+    if (s.netWorth >= 1000000000) return 'legend';
+    if (s.netWorth >= 500000000) return 'freedom';
+    if (s.housing === '자가') return 'owner';
+    if (s.cashflow >= 2500000) return 'cashflow';
+    if (s.knowledge >= 75) return 'investor';
+    if (s.netWorth >= 150000000) return 'saver';
+    return 'worker';
+  }
+
+  /* =========================================================
+     PRODUCTS / CTA
+     ========================================================= */
+  var PRODUCTS = {
+    sample: { type: 'free', badge: '무료 샘플 · $0+', ico: '📥', name: '2027 가계부 무료 샘플', desc: '본편 맛보기. 1월 예시 데이터로 5분 만에 세팅해 보세요.', url: 'https://leechi40.gumroad.com/l/2027-budget-sample', rel: 'noopener' },
+    planner: { type: 'paid', badge: '$7.99 · 평생 소장', ico: '📘', name: '2027 가계부 올인원 플래너', desc: '오프라인 HTML 앱 + 엑셀·구글시트 + 5분 가이드. 구독·계정 없음.', url: 'https://leechi40.gumroad.com/l/2027-budget-planner', rel: 'noopener' },
+    ai: { type: 'paid', badge: '얼리버드 $24 · 정가 $29', ico: '🤖', name: 'AI 업무 자동화 실전 팩', desc: '반복 업무를 프롬프트·템플릿으로 줄이는 실전 묶음.', url: 'https://leechi40.gumroad.com/l/ai-automation-pack', rel: 'noopener' },
+    calcBudget: { type: 'free', badge: '무료 계산기', ico: '🧮', name: '50/30/20 가계부 계산기', desc: '월급을 필수지출·여가·저축으로 5초 만에 나눠 보기.', url: CALC_BASE, rel: 'noopener' },
+    calcSalary: { type: 'free', badge: '무료 계산기', ico: '💵', name: '연봉 실수령 계산기', desc: '연봉 계약서의 숫자가 통장에 얼마로 찍히는지 확인.', url: CALC_BASE + 'salary/', rel: 'noopener' },
+    calcTax: { type: 'free', badge: '무료 계산기', ico: '🧾', name: '연말정산 계산기', desc: '돌려받을 세금, 더 낼 세금을 미리 가늠해 보기.', url: CALC_BASE + 'year-end-tax/', rel: 'noopener' },
+    calcLiving: { type: 'free', badge: '무료 계산기', ico: '🏠', name: '생활비 진단 계산기', desc: '내 생활비가 어느 정도 수준인지 진단해 보기.', url: CALC_BASE + 'living-cost/', rel: 'noopener' },
+    calcRoi: { type: 'free', badge: '무료 계산기', ico: '⚙️', name: 'AI 자동화 ROI 계산기', desc: '자동화에 쓴 시간과 돈이 얼마로 돌아오는지 계산.', url: CALC_BASE + 'roi/', rel: 'noopener' }
+  };
+  var CALC_LINKS = [
+    { name: '50/30/20 가계부', url: CALC_BASE },
+    { name: '연봉 실수령', url: CALC_BASE + 'salary/' },
+    { name: '연말정산', url: CALC_BASE + 'year-end-tax/' },
+    { name: '생활비 진단', url: CALC_BASE + 'living-cost/' },
+    { name: 'AI 자동화 ROI', url: CALC_BASE + 'roi/' }
+  ];
+  var INF_COURSES = [
+    { ico: '📗', name: '엑셀 입문', desc: '엑셀이 처음이라면 이 강의부터', url: 'https://inf.run/7zcke' },
+    { ico: '📙', name: 'Tip으로 배우는 엑셀', desc: '실무에서 바로 쓰는 엑셀 꿀팁', url: 'https://inf.run/hs8c7' },
+    { ico: '📕', name: '직장인 세금 수업', desc: '연말정산·절세, 직장인이 꼭 알아야 할 세금', url: 'https://inf.run/FtWAV' },
+    { ico: '📘', name: '업무 자동화 AI 도입', desc: 'AI로 반복 업무를 줄이는 실전 방법', url: 'https://inf.run/CbnRr' }
+  ];
+  var HARUK_URL = 'https://harukkltem.github.io/harukkultem-site/';
+
+  /* =========================================================
+     STORAGE
+     ========================================================= */
+  function loadStore() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      var d = raw ? JSON.parse(raw) : null;
+      if (!d || typeof d !== 'object') d = {};
+      if (!d.endings || typeof d.endings !== 'object') d.endings = {};
+      if (!d.best) d.best = null;
+      if (typeof d.plays !== 'number') d.plays = 0;
+      return d;
+    } catch (e) { return { best: null, endings: {}, plays: 0 }; }
+  }
+  function saveStore() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) { /* ignore */ }
+  }
+
+  /* =========================================================
+     STATE
+     ========================================================= */
+  var state = null;
+  var trait = null;
+  var pending = null;
+  var sheetRaf = null;
+  var store = loadStore();
+
+  /* =========================================================
+     GAME FLOW
+     ========================================================= */
+  function rollTrait(avoidSame) {
+    var idx = Math.floor(Math.random() * TRAITS.length);
+    var guard = 0;
+    while (avoidSame && trait && TRAITS[idx].id === trait.id && guard++ < 12) {
+      idx = Math.floor(Math.random() * TRAITS.length);
+    }
+    trait = TRAITS[idx];
+    $('traitEmoji').textContent = trait.emoji;
+    $('traitName').textContent = trait.name;
+    $('traitDesc').textContent = trait.desc;
+  }
+
+  function showScreen(name) {
+    var map = { start: 'screen-start', game: 'screen-game', ending: 'screen-ending' };
+    Object.keys(map).forEach(function (k) { $(map[k]).hidden = (k !== name); });
+  }
+
+  function startNew() {
+    var t = trait || TRAITS[0];
+    state = {
+      trait: t.id,
+      startNW: START_NW, netWorth: START_NW, cashflow: START_CF,
+      knowledge: START_K, mental: START_M, luck: START_L,
+      extraRate: 0, housing: '월세방',
+      emergency: false, sideBiz: false, indexETF: false, founder: false, creator: false,
+      turn: 0, log: [], history: [],
+      totalSaving: 0, totalReturn: 0, peakNW: START_NW,
+      awaiting: false, finished: false, endingId: null, yearStartNW: START_NW
+    };
+    if (t.mods.netWorth) { state.netWorth += t.mods.netWorth; state.startNW += t.mods.netWorth; state.peakNW = state.startNW; }
+    if (t.mods.cashflow) state.cashflow += t.mods.cashflow;
+    if (t.mods.knowledge) state.knowledge += t.mods.knowledge;
+    if (t.mods.mental) state.mental += t.mods.mental;
+    if (t.mods.luck) state.luck += t.mods.luck;
+    showScreen('game');
+    renderTurn();
+    window.scrollTo(0, 0);
+  }
+
+  function updateHUD() {
+    if (!state) return;
+    $('hudTurn').textContent = (state.turn + 1) + '/' + TOTAL_TURNS;
+    $('hudYear').textContent = String(START_YEAR + state.turn);
+    $('hudHome').textContent = homeEmoji(state.housing) + ' ' + state.housing;
+    $('hudRank').textContent = rankLabel(state.netWorth);
+    $('hudNetWorth').textContent = fmtWon(state.netWorth);
+    var cf = $('hudCashflow');
+    cf.textContent = fmtSigned(state.cashflow);
+    cf.className = 'money-val ' + (state.cashflow >= 0 ? 'pos' : 'neg');
+    $('hudKnowledge').textContent = state.knowledge;
+    $('hudMental').textContent = state.mental;
+    $('hudLuck').textContent = state.luck;
+    $('barKnowledge').style.width = clamp(state.knowledge, 0, 100) + '%';
+    $('barMental').style.width = clamp(state.mental, 0, 100) + '%';
+    $('barLuck').style.width = clamp(state.luck, 0, 100) + '%';
+  }
+
+  function renderTurn() {
+    var t = TURNS[state.turn];
+    $('turnChapter').textContent = (state.turn + 1) + '년 차 · ' + (START_YEAR + state.turn);
+    $('turnKicker').textContent = t.kicker;
+    $('turnTitle').textContent = t.title;
+    $('turnEmoji').textContent = t.icon;
+    $('turnScene').textContent = t.scene;
+
+    var wrap = $('choices');
+    wrap.innerHTML = '';
+    t.choices.forEach(function (c, i) {
+      var locked = c.locked ? c.locked(state) : false;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'choice' + (locked ? ' locked' : '');
+      btn.setAttribute('data-idx', String(i));
+      btn.setAttribute('aria-label', c.cat + ': ' + c.label + (locked ? ' (잠김)' : ''));
+      if (locked) btn.disabled = true;
+      var hintHtml = '';
+      if (!locked && c.hints) {
+        hintHtml = '<span class="choice-hints">' + c.hints(state).map(function (h) {
+          return '<span class="hint ' + (h.tone || '') + '">' + escapeHtml(h.text) + '</span>';
+        }).join('') + '</span>';
+      }
+      btn.innerHTML =
+        '<span class="choice-ico" aria-hidden="true">' + c.icon + '</span>' +
+        '<span class="choice-main">' +
+          '<span class="cat-chip ' + catClass(c.cat) + '">' + escapeHtml(c.cat) + '</span>' +
+          '<span class="choice-label">' + escapeHtml(c.label) + '</span>' +
+          '<span class="choice-desc">' + escapeHtml(locked && c.lockText ? c.lockText(state) : c.desc) + '</span>' +
+          hintHtml +
+        '</span>' +
+        '<span class="choice-arrow" aria-hidden="true">' + (locked ? '🔒' : '→') + '</span>';
+      btn.addEventListener('click', function () { choose(i); });
+      wrap.appendChild(btn);
+    });
+    updateHUD();
+  }
+
+  function applyChoice(s, choice) {
+    var before = {
+      netWorth: s.netWorth, cashflow: s.cashflow, knowledge: s.knowledge,
+      mental: s.mental, luck: s.luck, housing: s.housing
+    };
+    var res = { deltas: [], comment: '', summary: '', tag: '' };
+    choice.apply(s, res);
+    s.knowledge = clamp(Math.round(s.knowledge), 0, 100);
+    s.mental = clamp(Math.round(s.mental), 0, 100);
+    s.luck = clamp(Math.round(s.luck), 0, 100);
+
+    if (s.netWorth !== before.netWorth) res.deltas.push({ ico: '💰', label: '순자산', text: fmtSigned(s.netWorth - before.netWorth), tone: s.netWorth > before.netWorth ? 'up' : 'down' });
+    if (s.cashflow !== before.cashflow) res.deltas.push({ ico: '💸', label: '월 현금흐름', text: fmtSigned(s.cashflow - before.cashflow), tone: s.cashflow > before.cashflow ? 'up' : 'down' });
+    if (s.knowledge !== before.knowledge) res.deltas.push({ ico: '📚', label: '금융지식', text: (s.knowledge > before.knowledge ? '+' : '-') + Math.abs(s.knowledge - before.knowledge), tone: s.knowledge > before.knowledge ? 'up' : 'down' });
+    if (s.mental !== before.mental) res.deltas.push({ ico: '🔥', label: '멘탈', text: (s.mental > before.mental ? '+' : '-') + Math.abs(s.mental - before.mental), tone: s.mental > before.mental ? 'up' : 'down' });
+    if (s.luck !== before.luck) res.deltas.push({ ico: '🍀', label: '운', text: (s.luck > before.luck ? '+' : '-') + Math.abs(s.luck - before.luck), tone: s.luck > before.luck ? 'up' : 'down' });
+    if (s.housing !== before.housing) res.deltas.push({ ico: '🏠', label: '주거', text: before.housing + ' → ' + s.housing, tone: 'up' });
+    return res;
+  }
+
+  function settleYear(s) {
+    var saving = s.cashflow * 12;
+    s.netWorth += saving;
+    var rate = clamp(0.04 + s.knowledge * 0.0005 + (s.mental - 50) * 0.0002 + (s.luck - 50) * 0.0002 + s.extraRate, 0, 0.14);
+    var ret = Math.round(Math.max(0, s.netWorth) * rate);
+    s.netWorth += ret;
+    s.totalSaving += saving;
+    s.totalReturn += ret;
+    s.peakNW = Math.max(s.peakNW, s.netWorth);
+    var hist = { year: START_YEAR + s.turn, saving: saving, ret: ret, rate: rate, endNW: s.netWorth };
+    s.history.push(hist);
+    return hist;
+  }
+
+  function choose(idx) {
+    if (!state || state.finished || state.awaiting) return;
+    var turn = TURNS[state.turn];
+    var choice = turn.choices[idx];
+    if (!choice) return;
+    if (choice.locked && choice.locked(state)) return;
+
+    var beforeYearNW = state.netWorth;
+    var res = applyChoice(state, choice);
+    state.log.push({
+      year: START_YEAR + state.turn, turn: state.turn, cat: choice.cat, icon: choice.icon,
+      label: choice.label, summary: res.summary, impact: choice.impact
+    });
+    var hist = settleYear(state);
+    hist.choice = choice.label;
+    hist.summary = res.summary;
+    hist.icon = choice.icon;
+    hist.cat = choice.cat;
+    hist.label = choice.label;
+
+    pending = { turn: state.turn, choice: choice, res: res, hist: hist, deltaNet: state.netWorth - beforeYearNW };
+    state.awaiting = true;
+    renderResultSheet();
+  }
+
+  function renderResultSheet() {
+    if (!pending) return;
+    var year = START_YEAR + pending.turn;
+    var res = pending.res, hist = pending.hist;
+    $('resIcon').textContent = pending.choice.icon;
+    $('resKicker').textContent = res.tag ? res.tag : (year + '년 · 선택 결과');
+    $('resTitle').textContent = pending.choice.label;
+    $('resComment').textContent = res.comment;
+    $('resDeltas').innerHTML = res.deltas.length
+      ? res.deltas.map(function (d) {
+          return '<div class="delta-row"><span class="d-ico" aria-hidden="true">' + d.ico + '</span><span class="d-label">' + escapeHtml(d.label) + '</span><span class="d-val ' + d.tone + '">' + escapeHtml(d.text) + '</span></div>';
+        }).join('')
+      : '<div class="delta-row"><span class="d-label">수치 변화 없음</span></div>';
+
+    $('settleYear').textContent = year + '년';
+    $('settleSaving').innerHTML = '<span>12개월 저축 <em>월 ' + escapeHtml(fmtSigned(state.cashflow)) + ' × 12</em></span><b>' + escapeHtml(fmtSigned(hist.saving)) + '</b>';
+    $('settleReturn').innerHTML = '<span>운용 수익 <em>연 ' + (hist.rate * 100).toFixed(1) + '% · 금융지식·멘탈·운 반영</em></span><b>' + escapeHtml(fmtSigned(hist.ret)) + '</b>';
+    $('settleTotal').textContent = fmtWon(state.netWorth);
+    $('settleChg').textContent = '1년 전보다 ' + fmtSigned(pending.deltaNet);
+    $('btnNext').textContent = pending.turn === TOTAL_TURNS - 1 ? '엔딩 확인하기 🏆' : (year + 1) + '년으로 →';
+
+    updateHUD();
+
+    var sheet = $('resultSheet');
+    if (sheetRaf) { cancelAnimationFrame(sheetRaf); sheetRaf = null; }
+    sheet.classList.remove('open');
+    sheet.hidden = false;
+    document.body.classList.add('locked');
+    $('sheetScroll').scrollTop = 0;
+    sheetRaf = requestAnimationFrame(function () {
+      sheetRaf = null;
+      if (state && state.awaiting) sheet.classList.add('open');
+    });
+  }
+
+  function closeSheet() {
+    var sheet = $('resultSheet');
+    if (sheetRaf) { cancelAnimationFrame(sheetRaf); sheetRaf = null; }
+    sheet.classList.remove('open');
+    document.body.classList.remove('locked');
+    setTimeout(function () { if (!sheet.classList.contains('open')) sheet.hidden = true; }, 220);
+  }
+
+  function nextTurn() {
+    if (!state || !state.awaiting) return;
+    state.awaiting = false;
+    var wasLast = pending && pending.turn === TOTAL_TURNS - 1;
+    pending = null;
+    closeSheet();
+    if (wasLast) { finishGame(); return; }
+    state.turn += 1;
+    renderTurn();
+    window.scrollTo(0, 0);
+  }
+
+  function finishGame() {
+    state.finished = true;
+    state.endingId = evaluateEnding(state);
+    var e = ENDINGS[state.endingId];
+    var prevBest = store.best;
+    var isNewBest = !prevBest || state.netWorth > prevBest.netWorth;
+    store.endings[state.endingId] = true;
+    store.plays = (store.plays || 0) + 1;
+    if (isNewBest) {
+      store.best = { netWorth: Math.round(state.netWorth), grade: e.grade, title: e.title, endingId: e.id, at: Date.now() };
+    }
+    saveStore();
+    renderEnding(isNewBest);
+    showScreen('ending');
+  }
+
+  /* =========================================================
+     ENDING RENDER
+     ========================================================= */
+  function getStory3() {
+    if (!state || !state.log || !state.log.length) {
+      return [
+        '2027 · 월세 45만 원 월세방에서 10년이 시작됐다.',
+        '2031 · 선택이 쌓여 순자산의 방향이 정해졌다.',
+        '2036 · 10년의 결산을 맞이했다.'
+      ];
+    }
+    var picks = state.log.slice().sort(function (a, b) { return b.impact - a.impact; }).slice(0, 3)
+      .sort(function (a, b) { return a.turn - b.turn; });
+    return picks.map(function (p) { return p.year + ' · ' + p.summary; });
+  }
+
+  function getTendency() {
+    var counts = {};
+    (state.log || []).forEach(function (l) { counts[l.cat] = (counts[l.cat] || 0) + 1; });
+    var sorted = Object.keys(counts).map(function (k) { return [k, counts[k]]; }).sort(function (a, b) { return b[1] - a[1]; });
+    var top = sorted.length ? sorted[0][0] : '재테크';
+    var map = {
+      '재테크': '알뜰 살림형', '주거': '알뜰 살림형', '투자': '과감한 투자형', '부업': '커리어 빌더형',
+      '커리어': '커리어 빌더형', '창업': '커리어 빌더형', '소비': '행복 추구형', '라이프': '워라밸 추구형', '위기': '위기 관리형'
+    };
+    return {
+      label: map[top] || '균형 잡힌 혼합형',
+      summary: sorted.map(function (p) { return p[0] + ' ' + p[1]; }).join(' · ') || '기록 없음'
+    };
+  }
+
+  function renderChart(accent) {
+    var vals = [state.startNW].concat(state.history.map(function (h) { return h.endNW; }));
+    var W = 360, H = 118, px = 10, py = 14;
+    var min = Math.min(0, Math.min.apply(null, vals));
+    var max = Math.max.apply(null, vals);
+    if (max === min) max = min + 1;
+    var span = max - min;
+    var n = vals.length;
+    var pts = vals.map(function (v, i) {
+      return [
+        px + (W - 2 * px) * (n > 1 ? i / (n - 1) : 0),
+        H - py - ((v - min) / span) * (H - 2 * py)
+      ];
+    });
+    var line = pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ');
+    var area = px + ',' + (H - py) + ' ' + line + ' ' + (W - px) + ',' + (H - py);
+    var last = pts[pts.length - 1];
+    var circles = pts.map(function (p) {
+      var isLast = (p === last);
+      return '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (isLast ? 4.4 : 2.2) + '" fill="' + (isLast ? accent : '#fff') + '" stroke="' + accent + '" stroke-width="1.8"/>';
+    }).join('');
+    $('chartWrap').innerHTML =
+      '<svg class="chart-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="2027년부터 2036년까지 순자산 변화 그래프">' +
+        '<defs><linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0%" stop-color="' + accent + '" stop-opacity=".34"/>' +
+          '<stop offset="100%" stop-color="' + accent + '" stop-opacity="0"/>' +
+        '</linearGradient></defs>' +
+        '<line x1="' + px + '" y1="' + (H - py) + '" x2="' + (W - px) + '" y2="' + (H - py) + '" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/>' +
+        '<polygon points="' + area + '" fill="url(#areaGrad)"/>' +
+        '<polyline points="' + line + '" fill="none" stroke="' + accent + '" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>' +
+        circles +
+      '</svg>';
+    $('chartMax').textContent = '최고 ' + fmtShort(max) + '원';
+  }
+
+  function recCard(key) {
+    var p = PRODUCTS[key];
+    var isFree = p.type === 'free';
+    return '<a class="rec-card' + (isFree ? ' free' : '') + '" href="' + p.url + '" target="_blank" rel="' + p.rel + '">' +
+      '<span class="rec-ico" aria-hidden="true">' + p.ico + '</span>' +
+      '<span class="rec-main">' +
+        '<span class="rec-badge">' + escapeHtml(p.badge) + '</span>' +
+        '<span class="rec-name">' + escapeHtml(p.name) + '</span>' +
+        '<span class="rec-desc">' + escapeHtml(p.desc) + '</span>' +
+      '</span>' +
+      '<span class="rec-go" aria-hidden="true">→</span>' +
+    '</a>';
+  }
+
+  function renderCTA(e) {
+    var freeRecs = e.recs.filter(function (k) { return PRODUCTS[k].type === 'free'; });
+    var paidRecs = e.recs.filter(function (k) { return PRODUCTS[k].type === 'paid'; });
+    var html = '' +
+      '<div class="cta-head">' +
+        '<div class="cta-kicker">NEXT STEP · 다음 스텝</div>' +
+        '<h3 class="cta-title">' + escapeHtml(e.ctaTitle) + '</h3>' +
+        '<p class="cta-sub">' + escapeHtml(e.grade) + '등급 「' + escapeHtml(e.title) + '」에게 추천하는 2027 재테크 도구입니다. 무료 도구부터 바로 써보세요.</p>' +
+      '</div>' +
+      '<div class="cta-group">' +
+        '<div class="cta-group-title">🎁 무료로 먼저 써보기</div>' +
+        recCard('sample') +
+        freeRecs.map(recCard).join('') +
+      '</div>' +
+      '<div class="cta-group">' +
+        '<div class="cta-group-title">💎 더 깊이 쓰고 싶다면</div>' +
+        paidRecs.map(recCard).join('') +
+      '</div>' +
+      '<div class="cta-more">' +
+        '<span>🧮 무료 계산기 전체 보기</span>' +
+        '<div class="calc-chips">' + CALC_LINKS.map(function (c) {
+          return '<a href="' + c.url + '" target="_blank" rel="noopener">' + escapeHtml(c.name) + '</a>';
+        }).join('') + '</div>' +
+      '</div>' +
+      '<section class="inflearn-block" aria-label="인프런 파트너스 강의 안내">' +
+        '<div class="affiliate-disclosure">' +
+          '<p class="disc-first">[이 링크를 통해 구매하시면 제가 수익을 받을 수 있어요. 🤗]</p>' +
+          '<p class="disc-legal">이 링크를 통해 구매가 이루어지면 일정 수수료를 지급받습니다.</p>' +
+        '</div>' +
+        '<div class="inf-kicker">📚 인프런 파트너스 강의 <span>(유료)</span></div>' +
+        '<p class="inf-notice">아래 강의는 인프런 파트너스 제휴 링크입니다. 필요할 때만 눌러 주세요.</p>' +
+        '<ul class="inf-list">' + INF_COURSES.map(function (c) {
+          return '<li><a href="' + c.url + '" target="_blank" rel="sponsored noopener">' +
+            '<span class="inf-ico" aria-hidden="true">' + c.ico + '</span>' +
+            '<span><b>' + escapeHtml(c.name) + '</b><i>' + escapeHtml(c.desc) + '</i></span>' +
+            '<em>강의 보기 →</em></a></li>';
+        }).join('') + '</ul>' +
+      '</section>' +
+      '<section class="hruk-block" aria-label="하루꿀템 상품 모음 안내">' +
+        '<p class="hruk-notice">이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>' +
+        '<a class="rec-card" href="' + HARUK_URL + '" target="_blank" rel="sponsored noopener">' +
+          '<span class="rec-ico" aria-hidden="true">🛍️</span>' +
+          '<span class="rec-main">' +
+            '<span class="rec-badge">쿠팡 파트너스 · 상품 모음</span>' +
+            '<span class="rec-name">하루꿀템 상품 모음</span>' +
+            '<span class="rec-desc">생활 꿀템을 카테고리별로 모아 둔 쇼핑 리스트.</span>' +
+          '</span>' +
+          '<span class="rec-go" aria-hidden="true">→</span>' +
+        '</a>' +
+      '</section>';
+    $('ctaSection').innerHTML = html;
+  }
+
+  function renderEnding(isNewBest) {
+    var s = state;
+    var e = ENDINGS[s.endingId];
+    var hero = $('endingHero');
+    hero.style.setProperty('--accent', e.accent);
+    hero.style.setProperty('--badgeA', e.badgeA);
+    hero.style.setProperty('--badgeB', e.badgeB);
+    hero.style.setProperty('--badgeText', e.badgeText);
+    hero.style.setProperty('--glow', e.glow);
+    $('endingGrade').textContent = e.grade;
+    $('endingTitle').textContent = e.title;
+    $('endingTag').textContent = e.emoji + ' ' + e.tag;
+    $('endingDesc').textContent = e.desc;
+    $('newBest').hidden = !isNewBest;
+
+    $('finalNW').textContent = fmtWon(s.netWorth);
+    $('finalNWSub').textContent = '월 현금흐름 ' + fmtSigned(s.cashflow) + ' · ' + (START_YEAR + TOTAL_TURNS - 1) + '년 기준';
+    $('finalHome').textContent = homeEmoji(s.housing) + ' ' + s.housing;
+    $('finalKnowledge').textContent = s.knowledge;
+    $('finalMental').textContent = s.mental;
+    $('finalLuck').textContent = s.luck;
+
+    renderChart(e.accent);
+
+    $('storyList').innerHTML = getStory3().map(function (line, i) {
+      var idx = line.indexOf(' · ');
+      var yr = idx >= 0 ? line.slice(0, idx) : '';
+      var txt = idx >= 0 ? line.slice(idx + 3) : line;
+      return '<li><span class="num">' + (i + 1) + '</span><span><b>' + escapeHtml(yr) + '</b> ' + escapeHtml(txt) + '</span></li>';
+    }).join('');
+
+    var tend = getTendency();
+    $('playSummary').innerHTML =
+      '<div class="sum-item"><span>총 저축 (10년)</span><b>' + escapeHtml(fmtSigned(s.totalSaving)) + '</b></div>' +
+      '<div class="sum-item"><span>운용 수익 합계</span><b>' + escapeHtml(fmtSigned(s.totalReturn)) + '</b></div>' +
+      '<div class="sum-item"><span>최고 순자산</span><b>' + escapeHtml(fmtWon(s.peakNW)) + '</b></div>' +
+      '<div class="sum-item"><span>선택 성향</span><b>' + escapeHtml(tend.label) + '</b></div>' +
+      '<div class="sum-item" style="grid-column:1/-1"><span>가장 많이 고른 선택</span><b>' + escapeHtml(tend.summary) + '</b></div>';
+
+    renderCTA(e);
+
+    $('timelineList').innerHTML = '<div class="timeline-body">' + s.history.map(function (h) {
+      return '<div class="tl-row"><span class="tl-year">' + h.year + '</span>' +
+        '<span class="tl-choice">' + escapeHtml((h.icon || '') + ' ' + (h.choice || '')) + ' — ' + escapeHtml(h.summary || '') + '</span>' +
+        '<span class="tl-nw">' + escapeHtml(fmtWon(h.endNW)) + '</span></div>';
+    }).join('') + '</div>';
+
+    $('sharePreview').hidden = true;
+    $('sharePreview').textContent = '';
+    $('cardPreviewWrap').hidden = true;
+    $('cardPreview').removeAttribute('src');
+    $('timelineBox').open = false;
+
+    updateCollectionUI();
+  }
+
+  /* =========================================================
+     SHARE / CANVAS CARD
+     ========================================================= */
+  function buildShareText() {
+    var s = state, e = ENDINGS[s.endingId];
+    var story = getStory3().map(function (line, i) { return (i + 1) + '. ' + line; }).join('\n');
+    return [
+      '🎮 월세방에서 10억까지 — 2027 재테크 커리어 시뮬레이터',
+      '',
+      e.emoji + ' 최종 등급: ' + e.grade + ' · ' + e.title,
+      '💰 최종 순자산: ' + fmtWon(s.netWorth),
+      '💸 월 현금흐름: ' + fmtSigned(s.cashflow),
+      '🏠 주거: ' + s.housing + ' · 금융지식 ' + s.knowledge + ' · 멘탈 ' + s.mental + ' · 운 ' + s.luck,
+      '',
+      '내 핵심 선택 3줄:',
+      story,
+      '',
+      '10년, 10번의 선택으로 당신의 등급은?',
+      '👉 ' + GAME_URL,
+      '#월세방에서10억까지 #2027재테크 #가계부'
+    ].join('\n');
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '0'; ta.style.opacity = '0'; ta.style.pointerEvents = 'none';
+      document.body.appendChild(ta);
+      ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy');
+      ta.remove();
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  function onCopyShare() {
+    var text = buildShareText();
+    copyText(text).then(function (ok) {
+      var prev = $('sharePreview');
+      prev.textContent = text;
+      prev.hidden = false;
+      toast(ok ? '공유 문구를 복사했어요! 카톡에 붙여넣기 하세요 🎉' : '자동 복사가 안 됐어요. 아래 문구를 길게 눌러 복사해 주세요.');
+    });
+  }
+  function onCopyLink() {
+    copyText(GAME_URL).then(function (ok) {
+      toast(ok ? '게임 링크를 복사했어요! 🔗' : '링크 복사에 실패했어요. 주소창의 링크를 복사해 주세요.');
+    });
+  }
+
+  function roundRect(ctx, x, y, w, h, r) {
+    var rr = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rr);
+    ctx.arcTo(x + w, y + h, x, y + h, rr);
+    ctx.arcTo(x, y + h, x, y, rr);
+    ctx.arcTo(x, y, x + w, y, rr);
+    ctx.closePath();
+  }
+  function setFont(ctx, weight, size) { ctx.font = weight + ' ' + size + 'px ' + FONT_STACK; }
+  function fitText(ctx, text, maxWidth) {
+    if (ctx.measureText(text).width <= maxWidth) return text;
+    var t = text;
+    while (t.length > 1 && ctx.measureText(t + '…').width > maxWidth) t = t.slice(0, -1);
+    return t + '…';
+  }
+
+  function drawCard() {
+    var c = $('cardCanvas');
+    c.width = 1080; c.height = 1350;
+    var ctx = c.getContext('2d');
+    var W = 1080, H = 1350;
+    var s = state, e = ENDINGS[s.endingId];
+
+    // background
+    var bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, '#0b1220');
+    bg.addColorStop(0.52, '#0e2426');
+    bg.addColorStop(1, '#0b1220');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+    var g1 = ctx.createRadialGradient(W - 60, 40, 0, W - 60, 40, 560);
+    g1.addColorStop(0, e.glow); g1.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g1; ctx.fillRect(0, 0, W, H);
+    var g2 = ctx.createRadialGradient(20, H - 20, 0, 20, H - 20, 520);
+    g2.addColorStop(0, 'rgba(20,184,166,.28)'); g2.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H);
+
+    ctx.textBaseline = 'alphabetic';
+    ctx.textAlign = 'left';
+
+    // header
+    setFont(ctx, 800, 30); ctx.fillStyle = '#5eead4';
+    ctx.fillText('2027 재테크 커리어 시뮬레이터', 72, 100);
+    setFont(ctx, 900, 58); ctx.fillStyle = '#f8fafc';
+    ctx.fillText('월세방에서 10억까지', 72, 178);
+    setFont(ctx, 800, 28); ctx.fillStyle = '#94a3b8'; ctx.textAlign = 'right';
+    ctx.fillText('2027 → 2036', W - 72, 100);
+    ctx.textAlign = 'left';
+
+    // grade badge
+    var bx = 72, by = 230, bs = 236;
+    var bgrad = ctx.createLinearGradient(bx, by, bx + bs, by + bs);
+    bgrad.addColorStop(0, e.badgeA); bgrad.addColorStop(1, e.badgeB);
+    roundRect(ctx, bx, by, bs, bs, 52); ctx.fillStyle = bgrad; ctx.fill();
+    ctx.save(); roundRect(ctx, bx, by, bs, bs, 52); ctx.clip();
+    ctx.fillStyle = 'rgba(255,255,255,.20)';
+    ctx.beginPath(); ctx.arc(bx + 52, by + 34, 118, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+    ctx.fillStyle = e.badgeText; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    setFont(ctx, 900, e.grade.length > 1 ? 128 : 150);
+    ctx.fillText(e.grade, bx + bs / 2, by + bs / 2 + 8);
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+
+    // title block
+    var tx = bx + bs + 40; // 348
+    setFont(ctx, 800, 28); ctx.fillStyle = '#94a3b8';
+    ctx.fillText('최종 등급 · 칭호', tx, 292);
+    setFont(ctx, 900, 62); ctx.fillStyle = '#f8fafc';
+    ctx.fillText(fitText(ctx, e.title, W - tx - 72), tx, 376);
+    setFont(ctx, 800, 30); ctx.fillStyle = e.accent;
+    ctx.fillText(fitText(ctx, e.emoji + ' ' + e.tag, W - tx - 72), tx, 438);
+
+    // divider
+    ctx.strokeStyle = 'rgba(255,255,255,.13)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(72, 512); ctx.lineTo(W - 72, 512); ctx.stroke();
+
+    // net worth
+    setFont(ctx, 800, 30); ctx.fillStyle = '#94a3b8';
+    ctx.fillText('최종 순자산', 72, 572);
+    var nwText = fmtWon(s.netWorth);
+    var nwSize = 86;
+    setFont(ctx, 900, nwSize);
+    while (ctx.measureText(nwText).width > W - 144 && nwSize > 46) { nwSize -= 4; setFont(ctx, 900, nwSize); }
+    ctx.fillStyle = e.accent;
+    ctx.fillText(nwText, 72, 664);
+
+    // cashflow row
+    setFont(ctx, 800, 34); ctx.fillStyle = '#94a3b8';
+    ctx.fillText('월 현금흐름', 72, 742);
+    setFont(ctx, 900, 42); ctx.fillStyle = s.cashflow >= 0 ? '#5eead4' : '#fca5a5'; ctx.textAlign = 'right';
+    ctx.fillText(fmtSigned(s.cashflow), W - 72, 742);
+    ctx.textAlign = 'left';
+
+    // 4 stat boxes
+    var stats = [
+      ['주거', homeEmoji(s.housing) + ' ' + s.housing],
+      ['금융지식', String(s.knowledge)],
+      ['멘탈', String(s.mental)],
+      ['운', String(s.luck)]
+    ];
+    var gap = 18, bw = (W - 144 - gap * 3) / 4, sy0 = 792, bh = 112;
+    stats.forEach(function (st, i) {
+      var x = 72 + i * (bw + gap);
+      roundRect(ctx, x, sy0, bw, bh, 22);
+      ctx.fillStyle = 'rgba(255,255,255,.07)'; ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,.11)'; ctx.lineWidth = 2; ctx.stroke();
+      ctx.textAlign = 'center';
+      setFont(ctx, 700, 23); ctx.fillStyle = '#94a3b8';
+      ctx.fillText(st[0], x + bw / 2, sy0 + 38);
+      var size = 34, val = st[1];
+      setFont(ctx, 900, size);
+      while (ctx.measureText(val).width > bw - 18 && size > 20) { size -= 2; setFont(ctx, 900, size); }
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillText(val, x + bw / 2, sy0 + 84);
+    });
+    ctx.textAlign = 'left';
+
+    // story 3 lines
+    setFont(ctx, 800, 29); ctx.fillStyle = '#94a3b8';
+    ctx.fillText('핵심 선택 스토리', 72, 968);
+    var story = getStory3().slice(0, 3);
+    var ly = 1024;
+    story.forEach(function (line, i) {
+      setFont(ctx, 900, 30); ctx.fillStyle = e.accent;
+      ctx.fillText(String(i + 1), 72, ly);
+      setFont(ctx, 700, 30); ctx.fillStyle = '#e2e8f0';
+      ctx.fillText(fitText(ctx, line, W - 72 - 118), 108, ly);
+      ly += 50;
+    });
+
+    // footer bar
+    ctx.fillStyle = 'rgba(255,255,255,.08)'; ctx.fillRect(0, 1200, W, H - 1200);
+    setFont(ctx, 800, 32); ctx.fillStyle = '#f8fafc';
+    ctx.fillText('나도 도전하기 →', 72, 1262);
+    setFont(ctx, 700, 26); ctx.fillStyle = '#5eead4'; ctx.textAlign = 'right';
+    ctx.fillText('2027 재테크 커리어 시뮬레이터', W - 72, 1262);
+    ctx.textAlign = 'left';
+    setFont(ctx, 700, 27); ctx.fillStyle = '#5eead4';
+    ctx.fillText('leechisang20-lgtm.github.io/2027-budget-calculator/game/', 72, 1312);
+
+    return c;
+  }
+
+  function downloadCard() {
+    try {
+      var c = drawCard();
+      var url = c.toDataURL('image/png');
+      var e = ENDINGS[state.endingId];
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = '월세방에서-10억까지_' + e.grade + '_' + e.title.replace(/\s+/g, '') + '.png';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      $('cardPreview').src = url;
+      $('cardPreviewWrap').hidden = false;
+      toast('결과 카드를 저장했어요! 🖼️');
+      return { ok: true, dataUrlLength: url.length };
+    } catch (err) {
+      console.error('card render failed:', err);
+      toast('이미지 생성에 실패했어요. 다시 시도해 주세요.');
+      return { ok: false, error: String(err) };
+    }
+  }
+
+  /* =========================================================
+     COLLECTION / TOAST
+     ========================================================= */
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2600);
+  }
+
+  function updateCollectionUI() {
+    var got = 0;
+    ENDING_ORDER.forEach(function (id) { if (store.endings && store.endings[id]) got++; });
+    $('collectionCountTop').textContent = got + '/' + TOTAL_ENDINGS;
+    $('collectionCount').textContent = got + '/' + TOTAL_ENDINGS;
+    $('hudCollectCount').textContent = got + '/' + TOTAL_ENDINGS;
+    if (store.best) {
+      $('bestRecord').textContent = '🏅 최고 기록: ' + store.best.grade + ' · ' + store.best.title + ' · ' + fmtWon(store.best.netWorth);
+    } else {
+      $('bestRecord').textContent = '🏅 최고 기록: 아직 없음 — 첫 도전을 기다리는 중';
+    }
+  }
+
+  function openCollection() {
+    var got = 0;
+    ENDING_ORDER.forEach(function (id) { if (store.endings && store.endings[id]) got++; });
+    var bestTxt = store.best
+      ? '최고 기록: ' + store.best.grade + ' · ' + store.best.title + ' · ' + fmtWon(store.best.netWorth)
+      : '아직 기록이 없어요. 첫 도전을 기다리는 중!';
+    $('modalBody').innerHTML =
+      '<div class="col-summary"><b>' + got + '/' + TOTAL_ENDINGS + '</b> 엔딩 달성 · ' + escapeHtml(bestTxt) + '<br>엔딩은 플레이 성향에 따라 달라집니다. 조건을 참고해 모두 모아 보세요!</div>' +
+      '<div class="col-list">' + ENDING_ORDER.map(function (id) {
+        var e = ENDINGS[id];
+        var has = !!(store.endings && store.endings[id]);
+        return '<div class="col-item' + (has ? ' got' : '') + '" style="--badgeA:' + e.badgeA + ';--badgeB:' + e.badgeB + ';--badgeText:' + e.badgeText + '">' +
+          '<span class="col-grade">' + (has ? e.grade : '?') + '</span>' +
+          '<div><b>' + (has ? e.emoji + ' ' + escapeHtml(e.title) : '??? (미달성)') + '</b>' +
+          '<p>' + (has ? escapeHtml(e.desc) : '조건: ' + escapeHtml(e.condition)) + '</p>' +
+          (has ? '<span class="cond">조건: ' + escapeHtml(e.condition) + '</span>' : '') +
+          '</div></div>';
+      }).join('') + '</div>';
+    $('modal').hidden = false;
+    document.body.classList.add('locked');
+  }
+  function closeCollection() {
+    $('modal').hidden = true;
+    document.body.classList.remove('locked');
+  }
+
+  /* =========================================================
+     INIT
+     ========================================================= */
+  function init() {
+    $('btnStart').addEventListener('click', startNew);
+    $('btnReroll').addEventListener('click', function () { rollTrait(true); });
+    $('btnNext').addEventListener('click', nextTurn);
+    $('btnCopy').addEventListener('click', onCopyShare);
+    $('btnCard').addEventListener('click', downloadCard);
+    $('btnCopyLink').addEventListener('click', onCopyLink);
+    $('btnRetry').addEventListener('click', function () {
+      showScreen('start');
+      rollTrait(true);
+      updateCollectionUI();
+      window.scrollTo(0, 0);
+    });
+    $('btnCollection').addEventListener('click', openCollection);
+    $('btnCollectionTop').addEventListener('click', openCollection);
+    $('hudCollect').addEventListener('click', openCollection);
+    $('btnModalClose').addEventListener('click', closeCollection);
+    $('modal').addEventListener('click', function (ev) {
+      if (ev.target && ev.target.getAttribute && ev.target.getAttribute('data-close') === '1') closeCollection();
+    });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && !$('modal').hidden) closeCollection();
+    });
+    rollTrait(false);
+    updateCollectionUI();
+  }
+
+  /* =========================================================
+     TEST / DEBUG API (read-only helpers + preview)
+     ========================================================= */
+  window.__bg = {
+    get state() { return state; },
+    get store() { return store; },
+    get pending() { return pending; },
+    startNew: startNew,
+    choose: choose,
+    nextTurn: nextTurn,
+    finishGame: finishGame,
+    renderEnding: renderEnding,
+    buildShareText: buildShareText,
+    drawCard: drawCard,
+    downloadCard: downloadCard,
+    copyShare: onCopyShare,
+    evaluateEnding: evaluateEnding,
+    TURNS: TURNS,
+    ENDINGS: ENDINGS,
+    ENDING_ORDER: ENDING_ORDER,
+    PRODUCTS: PRODUCTS,
+    TRAITS: TRAITS,
+    getStory3: getStory3,
+    setTrait: function (id) {
+      for (var i = 0; i < TRAITS.length; i++) { if (TRAITS[i].id === id) { trait = TRAITS[i]; return true; } }
+      return false;
+    },
+    previewEnding: function (id) {
+      if (!ENDINGS[id]) return false;
+      state.endingId = id;
+      state.finished = true;
+      renderEnding(false);
+      showScreen('ending');
+      window.scrollTo(0, 0);
+      return true;
+    }
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>
