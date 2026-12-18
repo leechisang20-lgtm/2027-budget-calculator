@@ -362,6 +362,7 @@
   .items-summary{background:#fff; border:1px solid var(--line); border-radius:14px; padding:10px 12px; font-size:12px; line-height:1.6; color:#334155; margin-bottom:4px}
   .items-summary b{color:#0f766e; font-weight:900}
   .items-summary .is-chips{display:flex; flex-wrap:wrap; gap:4px; margin-top:5px}
+  .items-summary .is-chips .eff-chip{white-space:normal; line-height:1.45; word-break:keep-all; max-width:100%}
 
   /* ---------- career tab ---------- */
   .career-current{background:#fff; border:1px solid var(--line); border-radius:18px; padding:14px; box-shadow:0 1px 2px rgba(15,23,42,.04), 0 10px 26px -22px rgba(15,23,42,.35)}
@@ -695,6 +696,46 @@
   .si-buy .btn.sell:hover{border-color:#ef4444}
   .fp-legend{display:flex; flex-wrap:wrap; gap:5px; margin-top:7px}
   .fp-legend span{font-size:10px; font-weight:800; color:#64748b; background:#fff; border:1px solid var(--line); border-radius:999px; padding:2px 7px}
+  /* ========== v3.5 additions: 주거 대출 · 이사 · 용품 소멸 ========== */
+  .loan-nw{background:#f8fafc; border:1px solid var(--line); border-radius:10px; padding:6px 8px; font-size:10.5px; font-weight:800; color:#334155; line-height:1.5; margin-bottom:6px}
+  .loan-nw b{color:#0f172a; font-variant-numeric:tabular-nums}
+  .loan-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:5px; margin:6px 0}
+  .loan-cell{background:#f8fafc; border:1px solid var(--line); border-radius:10px; padding:5px 7px; min-width:0}
+  .loan-cell i{display:block; font-style:normal; font-size:9px; font-weight:800; color:var(--muted); white-space:nowrap}
+  .loan-cell b{display:block; font-size:11.5px; font-weight:900; font-variant-numeric:tabular-nums; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .loan-cell.hot{background:#fff7ed; border-color:#fed7aa}
+  .loan-cell.hot b{color:#c2410c}
+  .loan-actions{display:flex; flex-wrap:wrap; gap:5px; margin-top:6px}
+  .loan-actions .btn{flex:1 1 64px}
+  .loan-note{font-size:10px; font-weight:800; color:var(--muted); margin:5px 0 0; line-height:1.45}
+  .mv-lead{font-size:10.5px; font-weight:800; color:#475569; line-height:1.5; margin:0 0 4px}
+  .mv-card{display:flex; flex-direction:column; gap:5px; padding:9px 10px; border:1px solid var(--line); border-radius:12px; margin-top:6px; background:#fff}
+  .mv-card.affordable{border-color:#99f6e4; background:#f0fdfa}
+  .mv-card.denied{opacity:.78}
+  .mv-head{display:flex; align-items:center; gap:7px; flex-wrap:wrap}
+  .mv-emoji{font-size:21px; line-height:1}
+  .mv-head b{font-size:13px; font-weight:900}
+  .mv-head em{font-style:normal; font-size:10px; font-weight:800; color:var(--muted)}
+  .mv-chips{display:flex; flex-wrap:wrap; gap:4px}
+  .mv-chip{font-size:10px; font-weight:800; background:#f1f5f9; border-radius:6px; padding:2px 6px; color:#334155; line-height:1.5; white-space:nowrap}
+  .mv-chip.loan{background:#eef2ff; color:#3730a3}
+  .mv-chip.warn{background:#fff7ed; color:#c2410c}
+  .mv-chip.ok{background:#ccfbf1; color:#0f766e}
+  .mv-actions{display:flex; gap:5px; flex-wrap:wrap}
+  .mv-actions .btn{flex:1 1 120px}
+  .mv-preview{background:#0f172a; color:#e2e8f0; border-radius:12px; padding:9px 11px; font-size:11.5px; margin:8px 0; line-height:1.5}
+  .mv-preview .row{display:flex; justify-content:space-between; gap:8px; padding:2px 0}
+  .mv-preview .row b{color:#fde68a; font-variant-numeric:tabular-nums; white-space:nowrap}
+  .mv-preview .row.bad b{color:#fca5a5}
+  .mv-preview .row.ok b{color:#5eead4}
+  .loan-range{width:100%; margin:8px 0 2px; accent-color:#0d9488; min-height:30px}
+  .loan-range-ends{display:flex; justify-content:space-between; font-size:10px; font-weight:800; color:var(--muted); margin-bottom:4px}
+  .modal-row{display:flex; justify-content:space-between; gap:8px; font-size:12px; font-weight:800; padding:4px 0; border-top:1px dashed var(--line)}
+  .modal-row b{font-variant-numeric:tabular-nums; white-space:nowrap}
+  .modal-sec-title.dispose{color:#475569}
+  .eff-chip.dispose{background:#e2e8f0; color:#334155}
+  .wear-txt.count{color:#b45309}
+  .btn.mini.rebuy{background:linear-gradient(135deg,#0d9488,#0f766e); color:#fff}
 </style>
 </head>
 <body>
@@ -712,8 +753,8 @@
     <div class="hero">
       <span class="hero-kicker">2027 재테크 커리어 시뮬레이터</span>
       <h1 class="hero-title">옥탑방에서<br><span class="gold">펜트하우스</span>까지</h1>
-      <p class="hero-sub">2027년 1월, 서울. 옥상 옥탑방에 사는 흙수저 사회초년생.<br>통장 잔고 50만~120만 원, 옥탑방에서 시작하는 10년.<br>월급에서 월세·관리비·식비·통신비와 차량 렌트·보험비까지 빼고, 스무 번의 선택이 당신의 직업과 살 집을 바꿉니다.</p>
-      <div class="hero-chips"><span>🕐 10년 · 20턴</span><span>🧾 현실 고정지출</span><span>💼 직업 10 · 성격 6</span><span>🚗 중고차·렌트</span><span>📐 도면 집꾸미기</span><span>🌪️ 돌발 시련</span><span>🎭 엔딩 8종</span><span>⚡ 약 5분</span></div>
+      <p class="hero-sub">2027년 1월, 서울. 옥상 옥탑방에 사는 흙수저 사회초년생.<br>통장 잔고 50만~120만 원, 옥탑방에서 시작하는 10년.<br>월급에서 월세·관리비·식비·통신비와 차량 렌트·보험비, 주거 대출 이자·원리금까지 빼고, 스무 번의 선택이 당신의 직업과 살 집을 바꿉니다.</p>
+      <div class="hero-chips"><span>🕐 10년 · 20턴</span><span>🧾 현실 고정지출</span><span>🏦 주거 대출</span><span>💼 직업 10 · 성격 6</span><span>🚗 중고차·렌트</span><span>📐 도면 집꾸미기</span><span>🛒 생활용품 16종</span><span>🌪️ 돌발 시련</span><span>🎭 엔딩 8종</span><span>⚡ 약 5분</span></div>
     </div>
 
     <div class="card job-card">
@@ -740,8 +781,9 @@
     <div class="info-grid">
       <div class="info-card"><div class="ii">🎯</div><b>매년 선택 2개</b><span class="it">상·하반기 스무 번의 선택</span></div>
       <div class="info-card"><div class="ii">🧾</div><b>현실 고정지출</b><span class="it">월세·관리비·식비·차량 렌트·보험비</span></div>
+      <div class="info-card"><div class="ii">🏦</div><b>주거 대출</b><span class="it">전세자금·주택담보대출 · 중도 상환</span></div>
       <div class="info-card"><div class="ii">📐</div><b>도면 집꾸미기</b><span class="it">탑다운 평면도에 가구 배치</span></div>
-      <div class="info-card"><div class="ii">💼</div><b>직업·성격 분기</b><span class="it">직업별 업무 실수 시련·노후·고장까지</span></div>
+      <div class="info-card"><div class="ii">🛒</div><b>노후 용품 소멸</b><span class="it">수리 대신 새로 구매 · 16종 용품</span></div>
     </div>
 
     <footer class="fineprint">재미로 즐기는 시뮬레이션입니다. 실제 투자 권유나 수익 보장이 아닙니다.<br>기록은 이 브라우저에만 저장됩니다.</footer>
@@ -799,7 +841,7 @@
           </div>
           <div class="choices-label">이번 반기의 선택 <span>하나를 고르세요</span></div>
           <div id="choices" class="choices"></div>
-          <p class="play-tip">💡 선택 전후 자유롭게 아래 <b>집 · 꾸미기 · 용품 · 연도</b> 탭을 둘러볼 수 있어요. HUD의 <b>고정지출 내역</b>을 누르면 월세·관리비·식비·통신비와 <b>차량 렌트·보험비</b>를 확인할 수 있어요.</p>
+          <p class="play-tip">💡 선택 전후 자유롭게 아래 <b>집 · 꾸미기 · 용품 · 연도</b> 탭을 둘러볼 수 있어요. HUD의 <b>고정지출 내역</b>을 누르면 월세·관리비·식비·통신비와 <b>차량 렌트·보험비 · 🏦 주거 대출 이자·원리금</b>을 확인할 수 있어요. <b>집</b> 탭에서 상위 주거로 이사·매수(대출)도 가능해요.</p>
         </div>
         <div id="playBetween" hidden>
           <div class="done-card">
@@ -829,7 +871,9 @@
         </div>
         <p class="home-desc" id="houseDesc"></p>
         <div class="home-chips" id="houseChips"></div>
+        <div class="int-panel" id="houseLoan"></div>
         <div class="int-panel" id="houseInterior"></div>
+        <div class="int-panel" id="houseMove"></div>
         <div class="view-switch" id="houseViewSwitch" role="tablist" aria-label="집 보기 전환"></div>
         <div id="houseScene"></div>
         <div class="effect-list" id="houseEffects"></div>
@@ -846,13 +890,13 @@
           </div>
           <button type="button" class="mini-return" data-goto="play">← 진행</button>
         </div>
-        <p class="pane-sub">위에서 내려다본 <b>집 도면</b> 위에 가구를 배치·이동·치우기 할 수 있어요. 구매한 가구는 순자산에서 결제됩니다. <b>이사하면 도면이 더 넓어집니다!</b> 오래 쓴 가구는 <b>노후·고장</b>으로 효과가 사라지니 상점의 <b>🔧 수리·교체</b>로 되살리세요.</p>
+        <p class="pane-sub">위에서 내려다본 <b>집 도면</b> 위에 가구를 배치·이동·치우기 할 수 있어요. 구매한 가구는 여유 자금(현금·투자)에서 결제됩니다. <b>이사하면 도면이 더 넓어집니다!</b> 오래 쓴 가구는 <b>노후·고장</b>으로 효과가 사라지고, 일정 턴이 지나면 <b>수명이 다해 폐기</b>돼요. 상점에서 <b>새 가구를 새로 구매</b>해 채우세요.</p>
         <div class="space-chips" id="decorSpaceChips" role="tablist" aria-label="꾸밀 공간 선택"></div>
         <div class="placing-banner" id="decorPlacing" hidden></div>
         <div id="decorScene"></div>
         <div class="tray-head">🪑 내가 가진 가구 <span id="decorOwnedMeta"></span></div>
         <div class="tray-grid" id="decorOwnedTray"></div>
-        <div class="shop-head">🛍️ 가구 상점 <span>자산에서 결제</span></div>
+        <div class="shop-head">🛍️ 가구 상점 <span>여유 자금(현금·투자)에서 결제 · 새 가구로 교체</span></div>
         <div class="shop-list" id="decorShop"></div>
       </section>
 
@@ -865,7 +909,7 @@
           </div>
           <button type="button" class="mini-return" data-goto="play">← 진행</button>
         </div>
-        <p class="pane-sub">개인용품은 구매하는 즉시 <b>장착</b>되어 스탯·현금흐름·이벤트 성공률에 반영됩니다. 차량은 <b>1턴부터</b> 구매·렌트 계약이 가능하고, 매달 나가는 <b>차량 렌트·보험비</b>가 고정지출에 별도로 잡힙니다. 용품·차량도 턴이 지나면 <b>노후·고장</b>으로 효과가 사라지고 정비·교체비가 붙습니다.</p>
+        <p class="pane-sub">개인용품·생활용품 <b>16종</b>은 구매하는 즉시 <b>장착</b>되어 스탯·현금흐름·이벤트 성공률에 반영됩니다. 차량은 <b>1턴부터</b> 구매·렌트 계약이 가능하고, 매달 나가는 <b>차량 렌트·보험비</b>가 고정지출에 별도로 잡힙니다. 용품은 수리 대신 <b>상점에서 새 제품을 새로 구매</b>해 교체하고, 노후 상태가 일정 턴 지나면 <b>수명이 다해 보유 목록에서 폐기</b>됩니다. 차량은 노후 시 정비·폐차를 선택합니다.</p>
         <div class="items-summary" id="itemsSummary"></div>
         <div class="tray-head">🚗 내 차고 <span id="vehiclesOwnedMeta"></span></div>
         <div class="shop-list" id="vehiclesOwned"></div>
@@ -873,7 +917,7 @@
         <div class="shop-list" id="vehiclesShop"></div>
         <div class="tray-head">🎒 보유·장착 중인 용품</div>
         <div class="shop-list" id="itemsOwned"></div>
-        <div class="shop-head">🛍️ 개인용품 상점 <span>자산에서 결제</span></div>
+        <div class="shop-head">🛍️ 개인용품·생활용품 상점 <span>여유 자금(현금·투자)에서 결제 · 16종</span></div>
         <div class="shop-list" id="itemsShop"></div>
       </section>
 
@@ -1028,6 +1072,18 @@
       <button class="modal-x" id="btnSlotClose" type="button" aria-label="닫기">✕</button>
     </div>
     <div class="modal-body" id="slotModalBody"></div>
+  </div>
+</div>
+
+<!-- move / loan modal (v3.5 주거 대출) -->
+<div id="moveModal" class="modal" hidden>
+  <div class="modal-backdrop" data-move-close="1"></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="moveModalTitle">
+    <div class="modal-head">
+      <h3 id="moveModalTitle">🏘️ 이사 · 대출 상담</h3>
+      <button class="modal-x" id="btnMoveClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body" id="moveModalBody"></div>
   </div>
 </div>
 
@@ -1230,6 +1286,10 @@
      ========================================================= */
   function hasItem(s, id) {
     if (!s || !s.ownedItems) return false;
+    if (id === 'laptop') {
+      /* v3.5: 업무용 노트북 3종(표준·가성비 보급형·전문가용) 중 노후가 아닌 하나라도 있으면 인정 */
+      return ['p_laptop', 'p_laptop_budget', 'p_laptop_pro'].some(function (lid) { return s.ownedItems.indexOf(lid) >= 0 && !isWornId(s, lid); });
+    }
     if (s.ownedItems.indexOf(id) >= 0) return !isWornId(s, id);
     if (id.indexOf('p_') !== 0 && typeof PERSONAL_MAP !== 'undefined' && PERSONAL_MAP['p_' + id]) {
       var pid = 'p_' + id;
@@ -1346,7 +1406,7 @@
       scene: function (s) {
         var head = '2027년 1월. 옥상 위 옥탑방. 겨울이면 물탱크 옆 바람이 문틈으로 들어오고, 보일러는 자주 잠긴다. 그래도 통장에 첫 월급이 찍혔다. ';
         var jobLine = '';
-        if (s.jobId === 'part') jobLine = '시급 1만 원에 주휴수당까지 더해 155만 원. 계산대에 서서 번 돈에서 옥상 월세 48만 원과 관리비 7만 원이 먼저 빠져나간다. ';
+        if (s.jobId === 'part') jobLine = '시급 1만 원에 주휴수당까지 더해 155만 원. 계산대에 서서 번 돈에서 옥상 월세 55만 원과 관리비 9만 원이 먼저 빠져나간다. ';
         else if (s.jobId === 'civil') jobLine = '첫 급여 명세서에 찍힌 실수령 190만 원 남짓. 공무원 연금과 건강보험료가 빠지고 나면 손에 쥐는 돈이 생각보다 얇다. ';
         else if (s.jobId === 'sales') jobLine = '기본급 200만 원에 작은 실적 수당이 얹혔다. 거래처 전화를 끊고 돌아온 밤, 이번 달 법인카드 사용액부터 떠오른다. ';
         else if (s.jobId === 'sme') jobLine = '월 205만 원. 잔업수당까지 더해 통장에 찍힌 숫자는 기대보다 작지만, 내 이름으로 받은 첫 월급이다. ';
@@ -1536,22 +1596,22 @@
       title: '옥탑방 탈출, 첫 이사',
       scene: '2029년 하반기. 옥탑방 재계약 시즌이다. 겨울엔 성에, 여름엔 냉방기 없는 옥상. 통장에도 제법 목돈이 모였다. 이 옥상에서 내려갈까, 아니면 한 번 더 버틸까?',
       choices: [
-        { id: 't6a', cat: '주거', icon: '🏘️', label: '원룸으로 이사 — 방 하나는 내 것', desc: '작지만 내 공간. 단칸 도면이 넓어지고 외관 꾸미기 자리가 늘어난다. 월세와 관리비, 식비가 함께 오른다.',
+        { id: 't6a', cat: '주거', icon: '🏘️', label: '원룸으로 이사 — 방 하나는 내 것', desc: '작지만 내 공간. 보증금 300만 원(전세자금대출 가능)과 이사비가 든다. 단칸 도면이 넓어지고 외관 꾸미기 자리가 늘어난다. 월세와 관리비, 식비가 함께 오른다.',
           impact: 6,
-          locked: function (s) { return s.netWorth < 5000000; },
-          lockText: function (s) { return '🔒 순자산 500만 원 이상 필요 (현재 ' + fmtShort(s.netWorth) + '원)'; },
+          locked: function (s) { return s.netWorth < 5000000 || !canAffordMove(s, '원룸'); },
+          lockText: function (s) { return '🔒 순자산 500만 원 이상 + 대출 한도 포함 이사 자금 필요 (현재 ' + fmtShort(s.netWorth) + '원)'; },
           hints: function () { return [{ text: '새로운 시작', tone: 'soft' }, { text: '집이 넓어지고 지갑은 얇아진다', tone: 'temp' }, { text: '생활비가 오른다', tone: 'temp' }]; },
-          apply: function (s, r) { s.netWorth -= 600000; mGain(s, 5); moveHousing(s, '원룸');
+          apply: function (s, r) { mGain(s, 5); var mv = moveInWithLoan(s, '원룸');
             r.comment = '첫 이사. 방 하나가 넓어지자 마음의 면적도 조금 넓어졌다. 다만 월세·관리비가 매달 더 빠져나간다.';
-            r.summary = '옥탑방을 떠나 원룸으로 첫 이사를 했다. (월세·관리비 상승)'; } },
-        { id: 't6b', cat: '주거', icon: '🏢', label: '오피스텔로 이사 — 삶의 질 업그레이드', desc: '보안·편의시설까지. 도면이 더 넓어지고 외관 3슬롯이 열린다. 월세와 관리비, 식비 부담이 크게 늘어난다.',
+            r.summary = '옥탑방을 떠나 원룸으로 첫 이사를 했다. (월세·관리비 상승)' + moveLoanNote(mv); } },
+        { id: 't6b', cat: '주거', icon: '🏢', label: '오피스텔로 이사 — 삶의 질 업그레이드', desc: '보안·편의시설까지. 보증금 500만 원(전세자금대출 가능)과 이사비가 든다. 도면이 더 넓어지고 외관 3슬롯이 열린다. 월세와 관리비, 식비 부담이 크게 늘어난다.',
           impact: 5,
-          locked: function (s) { return s.netWorth < 10000000; },
-          lockText: function (s) { return '🔒 순자산 1,000만 원 이상 필요 (현재 ' + fmtShort(s.netWorth) + '원)'; },
+          locked: function (s) { return s.netWorth < 10000000 || !canAffordMove(s, '오피스텔'); },
+          lockText: function (s) { return '🔒 순자산 1,000만 원 이상 + 대출 한도 포함 이사 자금 필요 (현재 ' + fmtShort(s.netWorth) + '원)'; },
           hints: function () { return [{ text: '삶의 질이 올라간다', tone: 'soft' }, { text: '지출이 꽤 클지도?', tone: 'temp' }, { text: '고정비 부담이 커진다', tone: 'temp' }]; },
-          apply: function (s, r) { s.netWorth -= 1200000; mGain(s, 7); kGain(s, 1); moveHousing(s, '오피스텔');
+          apply: function (s, r) { mGain(s, 7); kGain(s, 1); var mv = moveInWithLoan(s, '오피스텔');
             r.comment = '주거는 사치가 아니라 생산 설비다. 다만 월세와 관리비가 달마다 더 빠져나간다.';
-            r.summary = '오피스텔로 이사해 월세·관리비 부담이 늘고 삶의 질을 올렸다.'; } },
+            r.summary = '오피스텔로 이사해 월세·관리비 부담이 늘고 삶의 질을 올렸다.' + moveLoanNote(mv); } },
         { id: 't6c', cat: '주거', icon: '🏚️', label: '옥탑방에 계속 산다', desc: '가장 싸다. 대신 끝없는 겨울이 온다.', impact: 4,
           hints: function () { return [{ text: '고정비가 가벼워진다', tone: 'soft' }, { text: '지출이 꽤 줄어든다', tone: 'soft' }, { text: '겨울은 춥다', tone: 'temp' }]; },
           apply: function (s, r) { cutFixed(s, 'food', 40000); mLoss(s, 3);
@@ -1759,14 +1819,14 @@
       title: '넓히는 삶, 투룸으로?',
       scene: '2031년 하반기. 이제는 침실과 거실을 나눠 쓰고 싶다. 소파에 앉아 TV를 보고 싶다는 사소한 로망이 2년째 머릿속에 산다.',
       choices: [
-        { id: 't10a', cat: '주거', icon: '🚪', label: '투룸으로 이사 — 침실+거실 분리', desc: '드디어 공간이 나뉜다. 평면도에 침실과 거실이 따로 생긴다. 월세와 관리비, 식비가 오른다.',
+        { id: 't10a', cat: '주거', icon: '🚪', label: '투룸으로 이사 — 침실+거실 분리', desc: '드디어 공간이 나뉜다. 보증금 800만 원(전세자금대출 가능)과 이사비가 든다. 평면도에 침실과 거실이 따로 생긴다. 월세와 관리비, 식비가 오른다.',
           impact: 7,
-          locked: function (s) { return s.netWorth < 25000000; },
-          lockText: function (s) { return '🔒 순자산 2,500만 원 이상 필요 (현재 ' + fmtShort(s.netWorth) + '원)'; },
+          locked: function (s) { return s.netWorth < 25000000 || !canAffordMove(s, '투룸'); },
+          lockText: function (s) { return '🔒 순자산 2,500만 원 이상 + 대출 한도 포함 이사 자금 필요 (현재 ' + fmtShort(s.netWorth) + '원)'; },
           hints: function () { return [{ text: '새로운 공간', tone: 'soft' }, { text: '집이 넓어지고 지갑은 얇아진다', tone: 'temp' }, { text: '고정비 부담이 커진다', tone: 'temp' }]; },
-          apply: function (s, r) { s.netWorth -= 1500000; mGain(s, 7); moveHousing(s, '투룸');
+          apply: function (s, r) { mGain(s, 7); var mv = moveInWithLoan(s, '투룸');
             r.comment = '문 하나가 공간을 둘로 나눴다. 일하는 자리와 쉬는 자리가 분리되자 하루가 길어졌다. 월세·관리비도 조금 올랐다.';
-            r.summary = '투룸으로 이사해 침실과 거실을 따로 가졌다.'; } },
+            r.summary = '투룸으로 이사해 침실과 거실을 따로 가졌다.' + moveLoanNote(mv); } },
         { id: 't10b', cat: '재테크', icon: '💰', label: '지금 집 유지 + 차액을 투자', desc: '이사 대신 보증금·월세 차액을 투자로 돌린다.', impact: 6,
           hints: function () { return [{ text: '미래를 위한 투자', tone: 'soft' }, { text: '꾸준히 쌓이는 선택', tone: 'soft' }]; },
           apply: function (s, r) { addSide(s, 40000); s.extraRate += 0.0012; kGain(s, 3);
@@ -1905,13 +1965,13 @@
       title: '전세 아파트로 확장',
       scene: '2033년 하반기. 커진 통장만큼 집도 커지고 싶다. 전세 시장은 여전히 어렵지만, 월세를 이자로 바꾸는 계산이 머릿속을 맴돈다. 부동산 앱에는 "시세보다 3천만 원 싼 급매" 배너가 깜빡인다.',
       choices: [
-        { id: 't14a', cat: '주거', icon: '🏠', label: '전세 아파트로 이사 — 월세를 이자로', desc: '전세대출 이자만 내면 월세는 0원. 넓은 아파트 도면과 단지 외관이 따라온다. 관리비와 식비는 오른다.', impact: 7,
-          locked: function (s) { return s.netWorth < 60000000; },
-          lockText: function (s) { return '🔒 순자산 6,000만 원 이상 필요 (현재 ' + fmtShort(s.netWorth) + '원)'; },
+        { id: 't14a', cat: '주거', icon: '🏠', label: '전세 아파트로 이사 — 월세를 이자로', desc: '전세금 2억 5,000만 원 — 전세자금대출로 마련할 수 있다. 넓은 아파트 도면과 단지 외관이 따라온다. 관리비와 식비는 오른다.', impact: 7,
+          locked: function (s) { return s.netWorth < 60000000 || !canAffordMove(s, '전세 아파트'); },
+          lockText: function (s) { return '🔒 순자산 6,000만 원 이상 + 대출 한도 포함 전세 자금 필요 (현재 ' + fmtShort(s.netWorth) + '원)'; },
           hints: function () { return [{ text: '새로운 공간', tone: 'soft' }, { text: '집이 넓어지고 지갑은 얇아진다', tone: 'temp' }, { text: '고정비 부담이 커진다', tone: 'temp' }]; },
-          apply: function (s, r) { s.netWorth -= 2000000; kGain(s, 1); mGain(s, 5); moveHousing(s, '전세 아파트');
+          apply: function (s, r) { kGain(s, 1); mGain(s, 5); var mv = moveInWithLoan(s, '전세 아파트');
             r.comment = '월세를 이자로 바꿨다. 셈만 맞으면 남의 집에 살아도 내 집처럼 산다. 다만 관리비는 아파트 값이다.';
-            r.summary = '전세대출로 아파트에 들어가 월세를 이자로 바꿨다.'; } },
+            r.summary = '전세대출로 아파트에 들어가 월세를 이자로 바꿨다.' + moveLoanNote(mv); } },
         { id: 't14b', cat: '재테크', icon: '📈', label: '이사 보류 — 전세 자금을 투자로', desc: '지금 집에 남아 차액을 투자로 불린다.', impact: 6,
           hints: function () { return [{ text: '미래를 위한 투자', tone: 'soft' }, { text: '꾸준히 쌓이는 선택', tone: 'soft' }]; },
           apply: function (s, r) { s.extraRate += 0.0018; kGain(s, 2); addSide(s, 30000);
@@ -2116,22 +2176,22 @@
       title: '마지막 해, 내 집을 살까?',
       scene: '2036년 상반기. 10년 계획의 마지막 해. 통장에는 목돈이 모였고, 부동산 앱을 여는 시간이 부쩍 늘었다. 옥탑방 옥상을 떠올리며, 마지막 집을 고른다.',
       choices: [
-        { id: 't19a', cat: '주거', icon: '🏡', label: '자가 타운하우스 매수 — 취득세·이사비 포함', desc: '마당 있는 2층 타운하우스. 이제 내 마음대로 고쳐도 된다. 대신 매달 대출 원리금과 관리비가 무겁다.',
+        { id: 't19a', cat: '주거', icon: '🏡', label: '자가 타운하우스 매수 — 취득세·이사비 포함', desc: '마당 있는 2층 타운하우스. 매매가 4억 8,000만 원 — 주택담보대출로 매수한다. 이제 내 마음대로 고쳐도 된다. 대신 매달 대출 원리금과 관리비가 무겁다.',
           impact: 8,
-          locked: function (s) { return s.netWorth < 150000000; },
-          lockText: function (s) { return '🔒 순자산 1억 5,000만 원 이상 필요 (현재 ' + fmtShort(s.netWorth) + '원)'; },
+          locked: function (s) { return s.netWorth < 150000000 || !canAffordMove(s, '자가'); },
+          lockText: function (s) { return '🔒 순자산 1억 5,000만 원 이상 + 주택담보대출 한도 포함 매수 자금 필요 (현재 ' + fmtShort(s.netWorth) + '원)'; },
           hints: function () { return [{ text: '내 집 마련의 꿈', tone: 'soft' }, { text: '지출이 꽤 클지도?', tone: 'temp' }, { text: '집은 넓어지고 지갑은 얇아진다', tone: 'temp' }]; },
-          apply: function (s, r) { s.netWorth -= 5000000; mGain(s, 7); lGain(s, 2); moveHousing(s, '자가');
+          apply: function (s, r) { mGain(s, 7); lGain(s, 2); var mv = moveInWithLoan(s, '자가');
             r.comment = '열쇠 하나가 생겼다. 10년 전 옥탑방 창문 너머로 보던 그 집이다. 이제 매달 대출 원리금을 내지만, 그만큼 내 이름의 자산이 생겼다.';
-            r.summary = '10년 끝에 자기 이름의 타운하우스를 샀다.'; } },
-        { id: 't19b', cat: '주거', icon: '🌆', label: '펜트하우스 입주 — 보증금·이사비 포함', desc: '최상층 통유리와 루프탑 풀, 서울 스카이라인. 10년의 마지막 집. 월세와 관리비가 가장 무겁다.',
+            r.summary = '10년 끝에 자기 이름의 타운하우스를 샀다.' + moveLoanNote(mv); } },
+        { id: 't19b', cat: '주거', icon: '🌆', label: '펜트하우스 입주 — 보증금·이사비 포함', desc: '최상층 통유리와 루프탑 테라스, 서울 스카이라인. 보증금 1억 원(전세자금대출 가능)에 월세 380만 원. 10년의 마지막 집. 월세와 관리비가 가장 무겁다.',
           impact: 10,
-          locked: function (s) { return s.netWorth < 300000000; },
-          lockText: function (s) { return '🔒 순자산 3억 원 이상 필요 (현재 ' + fmtShort(s.netWorth) + '원)'; },
+          locked: function (s) { return s.netWorth < 300000000 || !canAffordMove(s, '펜트하우스'); },
+          lockText: function (s) { return '🔒 순자산 3억 원 이상 + 대출 한도 포함 보증금 필요 (현재 ' + fmtShort(s.netWorth) + '원)'; },
           hints: function () { return [{ text: '인생 역전의 기회', tone: 'soft' }, { text: '지출이 꽤 클지도?', tone: 'temp' }, { text: '고정비 부담이 커진다', tone: 'temp' }]; },
-          apply: function (s, r) { s.netWorth -= 8000000; mGain(s, 12); lGain(s, 5); moveHousing(s, '펜트하우스');
+          apply: function (s, r) { mGain(s, 12); lGain(s, 5); var mv = moveInWithLoan(s, '펜트하우스');
             r.comment = '옥탑방에서 펜트하우스까지. 서울의 야경이 창밖에 걸려 있다. 10년 전 옥상에서 보던 그 불빛이다. 다만 매달 나가는 월세·관리비는 최상층 값이다.';
-            r.summary = '옥탑방 출신의 마지막 집으로 펜트하우스에 입주했다.'; } },
+            r.summary = '옥탑방 출신의 마지막 집으로 펜트하우스에 입주했다.' + moveLoanNote(mv); } },
         { id: 't19c', cat: '재테크', icon: '🧾', label: '청약·매수 자금 계획 점검', desc: '청약통장을 점검하고 매수 자금 계획을 세운다.', impact: 5,
           hints: function () { return [{ text: '꾸준히 쌓이는 선택', tone: 'soft' }, { text: '공부가 되는 선택', tone: 'soft' }]; },
           apply: function (s, r) { kGain(s, 3); s.extraRate += 0.0011; mLoss(s, 1);
@@ -2280,17 +2340,26 @@
     floor: [850000, 1300000, 1800000, 2300000, 3200000, 3800000, 6200000],
     leak:  [1100000, 1700000, 2400000, 3100000, 4500000, 5200000, 8500000]
   };
-  /* v3.4 개인용품 내구도(턴) · 수리·교체비 · 노후 유지비 */
+  /* v3.5 생활용품 내구도(턴) · 노후 유지비 · 노후 후 폐기까지 턴 — 수리 없이 새로 구매해 교체 */
   var PERSONAL_WEAR = {
-    p_laptop: { life: 5, repair: 600000, wornFee: 60000 },
-    p_tablet: { life: 5, repair: 320000, wornFee: 25000 },
-    p_suit: { life: 6, repair: 250000, wornFee: 30000 },
-    p_hacks: { life: 6, repair: 100000, wornFee: 15000 },
-    p_sneakers: { life: 4, repair: 70000, wornFee: 15000 },
-    p_bike: { life: 6, repair: 160000, wornFee: 25000 },
-    p_headphones: { life: 5, repair: 160000, wornFee: 15000 },
-    p_phone: { life: 4, repair: 270000, wornFee: 30000 }
+    p_laptop: { life: 5, wornFee: 60000, disposeAfter: 2 },
+    p_laptop_budget: { life: 4, wornFee: 20000, disposeAfter: 2 },
+    p_laptop_pro: { life: 7, wornFee: 120000, disposeAfter: 2 },
+    p_tablet: { life: 5, wornFee: 25000, disposeAfter: 2 },
+    p_suit: { life: 6, wornFee: 30000, disposeAfter: 2 },
+    p_hacks: { life: 6, wornFee: 15000, disposeAfter: 2 },
+    p_sneakers: { life: 4, wornFee: 15000, disposeAfter: 2 },
+    p_bike: { life: 6, wornFee: 25000, disposeAfter: 2 },
+    p_headphones: { life: 5, wornFee: 15000, disposeAfter: 2 },
+    p_phone: { life: 4, wornFee: 30000, disposeAfter: 2 },
+    p_airfryer: { life: 5, wornFee: 15000, disposeAfter: 2 },
+    p_coffee: { life: 5, wornFee: 20000, disposeAfter: 2 },
+    p_robotvac: { life: 4, wornFee: 25000, disposeAfter: 2 },
+    p_airpurifier: { life: 5, wornFee: 20000, disposeAfter: 2 },
+    p_bedding: { life: 4, wornFee: 15000, disposeAfter: 2 },
+    p_camera: { life: 6, wornFee: 30000, disposeAfter: 2 }
   };
+  var DISPOSE_AFTER_DEFAULT = 2; /* v3.5: 노후 상태가 이 턴수만큼 지나면 수명이 다해 폐기 */
   /* v3.4 차량 노후·정비 — life 도달 시 큰 고장(수리 vs 폐차·해지), 중간 턴마다 소모품 정비 */
   var VEHICLE_WEAR = {
     v_usedcar: { life: 4, maintEvery: 2, maintCost: 140000, maintTitle: '중고차 소모품 정비',
@@ -2379,7 +2448,7 @@
       family: Math.max(4, 24 + (Math.floor((s.turn || 0) / 2) >= 2 ? 5 : 0) + (s.housing === '펜트하우스' ? 4 : 0) + (s.emergency ? -5 : 0)),
       interior: 12 + tier * 2 + Math.min(12, tenure * 1.1) + (wall < 50 ? 12 : 0) + (flr < 50 ? 12 : 0),
       crash: nw >= 6000000 ? 15 + (s.indexETF ? 6 : 0) + (s.extraRate > 0.002 ? 4 : 0) : 0,
-      auction: (tier >= 1 ? 8 + tier * 3 : 3) + (s.housing === '전세 아파트' ? 10 : 0) + (s.housing === '자가' ? 5 : 0)
+      auction: (tier >= 1 ? 8 + tier * 3 : 3) + (s.housing === '전세 아파트' ? 10 : 0) + (s.housing === '자가' ? 5 : 0) + (loanOf(s) ? 4 + Math.round((s.housingLoan.balance / Math.max(1, homeValueOf(s))) * 4) : 0)
     };
   }
   var TRIAL_MAX_RANDOM = 5; /* v3.4: 무작위 돌발 시련 한 판 최대 5회(차량 정비·고장은 별도) */
@@ -2494,13 +2563,28 @@
       var bondCap = Math.max(3000000, Math.round(Math.max(0, s.netWorth) * 0.5));
       var bondLoss = Math.min(rawBond, bondCap);
       var moveCost = rndBand(500000, 1200000);
+      var prevLoan = loanOf(s);
+      var prevLoanBal = prevLoan ? prevLoan.balance : 0;
+      var prevHomeVal = homeValueOf(s);
+      var isOwner = (h === '자가' || h === '펜트하우스') && prevHomeVal >= 100000000; /* v3.5: 매수자가 경매를 당한 경우 */
+      var homeLabel = (h === '자가') ? '내 집(자가)' : h;
+      var myLoanNote = prevLoanBal > 0 ? ' 🏦 주거 대출 잔액 ' + fmtShort(prevLoanBal) + '원은 정산 상환됐다.' : '';
       s.netWorth -= (bondLoss + moveCost); mLoss(s, 5);
+      /* v3.5: 경매 — 부동산 가치 소멸, 주거 대출은 낙찰대금·보증금 정산으로 상환(부족분은 손실에 포함) */
+      s.homeValue = 0;
+      if (s.housingLoan) { logLoan(s, '🏚️', prevLoan.product + ' 경매 정산 상환 — 잔액 ' + fmtShort(prevLoanBal) + '원'); s.housingLoan = null; }
       var downTo = tier2 > 0 ? Math.max(0, tier2 - Math.max(1, drop)) : 0;
       var newHome = HOUSING_ORDER[downTo];
       if (newHome !== h) moveHousing(s, newHome);
-      out.icon = '🏚️'; out.kicker = '돌발 시련 · 집 경매 위기'; out.title = (tier2 > 0 && newHome !== h) ? (h + '가 경매로 넘어갔다') : '집주인 빚으로 보증금이 묶였다';
-      out.text = '집주인이 빚을 못 갚아 살던 집이 경매에 나왔다. 보증금 ' + fmtShort(bondLoss) + '원을 날리고 이사비 ' + fmtShort(moveCost) + '원까지 썼다.' + ((tier2 > 0 && newHome !== h) ? ' 그날 밤 바로 ' + newHome + '(으)로 짐을 옮겼다.' : ' 당장 갈 곳이 없어 겨우 방을 구했다.');
-      out.summary = '돌발 시련: 집이 경매로 넘어가 보증금 ' + fmtShort(bondLoss) + '원을 잃었다.' + ((newHome !== h) ? ' ' + h + ' → ' + newHome + '(으)로 강제 이사했다.' : ' ' + h + '에서 근근이 버텼다.');
+      out.icon = '🏚️'; out.kicker = '돌발 시련 · 집 경매 위기';
+      out.title = (tier2 > 0 && newHome !== h) ? (homeLabel + (isOwner ? '이(가) 경매로 넘어갔다' : '가 경매로 넘어갔다')) : '집주인 빚으로 보증금이 묶였다';
+      if (isOwner) {
+        out.text = '집값이 급락하고 대출 부담이 겹치며 ' + homeLabel + '이(가) 경매에 넘어갔다. 급락한 값에 넘기며 손실 ' + fmtShort(bondLoss) + '원과 이사비 ' + fmtShort(moveCost) + '원을 썼다.' + myLoanNote + ((tier2 > 0 && newHome !== h) ? ' 그날 밤 바로 ' + newHome + '(으)로 짐을 옮겼다.' : ' 당장 갈 곳이 없어 겨우 방을 구했다.');
+        out.summary = '돌발 시련: ' + homeLabel + '이(가) 경매로 넘어가 손실 ' + fmtShort(bondLoss) + '원을 입었다.' + ((newHome !== h) ? ' ' + h + ' → ' + newHome + '(으)로 강제 이사했다.' : '');
+      } else {
+        out.text = '집주인이 빚을 못 갚아 살던 집이 경매에 나왔다. 보증금 ' + fmtShort(bondLoss) + '원을 날리고 이사비 ' + fmtShort(moveCost) + '원까지 썼다.' + myLoanNote + ((tier2 > 0 && newHome !== h) ? ' 그날 밤 바로 ' + newHome + '(으)로 짐을 옮겼다.' : ' 당장 갈 곳이 없어 겨우 방을 구했다.');
+        out.summary = '돌발 시련: 집이 경매로 넘어가 보증금 ' + fmtShort(bondLoss) + '원을 잃었다.' + ((newHome !== h) ? ' ' + h + ' → ' + newHome + '(으)로 강제 이사했다.' : ' ' + h + '에서 근근이 버텼다.');
+      }
       out.tag = '🏚️ 돌발 시련 · 집 경매 위기';
     } else if (type === 'vehmaint') {
       var ev = (s.wearQueue && s.wearQueue.length) ? s.wearQueue.shift() : null;
@@ -2560,25 +2644,21 @@
     if (it.price >= 350000) return 6;
     return 7;
   }
-  function furnRepairCost(it) {
-    if (!it) return 0;
-    return Math.max(30000, Math.round(it.price * 0.42 / 10000) * 10000);
-  }
   function personalLife(it) {
     if (!it) return 5;
     var w = PERSONAL_WEAR[it.id];
     return (w && w.life) ? w.life : 6;
   }
-  function personalRepairCost(it) {
-    if (!it) return 0;
-    var w = PERSONAL_WEAR[it.id];
-    if (w && w.repair) return w.repair;
-    return Math.max(30000, Math.round(it.price * 0.45 / 10000) * 10000);
-  }
   function personalWornFee(it) {
     var w = it ? PERSONAL_WEAR[it.id] : null;
     return (w && w.wornFee) ? w.wornFee : 0;
   }
+  function disposeAfterOf(id) {
+    if (PERSONAL_WEAR[id] && PERSONAL_WEAR[id].disposeAfter) return PERSONAL_WEAR[id].disposeAfter;
+    return DISPOSE_AFTER_DEFAULT;
+  }
+  function wornAgeOf(s, id) { return (s && s.wornAge && s.wornAge[id]) || 0; }
+  function turnsToDisposeOf(s, id) { return Math.max(0, disposeAfterOf(id) - wornAgeOf(s, id)); }
   function wearLifeOf(id) {
     if (FURN_MAP[id]) return furnLife(FURN_MAP[id]);
     if (VEHICLE_WEAR[id]) return VEHICLE_WEAR[id].life || 6;
@@ -2622,7 +2702,7 @@
       add(VEHICLE_MAP[id].name + ' 노후 정비 적립', vw.wornFee || 60000);
       if (s.jobId === 'delivery') add('배달 콜 페널티 · 차량 노후', 120000);
     });
-    if ((s.jobId === 'it' || s.jobId === 'free' || s.jobId === 'creator') && s.ownedItems.indexOf('p_laptop') >= 0 && isWornId(s, 'p_laptop')) {
+    if ((s.jobId === 'it' || s.jobId === 'free' || s.jobId === 'creator') && (isWornId(s, 'p_laptop') || isWornId(s, 'p_laptop_budget') || isWornId(s, 'p_laptop_pro'))) {
       add('느려진 노트북 · 부업·본업 수익 페널티', 150000);
     }
     if (s.jobId === 'delivery') {
@@ -2657,31 +2737,6 @@
     refreshAll();
     return true;
   }
-  function repairFurniture(id) {
-    var it = FURN_MAP[id]; if (!it || !state) return false;
-    if (!isWornId(state, id)) { toast('아직 새 상태예요.'); return false; }
-    var cost = furnRepairCost(it);
-    state.netWorth -= cost; state.totalSpent += cost; state.wearSpend = (state.wearSpend || 0) + cost;
-    state.wear[id] = 0;
-    if (isPlacedIn(state, id)) addEffect(state, it.effect, 1);
-    wearLogAdd(state, '🔧', it.name + ' 수리·교체', it.icon + ' ' + it.name + ' 수리·교체 — ' + fmtShort(cost) + '원');
-    toast('「' + it.name + '」 수리·교체 완료 — ' + fmtShort(cost) + '원 지출');
-    refreshAll();
-    return true;
-  }
-  function repairPersonalItem(id) {
-    var it = PERSONAL_MAP[id]; if (!it || it.vehicle || !state) return false;
-    if (state.ownedItems.indexOf(id) < 0) return false;
-    if (!isWornId(state, id)) { toast('아직 새 상태예요.'); return false; }
-    var cost = personalRepairCost(it);
-    state.netWorth -= cost; state.totalSpent += cost; state.wearSpend = (state.wearSpend || 0) + cost;
-    state.wear[id] = 0;
-    addEffect(state, it.effect, 1);
-    wearLogAdd(state, '🔧', it.name + ' 수리·교체', it.icon + ' ' + it.name + ' 수리·교체 — ' + fmtShort(cost) + '원');
-    toast('「' + it.name + '」 수리·교체 완료 — ' + fmtShort(cost) + '원 지출');
-    refreshAll();
-    return true;
-  }
   function repairVehicle(id) {
     var it = VEHICLE_MAP[id]; if (!it || !state) return false;
     if (state.ownedItems.indexOf(id) < 0) return false;
@@ -2690,6 +2745,7 @@
     var cost = Math.round((vw.severeCost || 1000000) * inflationFactor(state) / 10000) * 10000;
     state.netWorth -= cost; state.totalSpent += cost; state.wearSpend = (state.wearSpend || 0) + cost;
     state.wear[id] = 0;
+    if (state.vehMaintAge) state.vehMaintAge[id] = 0; /* v3.5 fix: 수리 후 소모품 정비 주기 초기화 */
     addEffect(state, it.effect, 1);
     wearLogAdd(state, '🔧', it.name + ' ' + (vw.repairLabel || '큰 수리'), it.icon + ' ' + it.name + ' ' + (vw.repairLabel || '큰 수리') + ' — ' + fmtShort(cost) + '원');
     toast('「' + it.name + '」 ' + (vw.repairLabel || '큰 수리') + ' 완료 — ' + fmtShort(cost) + '원 지출');
@@ -2707,9 +2763,28 @@
     if (state.vehMaintAge) delete state.vehMaintAge[id];
     var refund = vw.disposeRefund || 0;
     state.netWorth += refund;
+    recalc(state); /* v3.5 fix: 폐차 직후 HUD 고정지출·월 순저축 즉시 갱신 */
     wearLogAdd(state, '♻️', it.name + ' ' + (vw.disposeLabel || '처분'), it.icon + ' ' + it.name + ' ' + (vw.disposeLabel || '처분') + ' — ' + (refund ? fmtShort(refund) + '원 회수' : '환급 없음'));
     toast('「' + it.name + '」 ' + (vw.disposeLabel || '처분') + ' 완료' + (refund ? ' — ' + fmtShort(refund) + '원 회수' : '') + '. 내 차고에서 다른 차를 골라 보세요.');
     refreshAll();
+    return true;
+  }
+  /* v3.5: 수명이 다한 생활용품·가구를 보유 목록에서 완전히 삭제(폐기) */
+  function disposeItem(s, id) {
+    var fIt = FURN_MAP[id], pIt = PERSONAL_MAP[id];
+    var it = fIt || pIt; if (!it || !s) return false;
+    if (fIt) {
+      var arr = s.placed[fIt.space] || [];
+      for (var i = 0; i < arr.length; i++) { if (arr[i] === id) arr[i] = null; }
+      var oi = s.ownedFurn.indexOf(id); if (oi >= 0) s.ownedFurn.splice(oi, 1);
+    } else {
+      var pi = s.ownedItems.indexOf(id); if (pi >= 0) s.ownedItems.splice(pi, 1);
+    }
+    if (s.wear) delete s.wear[id];
+    if (s.wornAge) delete s.wornAge[id];
+    wearLogAdd(s, '🗑️', it.name + ' 수명 다해 폐기', it.icon + ' ' + it.name + ' — 수명이 다해 폐기됨 (보유 목록에서 삭제)');
+    (s.lastTickDisposed = s.lastTickDisposed || []).push({ id: id, name: it.name, icon: it.icon, kind: fIt ? 'furn' : 'item' });
+    recalc(s);
     return true;
   }
   function onBecomeWorn(s, id) {
@@ -2717,7 +2792,7 @@
     if (fIt) {
       if (isPlacedIn(s, id)) addEffect(s, fIt.effect, -1);
       mLoss(s, 2);
-      wearLogAdd(s, '🔧', fIt.name + ' 노후·고장', fIt.icon + ' ' + fIt.name + ' 노후·고장 — 효과 상실, 수리·교체 필요');
+      wearLogAdd(s, '🔧', fIt.name + ' 노후·고장', fIt.icon + ' ' + fIt.name + ' 노후·고장 — 효과 상실, 새 가구 구매 필요 (' + disposeAfterOf(id) + '턴 뒤 폐기)');
     } else if (VEHICLE_WEAR[id] && pIt) {
       addEffect(s, pIt.effect, -1);
       mLoss(s, 3);
@@ -2727,15 +2802,17 @@
     } else if (pIt) {
       addEffect(s, pIt.effect, -1);
       mLoss(s, 2);
-      wearLogAdd(s, '🔧', pIt.name + ' 노후', pIt.icon + ' ' + pIt.name + ' 노후 — 효과 상실, 수리·교체 필요');
+      wearLogAdd(s, '🔧', pIt.name + ' 노후', pIt.icon + ' ' + pIt.name + ' 노후 — 효과 상실, 새 제품 구매 필요 (' + disposeAfterOf(id) + '턴 뒤 폐기)');
     }
   }
   function tickWear(s) {
     if (!s) return;
     if (!s.wear) s.wear = {};
+    if (!s.wornAge) s.wornAge = {};
     if (!s.vehMaintAge) s.vehMaintAge = {};
     if (!s.wearQueue) s.wearQueue = [];
     if (!s.wearLog) s.wearLog = [];
+    s.lastTickDisposed = [];
     var ids = [];
     (s.ownedFurn || []).forEach(function (id) { ids.push(id); });
     (s.ownedItems || []).forEach(function (id) { ids.push(id); });
@@ -2743,7 +2820,14 @@
       if (!FURN_MAP[id] && !PERSONAL_MAP[id]) return;
       var life = wearLifeOf(id);
       var prev = s.wear[id] || 0;
-      if (prev >= life) return;
+      if (prev >= life) {
+        if (VEHICLE_WEAR[id]) return; /* 차량은 노후 후에도 정비·폐차 선택으로 유지 */
+        /* v3.5: 노후 상태로 일정 턴이 지나면 수명이 다해 보유 목록에서 폐기 */
+        var wa = (s.wornAge[id] || 0) + 1;
+        s.wornAge[id] = wa;
+        if (wa >= disposeAfterOf(id)) disposeItem(s, id);
+        return;
+      }
       var next = Math.min(life, prev + 1);
       s.wear[id] = next;
       if (next >= life) { onBecomeWorn(s, id); return; }
@@ -2774,26 +2858,33 @@
   var HOUSING_ORDER = ['옥탑방', '원룸', '오피스텔', '투룸', '전세 아파트', '자가', '펜트하우스'];
   var LIVING_BASE = 250000; /* 통신·교통·보험 등 기본 생활 고정비 */
   var HOUSING = {
-    '옥탑방': { tier: 0, emoji: '🏚️', pyeong: '6평', rent: 480000, maint: 70000, food: 450000, rentLabel: '월세', type: '단칸 옥상방',
-      desc: '옥상 위 단칸 옥탑방. 월세 48만 원, 관리비 7만 원. 겨울엔 창문에 성에가 끼지만, 그래도 여기서 시작한다.',
+    '옥탑방': { tier: 0, emoji: '🏚️', pyeong: '6평', rent: 550000, maint: 90000, food: 450000, rentLabel: '월세', type: '단칸 옥상방',
+      price: 500000, loanKind: 'jeonse', ltv: 0.8, moveFee: 300000,
+      desc: '옥상 위 단칸 옥탑방. 월세 55만 원, 관리비 9만 원. 겨울엔 창문에 성에가 끼지만, 그래도 여기서 시작한다.',
       spaces: { room: { slots: 6 }, exterior: { slots: 2 } } },
-    '원룸': { tier: 1, emoji: '🏘️', pyeong: '9평', rent: 650000, maint: 120000, food: 480000, rentLabel: '월세', type: '벽돌 빌라 원룸',
-      desc: '첫 자취방. 월세 65만 원, 관리비 12만 원. 방 하나에 주방이 붙어 있지만 단칸 도면이 한결 시원해졌다.',
+    '원룸': { tier: 1, emoji: '🏘️', pyeong: '9평', rent: 750000, maint: 140000, food: 480000, rentLabel: '월세', type: '벽돌 빌라 원룸',
+      price: 3000000, loanKind: 'jeonse', ltv: 0.8, moveFee: 600000,
+      desc: '첫 자취방. 월세 75만 원, 관리비 14만 원, 보증금 300만 원. 방 하나에 주방이 붙어 있지만 단칸 도면이 한결 시원해졌다.',
       spaces: { room: { slots: 7 }, exterior: { slots: 3 } } },
-    '오피스텔': { tier: 2, emoji: '🏢', pyeong: '12평', rent: 900000, maint: 240000, food: 520000, rentLabel: '월세', type: '유리 커튼월 오피스텔',
-      desc: '보안·편의시설 좋은 오피스텔. 월세 90만 원, 관리비 24만 원. 큰 창과 반짝이는 타일 바닥, 넓어진 원룸 도면.',
+    '오피스텔': { tier: 2, emoji: '🏢', pyeong: '12평', rent: 1000000, maint: 280000, food: 520000, rentLabel: '월세', type: '유리 커튼월 오피스텔',
+      price: 5000000, loanKind: 'jeonse', ltv: 0.8, moveFee: 1200000,
+      desc: '보안·편의시설 좋은 오피스텔. 월세 100만 원, 관리비 28만 원, 보증금 500만 원. 큰 창과 반짝이는 타일 바닥, 넓어진 원룸 도면.',
       spaces: { room: { slots: 8 }, exterior: { slots: 3 } } },
-    '투룸': { tier: 3, emoji: '🚪', pyeong: '17평', rent: 1050000, maint: 200000, food: 520000, rentLabel: '월세', type: '테라스 빌라 투룸',
-      desc: '침실과 거실이 나뉘었다. 월세 105만 원, 관리비 20만 원. 드디어 손님을 부를 수 있는 거실이 생겼다.',
+    '투룸': { tier: 3, emoji: '🚪', pyeong: '17평', rent: 1200000, maint: 240000, food: 520000, rentLabel: '월세', type: '테라스 빌라 투룸',
+      price: 8000000, loanKind: 'jeonse', ltv: 0.8, moveFee: 1500000,
+      desc: '침실과 거실이 나뉘었다. 월세 120만 원, 관리비 24만 원, 보증금 800만 원. 드디어 손님을 부를 수 있는 거실이 생겼다.',
       spaces: { room: { slots: 6 }, living: { slots: 8 }, exterior: { slots: 4 } } },
-    '전세 아파트': { tier: 4, emoji: '🏠', pyeong: '26평', rent: 1250000, maint: 350000, food: 560000, rentLabel: '전세 이자', type: '전세 아파트',
-      desc: '전세대출 이자 125만 원, 관리비 35만 원. 월세는 0원이지만 이자와 관리비가 매달 나간다. 넓은 거실과 발코니가 따라온다.',
+    '전세 아파트': { tier: 4, emoji: '🏠', pyeong: '26평', rent: 1400000, maint: 400000, food: 560000, rentLabel: '전세 주거비', type: '전세 아파트',
+      price: 250000000, loanKind: 'jeonse', ltv: 0.8, moveFee: 2000000,
+      desc: '전세금 2억 5,000만 원 — 전세자금대출로 마련할 수 있다. 월 전세 주거비 140만 원, 관리비 40만 원. 넓은 거실과 발코니가 따라온다.',
       spaces: { room: { slots: 6 }, living: { slots: 8 }, exterior: { slots: 4 } } },
-    '자가': { tier: 5, emoji: '🏡', pyeong: '33평', rent: 1750000, maint: 420000, food: 600000, rentLabel: '대출 원리금', type: '마당 있는 타운하우스',
-      desc: '열쇠 하나가 생겼다. 대출 원리금 175만 원, 관리비 42만 원. 이제 내 마음대로 고쳐도 된다.',
+    '자가': { tier: 5, emoji: '🏡', pyeong: '33평', rent: 1900000, maint: 480000, food: 600000, rentLabel: '주택 유지비', type: '마당 있는 타운하우스',
+      price: 480000000, loanKind: 'mortgage', ltv: 0.7, moveFee: 5000000,
+      desc: '열쇠 하나가 생겼다. 매매가 4억 8,000만 원 — 주택담보대출로 매수할 수 있다. 월 주택 유지비(재산세·수선·보험) 190만 원, 관리비 48만 원. 이제 내 마음대로 고쳐도 된다.',
       spaces: { room: { slots: 6 }, living: { slots: 8 }, exterior: { slots: 5 } } },
-    '펜트하우스': { tier: 6, emoji: '🌆', pyeong: '64평', rent: 3400000, maint: 850000, food: 700000, rentLabel: '월세', type: '최상층 펜트하우스',
-      desc: '최상층 통유리와 루프탑 테라스. 월세 340만 원, 관리비 85만 원. 서울 스카이라인이 집 안으로 들어온다.',
+    '펜트하우스': { tier: 6, emoji: '🌆', pyeong: '64평', rent: 3800000, maint: 950000, food: 700000, rentLabel: '월세', type: '최상층 펜트하우스',
+      price: 100000000, loanKind: 'jeonse', ltv: 0.8, moveFee: 8000000,
+      desc: '최상층 통유리와 루프탑 테라스. 월세 380만 원, 관리비 95만 원, 보증금 1억 원. 서울 스카이라인이 집 안으로 들어온다.',
       spaces: { room: { slots: 8 }, living: { slots: 8 }, terrace: { slots: 6 }, exterior: { slots: 5 } } }
   };
   var SPACE_ORDER = ['exterior', 'room', 'living', 'terrace'];
@@ -2815,6 +2906,201 @@
   }
   function interiorSpaces(h) {
     return houseSpaces(h).filter(function (k) { return k !== 'exterior'; });
+  }
+
+  /* =========================================================
+     v3.5 HOUSING LOAN — 전세자금대출 / 주택담보대출
+     순자산 = 현금·투자 + 부동산 가치 − 대출 잔액
+     ========================================================= */
+  var LOAN_RATE_MIN = 4.2, LOAN_RATE_MAX = 4.9;
+  var LOAN_JOB_RATE = { part: 0.40, civil: -0.20, sales: 0.05, sme: 0.0, it: -0.10, free: 0.15, nurse: -0.10, delivery: 0.25, creator: 0.20, shop: 0.10, founder: 0.30, proinvestor: 0.30 };
+  var LOAN_JOB_MULT = { part: 5.0, civil: 10.0, sales: 7.5, sme: 8.1, it: 9.4, free: 6.9, nurse: 8.8, delivery: 6.3, creator: 6.3, shop: 7.5, founder: 3.8, proinvestor: 3.8 };
+  var LOAN_PERS_RATE = { planner: -0.15, realist: -0.10, workaholic: 0.0, climber: 0.05, optimist: 0.10, gambler: 0.30 };
+  var LOAN_PERS_MULT = { planner: 1.10, realist: 1.05, workaholic: 1.0, climber: 1.0, optimist: 0.95, gambler: 0.80 };
+  var MORTGAGE_TERM_MONTHS = 360; /* 주택담보대출 원리금균등 30년 */
+
+  function homeValueOf(s) { return (s && s.homeValue) ? Math.max(0, s.homeValue) : 0; }
+  function loanOf(s) { return (s && s.housingLoan && s.housingLoan.balance > 0) ? s.housingLoan : null; }
+  function loanBalanceOf(s) { var L = loanOf(s); return L ? L.balance : 0; }
+  function spendableCash(s) { return s ? Math.round((s.netWorth || 0) - homeValueOf(s) + loanBalanceOf(s)) : 0; }
+  function loanProductFor(homeName) {
+    var h = housingCfg(homeName);
+    if (h.loanKind === 'mortgage') {
+      return { kind: 'mortgage', name: '주택담보대출', sub: '매매가 담보 · 원리금균등 30년', termMonths: MORTGAGE_TERM_MONTHS, ltv: h.ltv || 0.7 };
+    }
+    return { kind: 'jeonse', name: '전세자금대출', sub: (homeName === '전세 아파트' ? '전세금 담보 · 이자만 납부' : '보증금 담보 · 이자만 납부'), termMonths: 0, ltv: h.ltv || 0.8 };
+  }
+  function loanRateFor(s, homeName) {
+    var h = housingCfg(homeName);
+    var base = (h.loanKind === 'mortgage') ? 4.60 : 4.35;
+    var r = base + (LOAN_JOB_RATE[s.jobId] || 0) + (LOAN_PERS_RATE[s.pers] || 0);
+    if (s.knowledge >= 70) r -= 0.10; else if (s.knowledge < 30) r += 0.10;
+    r = Math.round(r * 100) / 100;
+    return clamp(r, LOAN_RATE_MIN, LOAN_RATE_MAX);
+  }
+  function loanLimitFor(s, homeName) {
+    var h = housingCfg(homeName);
+    var price = h.price || 0;
+    if (!price) return 0;
+    var prod = loanProductFor(homeName);
+    var ltvCap = Math.floor(price * prod.ltv / 10000) * 10000;
+    var annual = Math.max(0, (s.salary || 0) * 12);
+    var mult = (LOAN_JOB_MULT[s.jobId] != null ? LOAN_JOB_MULT[s.jobId] : 5.5) * (LOAN_PERS_MULT[s.pers] || 1);
+    var kAdj = 1 + clamp(((s.knowledge || 0) - 30) * 0.004, -0.12, 0.24);
+    var assetAdj = 1 + clamp((Math.max(0, s.netWorth || 0) / price) * 0.15, 0, 0.15);
+    var incomeCap = Math.floor(annual * mult * kAdj * assetAdj / 10000) * 10000;
+    return Math.max(0, Math.min(ltvCap, incomeCap));
+  }
+  function annuityPayment(principal, annualRatePct, months) {
+    principal = Math.max(0, principal); months = Math.max(1, months);
+    if (principal <= 0) return 0;
+    var r = annualRatePct / 100 / 12;
+    if (r <= 0) return Math.ceil(principal / months);
+    var f = Math.pow(1 + r, months);
+    return Math.round(principal * r * f / (f - 1));
+  }
+  function refreshLoanFields(L) {
+    if (!L) return;
+    L.monthlyInterest = Math.round(L.balance * L.rate / 100 / 12);
+    if (L.kind === 'mortgage') {
+      L.monthlyPrincipal = Math.max(0, Math.min(L.balance, (L.monthlyPayment || 0) - L.monthlyInterest));
+      L.monthlyTotal = (L.monthlyPayment || 0);
+    } else {
+      L.monthlyPrincipal = 0;
+      L.monthlyTotal = L.monthlyInterest;
+    }
+  }
+  function recalcLoanPayment(L) {
+    if (!L) return;
+    if (L.kind === 'mortgage') {
+      var remaining = Math.max(1, (L.termMonths || MORTGAGE_TERM_MONTHS) - (L.monthsPaid || 0));
+      L.monthlyPayment = annuityPayment(L.balance, L.rate, remaining);
+    }
+    refreshLoanFields(L);
+  }
+  function makeLoan(s, homeName, amount) {
+    var prod = loanProductFor(homeName);
+    var rate = loanRateFor(s, homeName);
+    var L = { kind: prod.kind, product: prod.name, sub: prod.sub, housing: homeName,
+      principal: amount, balance: amount, rate: rate, termMonths: prod.termMonths, monthsPaid: 0,
+      startTurn: s.turn || 0, originRate: rate, lateCount: 0, monthlyPayment: 0 };
+    if (L.kind === 'mortgage') L.monthlyPayment = annuityPayment(amount, rate, prod.termMonths);
+    refreshLoanFields(L);
+    return L;
+  }
+  function loanMonthlyOf(s) {
+    var L = loanOf(s);
+    if (!L) return 0;
+    return (L.monthlyInterest || 0) + (L.monthlyPrincipal || 0);
+  }
+  function moveQuote(s, homeName) {
+    var h = housingCfg(homeName);
+    var price = h.price || 0, fee = h.moveFee || 0;
+    var prod = loanProductFor(homeName);
+    var limit = loanLimitFor(s, homeName);
+    var rate = loanRateFor(s, homeName);
+    var maxLoan = Math.min(limit, price);
+    var nw = Math.max(0, s.netWorth || 0);
+    var allCash = (nw - fee) >= price;
+    var minLoan = Math.max(0, price + fee - nw);
+    var feasible = (price <= 0) || (minLoan <= maxLoan);
+    function monthlyFor(amt) {
+      amt = clamp(amt, 0, maxLoan);
+      var interest = Math.round(amt * rate / 100 / 12);
+      if (prod.kind === 'mortgage') {
+        var pmt = annuityPayment(amt, rate, prod.termMonths);
+        return { loan: amt, interest: interest, principal: Math.max(0, pmt - interest), total: pmt };
+      }
+      return { loan: amt, interest: interest, principal: 0, total: interest };
+    }
+    return { home: homeName, price: price, fee: fee, product: prod, limit: limit, rate: rate, maxLoan: maxLoan, ltv: prod.ltv,
+      allCash: allCash, minLoan: minLoan, feasible: feasible, nw: nw, monthlyFor: monthlyFor };
+  }
+  function canAffordMove(s, homeName) { return moveQuote(s, homeName).feasible; }
+  function executeMove(s, homeName, loanAmount) {
+    var h = housingCfg(homeName);
+    var price = h.price || 0;
+    loanAmount = clamp(Math.round(loanAmount || 0), 0, price);
+    /* 기존 집 정산(매도·보증금 회수)과 기존 대출 상환 → 순자산 변동 없음 */
+    if (s.housingLoan && s.housingLoan.balance > 0) logLoan(s, '🏦', s.housingLoan.product + ' 기존 주택 정산 상환 — 잔액 ' + fmtShort(s.housingLoan.balance) + '원');
+    s.homeValue = 0;
+    s.housingLoan = null;
+    moveHousing(s, homeName);
+    s.homeValue = price;
+    if (loanAmount > 0) {
+      s.housingLoan = makeLoan(s, homeName, loanAmount);
+      logLoan(s, '🏦', s.housingLoan.product + ' 실행 — ' + fmtShort(loanAmount) + '원 (연 ' + s.housingLoan.rate.toFixed(2) + '%) · ' + homeName + ' 이사');
+    } else {
+      logLoan(s, '🏠', homeName + ' 이사 — 전액 현금 (부동산 가치 ' + fmtShort(price) + '원)');
+    }
+    recalc(s);
+    return s.housingLoan;
+  }
+  function moveInWithLoan(s, homeName, opts) {
+    opts = opts || {};
+    var q = moveQuote(s, homeName);
+    if (!q.feasible) return { ok: false, reason: 'limit', quote: q };
+    if (!opts.feePaid) s.netWorth -= q.fee;
+    var budget = Math.max(0, s.netWorth || 0);
+    var need = Math.max(0, q.price - budget);
+    var loan = Math.min(q.maxLoan, Math.ceil(need / 10000) * 10000);
+    if (budget < q.price - loan) loan = q.maxLoan; /* 안전장치 */
+    if (budget < q.price - loan) return { ok: false, reason: 'cash', quote: q };
+    executeMove(s, homeName, loan);
+    return { ok: true, loan: loan, quote: q };
+  }
+  function logLoan(s, icon, text) {
+    (s.loanLog = s.loanLog || []).push({ year: turnYear(s.turn), half: turnHalfShort(s.turn), turn: s.turn, icon: icon, text: text });
+  }
+  function moveLoanNote(mv) {
+    if (!mv || !mv.ok) return '';
+    if (mv.loan > 0) return ' 🏦 ' + (mv.quote && mv.quote.product ? mv.quote.product.name : '주거 대출') + ' ' + fmtShort(mv.loan) + '원 실행.';
+    return ' 전액 현금 이사.';
+  }
+  function repayLoan(amount) {
+    if (!state) return false;
+    var L = loanOf(state);
+    if (!L) { toast('상환할 주거 대출이 없어요.'); return false; }
+    var bal = L.balance;
+    var amt = (amount === 'all') ? bal : Math.min(Math.max(0, Math.round(amount)), bal);
+    if (amt <= 0) return false;
+    var cash = spendableCash(state);
+    if (cash < amt) { toast('여유 자금이 부족해요. (필요 ' + fmtWon(amt) + ' · 여유 자금 ' + fmtWon(Math.max(0, cash)) + ')'); return false; }
+    L.balance = Math.max(0, bal - amt);
+    state.totalLoanRepay = (state.totalLoanRepay || 0) + amt;
+    if (L.balance <= 0) {
+      logLoan(state, '🏦', L.product + ' 전액 상환 완료 — ' + fmtShort(amt) + '원');
+      state.housingLoan = null;
+      toast('🏦 주거 대출 전액 상환 완료! 이번 달부터 이자·원리금이 사라져요.');
+    } else {
+      recalcLoanPayment(L);
+      logLoan(state, '🏦', L.product + ' 중도 상환 ' + fmtShort(amt) + '원 — 잔액 ' + fmtShort(L.balance) + '원');
+      toast('🏦 대출 ' + fmtShort(amt) + '원 중도 상환 — 잔액 ' + fmtShort(L.balance) + '원 · 월 이자 ' + fmtShort(L.monthlyInterest) + '원');
+    }
+    recalc(state);
+    refreshAll();
+    return true;
+  }
+  function applyLoanMonths(s, months) {
+    var L = loanOf(s);
+    var res = { principal: 0, interest: 0, closed: false };
+    if (!L) return res;
+    for (var m = 0; m < months && L.balance > 0; m++) {
+      refreshLoanFields(L);
+      var mi = L.monthlyInterest;
+      var mp = (L.kind === 'mortgage') ? Math.min(L.balance, Math.max(0, (L.monthlyPayment || 0) - mi)) : 0;
+      L.balance = Math.max(0, L.balance - mp);
+      L.monthsPaid = (L.monthsPaid || 0) + 1;
+      res.principal += mp; res.interest += mi;
+    }
+    if (L.balance <= 0) {
+      res.closed = true;
+      logLoan(s, '🏦', L.product + ' 원금 완납 — 대출 종료');
+      s.housingLoan = null;
+    } else {
+      refreshLoanFields(L);
+    }
+    return res;
   }
 
   /* =========================================================
@@ -2856,9 +3142,17 @@
     var wp = wearPenaltyOf(s);
     var wear = wp.total;
     var extra = Math.max(0, s.fixedExtra || 0);
-    var total = rent + maint + food + living + vehicle + extra + wear;
+    /* v3.5: 주거 대출 이자·원리금 — 별도 고정지출 항목 */
+    var loan = loanOf(s);
+    var loanMonthly = loanMonthlyOf(s);
+    var loanInterest = loan ? (loan.monthlyInterest || 0) : 0;
+    var loanPrincipal = loan ? (loan.monthlyPrincipal || 0) : 0;
+    var total = rent + maint + food + living + vehicle + extra + wear + loanMonthly;
     return { rent: rent, maint: maint, food: food, living: living, vehicle: vehicle, vehicleRent: vc.rent, vehicleInsurance: vc.insurance, vehicleUpkeep: vc.upkeep, vehicleCount: vc.count,
       wear: wear, wearLines: wp.lines,
+      loan: loanMonthly, loanInterest: loanInterest, loanPrincipal: loanPrincipal,
+      loanBalance: loan ? loan.balance : 0, loanRate: loan ? loan.rate : 0, loanKind: loan ? loan.kind : null, loanProduct: loan ? loan.product : '',
+      homeValue: homeValueOf(s), spendable: spendableCash(s),
       extra: extra, total: total, cuts: cuts, housing: s.housing, rentLabel: h.rentLabel || '월세', infl: inf, inflPct: Number(((inf - 1) * 100).toFixed(1)) };
   }
   function recalc(s) {
@@ -2898,6 +3192,7 @@
     if (fb.cuts.rent) parts.push('주거비 절감 ' + fmtShort(fb.cuts.rent));
     if (fb.cuts.maint) parts.push('관리비 절감 ' + fmtShort(fb.cuts.maint));
     if (fb.vehicle) parts.push('차량 렌트·보험 ' + fmtShort(fb.vehicle) + (fb.vehicleCount ? ' (' + fb.vehicleCount + '대)' : ''));
+    if (fb.loan) parts.push('주거 대출 이자·원리금 ' + fmtShort(fb.loan) + ' (잔액 ' + fmtShort(fb.loanBalance) + ' · 연 ' + fb.loanRate.toFixed(2) + '%)');
     if (fb.wear) parts.push('노후·고장 유지비 ' + fmtShort(fb.wear));
     if (fb.extra) parts.push('기타(할부·구독 등) ' + fmtShort(fb.extra));
     if (fb.inflPct > 0) parts.push('물가상승 +' + fb.inflPct + '% 반영');
@@ -2907,6 +3202,7 @@
     var fb = fixedBreakdown(s);
     var arr = ['월세 ' + fmtShort(fb.rent), '관리 ' + fmtShort(fb.maint), '식비 ' + fmtShort(fb.food), '통신·교통·보험 ' + fmtShort(fb.living)];
     if (fb.vehicle) arr.push('차량 렌트·보험 ' + fmtShort(fb.vehicle));
+    if (fb.loan) arr.push('주거 대출 ' + fmtShort(fb.loan));
     if (fb.wear) arr.push('노후·유지 ' + fmtShort(fb.wear));
     if (fb.extra) arr.push('기타 ' + fmtShort(fb.extra));
     return arr.join(' · ');
@@ -3000,25 +3296,42 @@
   FURNITURE.forEach(function (it) { FURN_MAP[it.id] = it; });
 
   /* =========================================================
-     PERSONAL ITEMS (개인용품) — 구매 즉시 장착
+     PERSONAL ITEMS (개인용품·생활용품 16종) — 구매 즉시 장착
+     v3.5: 가성비 보급형 / 프리미엄·전문가용 / 생활가전·필수품으로 선택지 확대
      ========================================================= */
   var PERSONAL = [
-    { id: 'p_laptop', icon: '💻', name: '업무용 노트북', price: 1500000, score: 2, effect: { knowledge: 5 }, chance: { nego: 0.05 },
+    { id: 'p_laptop', icon: '💻', name: '업무용 노트북', price: 1500000, score: 2, grade: '표준', effect: { knowledge: 5 }, chance: { nego: 0.05 },
       perk: 'AI 부업(T5) +8만 · 1인 창업(T15) 지식 조건 완화', desc: '밤의 부업도, 연봉 협상 자료도 이 노트북에서 나온다.' },
-    { id: 'p_tablet', icon: '📱', name: '태블릿', price: 800000, score: 1, effect: { knowledge: 4, mental: 2 }, chance: { nego: 0.03 },
+    { id: 'p_laptop_budget', icon: '💻', name: '가성비 보급형 노트북', price: 500000, score: 1, grade: '가성비 보급형', effect: { knowledge: 2 }, chance: { nego: 0.02 },
+      perk: 'AI 부업(T5) +8만 · 1인 창업(T15) 지식 조건 완화', desc: '신품급 리퍼 모델. 무겁고 시끄럽지만 문서·강의·부업 정도는 거뜬하다.' },
+    { id: 'p_laptop_pro', icon: '💻', name: '전문가용 워크스테이션', price: 3000000, score: 3, grade: '프리미엄·전문가용', effect: { knowledge: 8, mental: 2 }, chance: { nego: 0.08 },
+      perk: 'AI 부업(T5) +8만 · 1인 창업(T15) 지식 조건 완화', desc: '고사양 GPU와 4K 패널. 렌더링도, 데이터 분석도 막힘없다.' },
+    { id: 'p_tablet', icon: '📱', name: '태블릿', price: 800000, score: 1, grade: '표준', effect: { knowledge: 4, mental: 2 }, chance: { nego: 0.03 },
       perk: '', desc: '강의 듣고 필기하는 두 번째 화면.' },
-    { id: 'p_suit', icon: '👔', name: '정장·구두', price: 600000, score: 2, effect: { mental: 4 }, chance: { nego: 0.15 },
+    { id: 'p_suit', icon: '👔', name: '정장·구두', price: 600000, score: 2, grade: '표준', effect: { mental: 4 }, chance: { nego: 0.15 },
       perk: '', desc: '첫인상은 3초 만에 결정된다. 협상 테이블도 마찬가지다.' },
-    { id: 'p_hacks', icon: '🧰', name: '생활꿀템 꾸러미', price: 250000, score: 1, effect: { mental: 3, cashflow: 10000 },
+    { id: 'p_hacks', icon: '🧰', name: '생활꿀템 꾸러미', price: 250000, score: 1, grade: '생활필수품', effect: { mental: 3, cashflow: 10000 },
       perk: '현관·주방·책상의 작은 불편 제거', desc: '멀티탭·수납함·LED 전구까지. 사소한 불편을 하나씩 없앤다.' },
-    { id: 'p_sneakers', icon: '👟', name: '러닝화', price: 150000, score: 1, effect: { mental: 4, luck: 2 },
+    { id: 'p_sneakers', icon: '👟', name: '러닝화', price: 150000, score: 1, grade: '표준', effect: { mental: 4, luck: 2 },
       perk: '', desc: '신는 순간 달리고 싶어지는 신발.' },
-    { id: 'p_bike', icon: '🚲', name: '자전거', price: 400000, score: 1, effect: { mental: 4, cashflow: 20000, luck: 2 },
+    { id: 'p_bike', icon: '🚲', name: '자전거', price: 400000, score: 1, grade: '표준', effect: { mental: 4, cashflow: 20000, luck: 2 },
       perk: '', desc: '교통비를 아끼고 취미도 생겼다.' },
-    { id: 'p_headphones', icon: '🎧', name: '노이즈캔슬링 헤드폰', price: 400000, score: 1, effect: { mental: 4, knowledge: 2 },
+    { id: 'p_headphones', icon: '🎧', name: '노이즈캔슬링 헤드폰', price: 400000, score: 1, grade: '표준', effect: { mental: 4, knowledge: 2 },
       perk: '', desc: '출퇴근 지하철이 조용한 서재로 바뀐다.' },
-    { id: 'p_phone', icon: '📱', name: '스마트폰', price: 600000, score: 1, effect: { mental: 3, knowledge: 1, luck: 1 }, chance: { nego: 0.03 },
-      perk: '수명 4턴 — 배터리·성능이 닳으면 교체해야 해요', desc: '일정·은행·교통까지 손안에. 손에서 떨어지지 않는 전자기기.' }
+    { id: 'p_phone', icon: '📱', name: '스마트폰', price: 600000, score: 1, grade: '표준', effect: { mental: 3, knowledge: 1, luck: 1 }, chance: { nego: 0.03 },
+      perk: '수명 4턴 — 배터리·성능이 닳으면 새로 구매해야 해요', desc: '일정·은행·교통까지 손안에. 손에서 떨어지지 않는 전자기기.' },
+    { id: 'p_airfryer', icon: '🍳', name: '에어프라이어', price: 180000, score: 1, grade: '생활가전', effect: { mental: 2, cashflow: 15000 },
+      perk: '배달·외식이 줄고 집밥이 늘어난다', desc: '냉동식품도 10분이면 치킨집 맛. 배달 앱을 여는 횟수가 줄었다.' },
+    { id: 'p_coffee', icon: '☕', name: '홈카페 머신', price: 350000, score: 2, grade: '생활가전', effect: { mental: 3, cashflow: 20000 },
+      perk: '카페 테이크아웃 값이 한 달에 2만 원씩 집으로 돌아온다', desc: '아침에 원두 향으로 하루를 여는 작은 사치.' },
+    { id: 'p_robotvac', icon: '🧹', name: '로봇청소기', price: 600000, score: 2, grade: '생활가전', effect: { mental: 4, cashflow: 10000 },
+      perk: '청소하는 주말 시간을 아낀다', desc: '집을 나설 때 돌려 두면 저녁엔 바닥이 반짝인다.' },
+    { id: 'p_airpurifier', icon: '🌀', name: '공기청정기', price: 450000, score: 2, grade: '생활필수품', effect: { mental: 5, knowledge: 1 },
+      perk: '미세먼지 심한 날에도 집 안 공기는 맑게', desc: '필터 갈아 끼우는 일은 귀찮지만, 기침이 눈에 띄게 줄었다.' },
+    { id: 'p_bedding', icon: '🛌', name: '프리미엄 침구세트', price: 300000, score: 2, grade: '프리미엄', effect: { mental: 5 },
+      perk: '', desc: '호텔 침구처럼 폭신한 이불. 숙면의 질이 달라진다.' },
+    { id: 'p_camera', icon: '📷', name: '미러리스 카메라', price: 900000, score: 2, grade: '프리미엄', effect: { mental: 4, luck: 2, knowledge: 2 },
+      perk: '', desc: '주말마다 촬영 나가는 취미. 기록으로 남는 삶이 된다.' }
   ];
 
   /* =========================================================
@@ -4500,7 +4813,8 @@
       totalSaving: 0, totalReturn: 0, totalSpent: 0, peakNW: job.startCash,
       yearStartNW: job.startCash, halfSaving: 0,
       trialCount: 0, trialLog: [], randomTrialCount: 0, lastTrialTurn: -9, firedCount: 0, lastFired: null,
-      homeSinceTurn: 0, interior: { wall: 100, floor: 100 }, wear: {}, vehMaintAge: {}, wearQueue: [], wearLog: [], wearSpend: 0
+      homeSinceTurn: 0, interior: { wall: 100, floor: 100 }, wear: {}, wornAge: {}, vehMaintAge: {}, wearQueue: [], wearLog: [], wearSpend: 0,
+      homeValue: 0, housingLoan: null, loanLog: [], totalLoanInterest: 0, totalLoanPrincipal: 0, totalLoanRepay: 0
     };
     SPACE_ORDER.forEach(function (sp) {
       for (var i = 0; i < PLACED_CAP[sp]; i++) st.placed[sp].push(null);
@@ -4722,10 +5036,12 @@
     rows += '<div class="fp-row minus"><span>🚗 차량 렌트·보험비' + (fb.vehicle
       ? '<em>렌트 ' + fmtFee(fb.vehicleRent) + ' · 보험 ' + fmtFee(fb.vehicleInsurance) + (fb.vehicleUpkeep ? ' · 유지 ' + fmtFee(fb.vehicleUpkeep) : '') + '</em>'
       : '<em>보유 차량 없음</em>') + '</span><b>-' + flowFmt(fb.vehicle) + '</b></div>';
+    if (fb.loan) rows += '<div class="fp-row minus"><span>🏦 주거 대출 이자·원리금<em>' + escapeHtml(fb.loanProduct) + ' · 잔액 ' + fmtShort(fb.loanBalance) + ' · 연 ' + fb.loanRate.toFixed(2) + '% · 이자 ' + fmtFee(fb.loanInterest) + (fb.loanPrincipal ? ' + 원금 ' + fmtFee(fb.loanPrincipal) : '') + '</em></span><b>-' + flowFmt(fb.loan) + '</b></div>';
     if (fb.extra) rows += '<div class="fp-row minus"><span>💳 기타 고정지출<em>할부·구독 등</em></span><b>-' + flowFmt(fb.extra) + '</b></div>';
     if (fb.wear) rows += '<div class="fp-row minus"><span>🔧 노후·고장 유지비<em>' + escapeHtml(fb.wearLines.map(function (l) { return l.label + ' ' + fmtFee(l.amt); }).join(' · ')) + '</em></span><b>-' + flowFmt(fb.wear) + '</b></div>';
     rows += '<div class="fp-row sum"><span>🧾 고정지출 합계</span><b>-' + flowFmt(fb.total) + '</b></div>';
     rows += '<div class="fp-row sum"><span>💰 월 순저축</span><b>' + (state.cashflow >= 0 ? '+' : '-') + flowFmt(Math.abs(state.cashflow)) + '</b></div>';
+    if (fb.homeValue || fb.loanBalance) rows += '<div class="fp-row"><span>🏠 순자산 = 현금·투자 + 부동산 − 대출<em>현금·투자 ' + fmtShort(fb.spendable) + ' · 부동산 ' + fmtShort(fb.homeValue) + ' · 대출 ' + fmtShort(fb.loanBalance) + '</em></span><b>' + fmtShort(state.netWorth) + '원</b></div>';
     $('hudFixedRows').innerHTML = rows;
     $('hudFixedNote').textContent = fixedNote(state);
   }
@@ -4916,13 +5232,33 @@
   }
 
   function settleAfterTurn(s) {
-    tickWear(s); /* v3.4: 반기 경과 — 가구·용품·차량 노후화, 차량 정비 예약, 벽지·장판 노후도 */
+    tickWear(s); /* v3.4: 반기 경과 — 가구·용품·차량 노후화, 차량 정비 예약, 벽지·장판 노후도 · v3.5: 수명 다한 용품 폐기 */
     var i = s.turn;
     var year = turnYear(i);
     var saving = s.cashflow * 6;
     s.netWorth += saving;
     s.totalSaving += saving;
-    var out = { year: year, half: turnHalf(i), isYearEnd: isSecondHalf(i), saving: saving, bonus: 0 };
+    var out = { year: year, half: turnHalf(i), isYearEnd: isSecondHalf(i), saving: saving, bonus: 0,
+      loanPrincipal: 0, loanInterest: 0, loanClosed: false, overdue: 0, rateChange: null,
+      disposed: (s.lastTickDisposed || []).slice() };
+    /* v3.5: 반기 주거 대출 상환 — 월 원리금(이자+원금)은 cashflow에서 이미 빠졌고, 원금 상환분은 자기자본으로 이동하므로 순자산에 중립 */
+    if (loanOf(s)) {
+      var am = applyLoanMonths(s, 6);
+      if (am.principal > 0) { s.netWorth += am.principal; s.totalLoanPrincipal = (s.totalLoanPrincipal || 0) + am.principal; }
+      s.totalLoanInterest = (s.totalLoanInterest || 0) + am.interest;
+      out.loanPrincipal = am.principal; out.loanInterest = am.interest; out.loanClosed = am.closed;
+    }
+    /* v3.5: 대출 연체 — 여유 자금(현금·투자)이 바닥나면 연체이자·금리 가산 */
+    if (loanOf(s) && spendableCash(s) < 0) {
+      var L = s.housingLoan;
+      var fee = Math.max(10000, Math.round((L.monthlyInterest || 0) * 1.2 / 10000) * 10000);
+      s.netWorth -= fee;
+      L.lateCount = (L.lateCount || 0) + 1;
+      L.rate = clamp(Math.round((L.rate + 0.2) * 100) / 100, 3.8, 6.8);
+      recalcLoanPayment(L);
+      out.overdue = fee; out.overdueRate = L.rate;
+      logLoan(s, '⚠️', '대출 연체 — 연체이자 ' + fmtShort(fee) + '원 · 금리 ' + L.rate.toFixed(2) + '%로 가산');
+    }
     if (!out.isYearEnd) {
       s.halfSaving = saving;
       out.halfEndNW = s.netWorth;
@@ -4931,6 +5267,22 @@
       out.saving1 = s.halfSaving || 0;
       out.saving2 = saving;
       out.yearSaving = out.saving1 + saving;
+      /* v3.5: 변동금리 — 연말에 주거 대출 금리가 조정될 수 있다 */
+      if (loanOf(s)) {
+        var Lr = s.housingLoan;
+        var fromR = Lr.rate;
+        var roll = Math.random();
+        var dR = roll < 0.30 ? 0.1 : (roll < 0.45 ? 0.2 : (roll < 0.62 ? -0.1 : 0));
+        if (dR) {
+          var toR = clamp(Math.round((fromR + dR) * 100) / 100, 3.8, 6.8);
+          if (toR !== fromR) {
+            Lr.rate = toR;
+            recalcLoanPayment(Lr);
+            out.rateChange = { from: fromR, to: toR };
+            logLoan(s, '🏦', '변동금리 조정 — 연 ' + fromR.toFixed(2) + '% → ' + toR.toFixed(2) + '% (월 ' + (Lr.monthlyInterest + Lr.monthlyPrincipal) + '원)');
+          }
+        }
+      }
       var rate = clamp(0.018 + s.knowledge * 0.00050 + (s.mental - 50) * 0.00007 + (s.luck - 50) * 0.00007 + s.extraRate, 0, 0.118);
       var ret = Math.round(Math.max(0, s.netWorth) * rate);
       s.netWorth += ret;
@@ -5034,6 +5386,13 @@
       $('settleTotal').textContent = fmtWon(state.netWorth);
       $('settleChg').textContent = (st.prevYear ? '전년 대비 ' + fmtSigned(st.endNW - st.prevEnd) + ' · ' : '') + '연초 대비 ' + fmtSigned(st.yearDelta);
     }
+    /* v3.5: 주거 대출·폐기 용품 결산 행 */
+    if (st.loanPrincipal) rows += settleRowHtml('🏦 대출 원금 상환 (자기자본 전환)', '월 원리금 중 원금 몫 · 잔액 ' + fmtShort(loanBalanceOf(state)), escapeHtml(fmtSigned(st.loanPrincipal)));
+    if (st.overdue) rows += settleRowHtml('⚠️ 대출 연체 이자', '여유 자금 부족 · 금리 ' + (st.overdueRate || 0).toFixed(2) + '%로 가산', escapeHtml(fmtSigned(-st.overdue)));
+    if (st.rateChange) rows += settleRowHtml('🏦 대출 금리 변동 (변동금리)', '연말 금리 조정', st.rateChange.from.toFixed(2) + '% → ' + st.rateChange.to.toFixed(2) + '%');
+    (st.disposed || []).forEach(function (d) {
+      rows += settleRowHtml('🗑️ ' + d.icon + ' ' + escapeHtml(d.name), '수명이 다해 폐기 — 보유 목록에서 삭제', '폐기');
+    });
     $('settleRows').innerHTML = rows;
 
     $('btnNext').textContent = pending.turnIdx === TOTAL_TURNS - 1 ? '확인 → 마지막 자유 시간' : '확인 → 자유 시간';
@@ -5174,6 +5533,7 @@
       '<span class="hs-chip warm">🍚 식비 <b>' + fmtShort(fb.food) + '원</b></span>' +
       '<span class="hs-chip warm">📱 통신·교통·보험 <b>' + fmtShort(fb.living) + '원</b></span>' +
       '<span class="hs-chip warm">🚗 차량 렌트·보험 <b>' + fmtShort(fb.vehicle) + '원</b>' + (fb.vehicleCount ? ' · ' + fb.vehicleCount + '대' : '') + '</span>' +
+      (fb.loan ? '<span class="hs-chip warm">🏦 주거 대출 잔액 <b>' + fmtShort(fb.loanBalance) + '원</b> · 월 <b>' + fmtShort(fb.loan) + '원</b></span>' : '') +
       (fb.wear ? '<span class="hs-chip warm">🔧 노후·고장 유지비 <b>' + fmtShort(fb.wear) + '원</b></span>' : '') +
       '<span class="hs-chip warm">🧾 총 고정지출 <b>' + fmtShort(fb.total) + '원</b></span>' +
       (fb.inflPct > 0 ? '<span class="hs-chip warm">📈 물가상승 <b>+' + fb.inflPct + '%</b></span>' : '') +
@@ -5193,6 +5553,9 @@
       '<div class="int-head"><b>🏠 집 인테리어 상태</b><span>낡을수록 멘탈·주거 점수 ↓ · 방치하면 시련 위험 ↑</span></div>' +
       intRow('wall', '🧱', '벽지', wallC) + intRow('floor', '🧶', '장판', floorC) +
       '<div class="scene-cap">' + (interiorPenalty(state) ? '⚠️ 인테리어 노후 페널티: 주거 점수 -' + interiorPenalty(state) + '점' : '벽지·장판을 깨끗하게 유지하면 주거 점수와 멘탈이 지켜집니다.') + '</div>';
+
+    renderHouseLoan();
+    renderHouseMove();
 
     if (ui.houseView !== 'floorplan') ui.houseView = 'exterior';
     $('houseViewSwitch').innerHTML = [
@@ -5229,7 +5592,7 @@
     $('houseEffects').innerHTML = items.length
       ? items.map(function (o) {
           var wd = isWornId(state, o.it.id);
-          return '<div class="eff-row' + (wd ? ' worn' : '') + '"><span class="er-ico" aria-hidden="true">' + o.it.icon + '</span><span class="er-main"><b>' + escapeHtml(o.it.name) + '</b> <span style="color:#94a3b8;font-weight:700">· ' + escapeHtml(spaceName(h, o.sp)) + '</span> · ' + (wd ? '🔧 노후·고장 — 효과 상실, 수리·교체 필요' : escapeHtml(effectPlain(o.it.effect))) + '</span><span class="er-eff">' + (wd ? '0점' : '+ ' + o.it.score + '점') + '</span></div>';
+          return '<div class="eff-row' + (wd ? ' worn' : '') + '"><span class="er-ico" aria-hidden="true">' + o.it.icon + '</span><span class="er-main"><b>' + escapeHtml(o.it.name) + '</b> <span style="color:#94a3b8;font-weight:700">· ' + escapeHtml(spaceName(h, o.sp)) + '</span> · ' + (wd ? '🔧 노후·고장 — 효과 상실, 새 가구 구매 필요 (폐기까지 ' + turnsToDisposeOf(state, o.it.id) + '턴)' : escapeHtml(effectPlain(o.it.effect))) + '</span><span class="er-eff">' + (wd ? '0점' : '+ ' + o.it.score + '점') + '</span></div>';
         }).join('')
       : '<div class="eff-empty">아직 배치한 가구가 없어요.<br>아래 <b>도면에서 집꾸미기</b>에서 가구를 사서 직접 배치해 보세요.</div>';
 
@@ -5241,19 +5604,209 @@
   }
 
   /* =========================================================
+     v3.5 집 탭 — 주거 대출 현황 · 중도 상환 · 이사/매수(대출 상담 모달)
+     ========================================================= */
+  function renderHouseLoan() {
+    if (!state) return;
+    var s = state;
+    var fb = fixedBreakdown(s);
+    var L = loanOf(s);
+    var html = '';
+    html += '<div class="loan-nw">🏠 순자산 = <b>현금·투자 ' + fmtShort(fb.spendable) + '원</b> + <b>부동산 가치 ' + fmtShort(fb.homeValue) + '원</b>' + (fb.loanBalance ? ' − <b>대출 잔액 ' + fmtShort(fb.loanBalance) + '원</b>' : '') + ' = <b>' + fmtShort(s.netWorth) + '원</b></div>';
+    if (!L) {
+      html += '<div class="int-head"><b>🏦 주거 대출</b><span>전세자금대출 · 주택담보대출 · 연 4.2~4.9%</span></div>' +
+        '<p class="loan-note">현재 대출 없음 · 아래 <b>🏘️ 이사 · 매수</b>에서 전액 현금 또는 대출로 상위 주거로 옮길 수 있어요.</p>';
+    } else {
+      var rem = L.kind === 'mortgage' ? Math.max(0, (L.termMonths || 0) - (L.monthsPaid || 0)) : 0;
+      var totalM = (L.monthlyInterest || 0) + (L.monthlyPrincipal || 0);
+      var can = function (amt) { return fb.spendable >= Math.min(amt, L.balance); };
+      html += '<div class="int-head"><b>🏦 주거 대출 현황 · ' + escapeHtml(L.product) + '</b><span>' + escapeHtml(L.sub || '') + ' · 변동금리</span></div>';
+      html += '<div class="loan-grid">' +
+        '<div class="loan-cell"><i>대출 잔액</i><b>' + fmtShort(L.balance) + '원</b></div>' +
+        '<div class="loan-cell"><i>연 이자율</i><b>' + L.rate.toFixed(2) + '%</b></div>' +
+        '<div class="loan-cell"><i>월 이자</i><b>' + fmtShort(L.monthlyInterest) + '원</b></div>' +
+        '<div class="loan-cell"><i>월 원금</i><b>' + (L.kind === 'mortgage' ? fmtShort(L.monthlyPrincipal) + '원' : '만기 일시') + '</b></div>' +
+        '<div class="loan-cell hot"><i>월 이자·원리금</i><b>' + fmtShort(totalM) + '원</b></div>' +
+        '<div class="loan-cell"><i>' + (L.kind === 'mortgage' ? '남은 기간' : '원금 상환') + '</i><b>' + (L.kind === 'mortgage' ? rem + '개월' : '이사·중도상환') + '</b></div>' +
+      '</div>';
+      html += '<div class="loan-actions">' +
+        '<button type="button" class="btn mini ghost" data-loan-repay="1000000"' + (can(1000000) ? '' : ' disabled') + '>💸 100만 상환</button>' +
+        '<button type="button" class="btn mini ghost" data-loan-repay="5000000"' + (can(5000000) ? '' : ' disabled') + '>💸 500만 상환</button>' +
+        '<button type="button" class="btn mini ghost" data-loan-repay="10000000"' + (can(10000000) ? '' : ' disabled') + '>💸 1,000만 상환</button>' +
+        '<button type="button" class="btn mini primary" data-loan-repay="all"' + (can(L.balance) ? '' : ' disabled') + '>🏦 전액 상환</button>' +
+      '</div>';
+      html += '<p class="loan-note">여유 자금(현금·투자) <b>' + fmtShort(Math.max(0, fb.spendable)) + '원</b>으로 중도 상환할 수 있어요. 상환하면 월 이자·원리금이 바로 줄어요. 누적 이자 ' + fmtShort(s.totalLoanInterest || 0) + '원' + (L.lateCount ? ' · ⚠️ 연체 ' + L.lateCount + '회' : '') + '</p>';
+    }
+    $('houseLoan').innerHTML = html;
+  }
+
+  function renderHouseMove() {
+    if (!state) return;
+    var s = state;
+    var curTier = housingCfg(s.housing).tier || 0;
+    var cands = HOUSING_ORDER.filter(function (name) { return (HOUSING[name].tier || 0) > curTier; });
+    var html = '<div class="int-head"><b>🏘️ 이사 · 매수 (상위 주거)</b><span>전액 현금 또는 전세자금·주택담보대출</span></div>' +
+      '<p class="mv-lead">현재 집을 정산하면 가용 자금은 <b>순자산 ' + fmtShort(s.netWorth) + '원</b>. 필요 자금(보증금·전세금·매매가)과 이사·취득 비용을 대출 한도 안에서 마련해 옮길 수 있어요.</p>';
+    if (!cands.length) {
+      html += '<p class="loan-note">최고 등급 주거(펜트하우스)에 살고 있어요.</p>';
+      $('houseMove').innerHTML = html;
+      return;
+    }
+    html += cands.map(function (name) {
+      var h = HOUSING[name];
+      var q = moveQuote(s, name);
+      var priceLabel = (name === '전세 아파트') ? '전세금' : (h.loanKind === 'mortgage' ? '매매가' : '보증금');
+      var mFull = q.monthlyFor(q.maxLoan);
+      var isNext = (h.tier === curTier + 1);
+      var statusChip;
+      if (q.allCash) statusChip = '<span class="mv-chip ok">전액 현금 이사 가능</span>';
+      else if (q.feasible) statusChip = '<span class="mv-chip ok">대출 실행 필요 (최소 ' + fmtShort(q.minLoan) + '원)</span>';
+      else statusChip = '<span class="mv-chip warn">자금 부족 — 한도로도 ' + fmtShort(q.minLoan - q.maxLoan) + '원 부족</span>';
+      return '<div class="mv-card' + (q.feasible ? ' affordable' : ' denied') + '" data-move-card="' + name + '">' +
+        '<div class="mv-head"><span class="mv-emoji">' + h.emoji + '</span><b>' + escapeHtml(name) + ' <span class="eff-chip wear">' + (isNext ? '다음 단계' : '상위 주거') + '</span></b><em>' + escapeHtml(h.pyeong + ' · ' + h.type) + '</em></div>' +
+        '<div class="mv-chips">' +
+          '<span class="mv-chip">' + priceLabel + ' ' + fmtShort(q.price) + '원</span>' +
+          '<span class="mv-chip">이사·취득비 ' + fmtShort(q.fee) + '원</span>' +
+          '<span class="mv-chip warn">' + escapeHtml(h.rentLabel) + ' ' + fmtShort(h.rent) + ' · 관리비 ' + fmtShort(h.maint) + '</span>' +
+          '<span class="mv-chip">식비 ' + fmtShort(h.food) + ' · ' + escapeHtml(h.pyeong) + '</span>' +
+          '<span class="mv-chip loan">🏦 ' + escapeHtml(q.product.name) + ' 연 ' + q.rate.toFixed(2) + '% · 한도 ' + fmtShort(q.maxLoan) + '원 · 월 ' + fmtShort(mFull.total) + '원</span>' +
+          statusChip +
+        '</div>' +
+        '<div class="mv-actions">' +
+          '<button type="button" class="btn mini ghost" data-move-cash="' + name + '"' + (q.allCash ? '' : ' disabled') + '>' + (q.allCash ? '💵 전액 현금 이사' : '💵 현금 부족') + '</button>' +
+          '<button type="button" class="btn mini primary" data-move-loan="' + name + '"' + (q.feasible ? '' : ' disabled') + '>' + (q.feasible ? '🏦 대출 받아 이사' : '한도 부족') + '</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+    $('houseMove').innerHTML = html;
+  }
+
+  function openMoveModal(name) {
+    if (!state || state.finished) return false;
+    var q = moveQuote(state, name);
+    if (!q || !q.feasible) { toast('대출 한도·자금이 부족해 이사할 수 없어요.'); return false; }
+    ui.moveTarget = name;
+    var lo = Math.min(q.maxLoan, Math.ceil(q.minLoan / 100000) * 100000);
+    var dflt = q.allCash ? 0 : lo;
+    dflt = clamp(dflt, lo, q.maxLoan);
+    ui.moveLoan = dflt;
+    $('moveModalTitle').textContent = '🏘️ 이사 · 대출 상담 — ' + name;
+    var priceLabel = (name === '전세 아파트') ? '전세금' : (q.product.kind === 'mortgage' ? '매매가' : '보증금');
+    var body = '';
+    body += '<div class="modal-row"><span>필요 자금 (' + priceLabel + ')</span><b>' + fmtWon(q.price) + '</b></div>';
+    body += '<div class="modal-row"><span>이사·취득 비용</span><b>' + fmtWon(q.fee) + '</b></div>';
+    body += '<div class="modal-row"><span>현재 순자산 (정산 후 가용)</span><b>' + fmtWon(q.nw) + '</b></div>';
+    body += '<div class="modal-row"><span>대출 상품 · 금리</span><b>' + escapeHtml(q.product.name) + ' · 연 ' + q.rate.toFixed(2) + '%</b></div>';
+    body += '<div class="modal-row"><span>대출 한도</span><b>' + fmtWon(q.maxLoan) + '</b></div>';
+    body += '<p class="loan-note">한도 산출: 담보 인정비율(LTV) ' + Math.round(q.ltv * 100) + '% · 소득·신용·자산 기준 (직업 ' + escapeHtml(JOBS[state.jobId].name) + ' · ' + escapeHtml(persName(state)) + ')</p>';
+    body += '<div class="modal-sec-title">🏦 대출 금액 선택 (필요 자금 − 자기자금)</div>';
+    body += '<input type="range" id="moveLoanRange" class="loan-range" min="' + lo + '" max="' + q.maxLoan + '" step="100000" value="' + dflt + '" aria-label="대출 금액">';
+    body += '<div class="loan-range-ends"><span>최소 ' + fmtShort(lo) + '원</span><span>한도 ' + fmtShort(q.maxLoan) + '원</span></div>';
+    body += '<div class="mv-preview" id="movePreview"></div>';
+    body += '<div class="mv-actions" style="margin-top:8px">' +
+      '<button type="button" class="btn primary big" id="btnMoveConfirm">🏦 대출 실행하고 이사</button>' +
+      '<button type="button" class="btn ghost" id="btnMoveCash"' + (q.allCash ? '' : ' disabled') + '>💵 전액 현금 이사</button>' +
+      '</div>';
+    $('moveModalBody').innerHTML = body;
+    var r = $('moveLoanRange');
+    if (r) r.addEventListener('input', updateMovePreview);
+    $('moveModal').hidden = false;
+    document.body.classList.add('locked');
+    $('moveModalBody').scrollTop = 0;
+    updateMovePreview();
+    return true;
+  }
+
+  function updateMovePreview() {
+    var name = ui.moveTarget;
+    if (!name) return;
+    var q = moveQuote(state, name);
+    var range = $('moveLoanRange');
+    if (!range || !q) return;
+    var amt = clamp(Math.round(Number(range.value) / 100000) * 100000, Number(range.min), Number(range.max));
+    ui.moveLoan = amt;
+    var m = q.monthlyFor(amt);
+    var selfCash = q.price - amt;
+    var need = selfCash + q.fee;
+    var cashAfter = q.nw - need;
+    var ok = cashAfter >= 0;
+    var inf = inflationFactor(state);
+    var cuts = state.cuts || {};
+    var newRent = Math.max(0, infRound(housingCfg(name).rent * inf) - (cuts.rent || 0));
+    var newMaint = Math.max(0, infRound(housingCfg(name).maint * inf) - (cuts.maint || 0));
+    var newFood = Math.max(0, infRound((housingCfg(name).food || 450000) * inf) - (cuts.food || 0));
+    var fb = fixedBreakdown(state);
+    var newFixed = fb.total - fb.rent - fb.maint - fb.food - fb.loan + newRent + newMaint + newFood + m.total;
+    var newCF = state.salary + state.sideIncome - newFixed;
+    var html = '';
+    html += '<div class="row"><span>대출 금액</span><b>' + fmtWon(amt) + '</b></div>';
+    html += '<div class="row"><span>자기자금 (현금) + 이사비</span><b>' + fmtShort(selfCash) + ' + ' + fmtShort(q.fee) + '원</b></div>';
+    html += '<div class="row"><span>월 이자</span><b>' + fmtWon(m.interest) + '</b></div>';
+    html += '<div class="row"><span>월 원금' + (q.product.kind === 'jeonse' ? ' (만기 일시)' : ' (30년 원리금균등)') + '</span><b>' + fmtWon(m.principal) + '</b></div>';
+    html += '<div class="row"><span>월 이자·원리금 (고정지출 추가)</span><b>' + fmtWon(m.total) + '</b></div>';
+    html += '<div class="row"><span>이사 후 월 고정지출</span><b>' + fmtShort(newFixed) + '원</b></div>';
+    html += '<div class="row ' + (newCF >= 0 ? 'ok' : 'bad') + '"><span>이사 후 월 순저축</span><b>' + (newCF >= 0 ? '+' : '-') + fmtShort(Math.abs(newCF)) + '원</b></div>';
+    html += '<div class="row ' + (ok ? 'ok' : 'bad') + '"><span>이사 후 현금·투자</span><b>' + (ok ? fmtShort(cashAfter) + '원' : '부족 ' + fmtShort(-cashAfter) + '원') + '</b></div>';
+    $('movePreview').innerHTML = html;
+    var btnC = $('btnMoveConfirm');
+    if (btnC) {
+      btnC.disabled = !ok;
+      btnC.textContent = amt > 0 ? '🏦 ' + fmtShort(amt) + '원 대출 실행하고 이사' : '💵 전액 현금으로 이사';
+    }
+  }
+
+  function doMove(name, loanAmount) {
+    if (!state || state.finished) return false;
+    var q = moveQuote(state, name);
+    if (!q) return false;
+    var amt = clamp(Math.round(loanAmount || 0), 0, q.maxLoan);
+    if (q.nw - q.fee < q.price - amt) { toast('자기자금이 부족해요. 대출 금액을 늘려 주세요.'); return false; }
+    if (amt <= 0 && !q.allCash) { toast('현금이 부족해요. 대출을 받아야 이사할 수 있어요.'); return false; }
+    var oldHome = state.housing;
+    state.netWorth -= q.fee;
+    executeMove(state, name, amt);
+    state.purchaseLog.push({ year: turnYear(state.turn), half: turnHalfShort(state.turn), turn: state.turn, kind: 'house', id: name, name: name + ' 이사' + (amt > 0 ? ' (대출 ' + fmtShort(amt) + ')' : ' (전액 현금)'), icon: HOUSING[name].emoji, price: q.fee });
+    toast((amt > 0 ? '🏦 ' + q.product.name + ' ' + fmtShort(amt) + '원 실행 — ' : '💵 전액 현금 — ') + name + ' 이사 완료!');
+    refreshAll();
+    return true;
+  }
+  function confirmMove() {
+    if (!state || !ui.moveTarget) return false;
+    var name = ui.moveTarget;
+    var ok = doMove(name, ui.moveLoan || 0);
+    if (ok) closeMoveModal();
+    return ok;
+  }
+  function confirmMoveCash() {
+    if (!state || !ui.moveTarget) return false;
+    var name = ui.moveTarget;
+    var ok = doMove(name, 0);
+    if (ok) closeMoveModal();
+    return ok;
+  }
+  function closeMoveModal() {
+    $('moveModal').hidden = true;
+    ui.moveTarget = null;
+    if ($('slotModal').hidden && $('modal').hidden && $('resultSheet').hidden && $('trialModal').hidden) document.body.classList.remove('locked');
+  }
+
+  /* =========================================================
      TAB: 집꾸미기 (도면) + DECOR ACTIONS
      ========================================================= */
   function buyFurniture(id, silent) {
     var it = FURN_MAP[id];
     if (!it || !state) return false;
-    if (state.ownedFurn.indexOf(id) >= 0) { toast('이미 보유한 가구예요.'); return false; }
-    if (state.netWorth < it.price) { toast('순자산이 부족해요. (필요 ' + fmtWon(it.price) + ')'); return false; }
+    var owned = state.ownedFurn.indexOf(id) >= 0;
+    if (owned && !isWornId(state, id)) { toast('이미 보유한 가구예요.'); return false; }
+    if (spendableCash(state) < it.price) { toast('여유 자금이 부족해요. (필요 ' + fmtWon(it.price) + ')'); return false; }
     state.netWorth -= it.price;
     state.totalSpent += it.price;
-    state.ownedFurn.push(id);
+    if (!owned) state.ownedFurn.push(id);
     state.wear[id] = 0;
-    state.purchaseLog.push({ year: turnYear(state.turn), half: turnHalfShort(state.turn), turn: state.turn, kind: 'furn', id: id, name: it.name, icon: it.icon, price: it.price });
-    if (!silent) toast('「' + it.name + '」 구매 완료! 배치할 자리를 눌러 주세요.');
+    if (state.wornAge) delete state.wornAge[id];
+    if (owned && isPlacedIn(state, id)) addEffect(state, it.effect, 1); /* 노후 가구를 새 가구로 교체하면 배치 효과 복구 */
+    state.purchaseLog.push({ year: turnYear(state.turn), half: turnHalfShort(state.turn), turn: state.turn, kind: 'furn', id: id, name: (owned ? '새 가구 교체: ' : '') + it.name, icon: it.icon, price: it.price });
+    if (!silent) toast(owned ? '「' + it.name + '」 새 가구로 교체 완료!' : '「' + it.name + '」 구매 완료! 배치할 자리를 눌러 주세요.');
     return true;
   }
 
@@ -5313,8 +5866,8 @@
           var si = placedSlotOf(it.id);
           var wr = isWornId(state, it.id);
           var stCls = 'ti-status' + (wr ? ' worn' : (si ? '' : ' off'));
-          var stTxt = wr ? '🔧 노후' : (si ? '자리 ' + (si.idx + 1) : '미배치');
-          return '<button type="button" class="tray-item' + (si ? ' placed' : '') + (wr ? ' worn' : '') + (ui.placing === it.id ? ' active' : '') + '" data-tray-item="' + it.id + '" aria-label="' + escapeHtml(it.name + (wr ? ' · 노후·고장, 수리 필요' : '') + (si ? ' · 자리 ' + (si.idx + 1) + '에 배치됨, 눌러서 옮기기' : ' · 눌러서 배치')) + '">' +
+          var stTxt = wr ? '🔧 노후 · 폐기 ' + turnsToDisposeOf(state, it.id) + '턴' : (si ? '자리 ' + (si.idx + 1) : '미배치');
+          return '<button type="button" class="tray-item' + (si ? ' placed' : '') + (wr ? ' worn' : '') + (ui.placing === it.id ? ' active' : '') + '" data-tray-item="' + it.id + '" aria-label="' + escapeHtml(it.name + (wr ? ' · 노후·고장, 새 가구 구매 필요' : '') + (si ? ' · 자리 ' + (si.idx + 1) + '에 배치됨, 눌러서 옮기기' : ' · 눌러서 배치')) + '">' +
             '<span class="ti-ico" aria-hidden="true">' + it.icon + '</span>' +
             '<span class="ti-name">' + escapeHtml(it.short || it.name) + '</span>' +
             '<span class="' + stCls + '">' + stTxt + '</span>' +
@@ -5324,11 +5877,13 @@
 
     $('decorShop').innerHTML = FURNITURE.filter(function (it) { return it.space === ui.decorSpace; }).map(function (it) {
       var ownedIt = state.ownedFurn.indexOf(it.id) >= 0;
-      var afford = state.netWorth >= it.price;
+      var afford = spendableCash(state) >= it.price;
       var wornF = ownedIt && isWornId(state, it.id);
       var ageF = wearAgeOf(state, it.id), lifeF = furnLife(it);
       var wearChip = ownedIt
-        ? '<span class="eff-chip ' + (wornF ? 'worn' : 'wear') + '">' + (wornF ? '🔧 노후·고장 (효과 상실)' : '🛠 내구도 ' + ageF + '/' + lifeF + '턴') + '</span>'
+        ? (wornF
+          ? '<span class="eff-chip worn">🔧 노후·고장 (효과 상실)</span><span class="eff-chip dispose">🗑️ ' + turnsToDisposeOf(state, it.id) + '턴 뒤 폐기</span>'
+          : '<span class="eff-chip wear">🛠 내구도 ' + ageF + '/' + lifeF + '턴</span>')
         : '<span class="eff-chip wear">🛠 수명 ' + lifeF + '턴</span>';
       return '<div class="shop-item' + (ownedIt ? ' owned' : '') + (wornF ? ' worn' : '') + '" data-shop-item="' + it.id + '">' +
         '<span class="si-ico" aria-hidden="true">' + it.icon + '</span>' +
@@ -5339,9 +5894,9 @@
         '</div>' +
         '<div class="si-buy">' + (ownedIt
           ? (wornF
-              ? '<span class="si-owned off">🔧 노후</span><button type="button" class="btn mini repair" data-repair-furn="' + it.id + '">🔧 수리·교체 ' + fmtShort(furnRepairCost(it)) + '원</button>'
+              ? '<span class="si-owned off">🔧 노후</span><button type="button" class="btn mini rebuy" data-buy-furn="' + it.id + '"' + (afford ? '' : ' disabled') + '>🛒 새로 구매 ' + fmtShort(it.price) + '원</button>'
               : '<span class="si-owned">보유 중</span>')
-          : '<span class="si-price">' + fmtWon(it.price) + '</span><button type="button" class="btn mini primary" data-buy-furn="' + it.id + '"' + (afford ? '' : ' disabled') + '>' + (afford ? '구매' : '자산 부족') + '</button>') +
+          : '<span class="si-price">' + fmtWon(it.price) + '</span><button type="button" class="btn mini primary" data-buy-furn="' + it.id + '"' + (afford ? '' : ' disabled') + '>' + (afford ? '구매' : '여유 자금 부족') + '</button>') +
         '</div></div>';
     }).join('');
   }
@@ -5379,9 +5934,9 @@
     html += '<div class="modal-sec-title">🛍️ 가구 상점 — 구매 후 바로 배치</div>';
     if (!shopItems.length) html += '<p class="m-empty">이 공간의 가구를 모두 보유 중이에요.</p>';
     else html += shopItems.map(function (it) {
-      var afford = state.netWorth >= it.price;
+      var afford = spendableCash(state) >= it.price;
       return '<div class="m-item"><span class="mi-ico" aria-hidden="true">' + it.icon + '</span><div class="mi-main"><div class="mi-name">' + escapeHtml(it.name) + '</div><div class="mi-eff">' + escapeHtml(effectPlain(it.effect)) + ' · 인테리어 +' + it.score + '점</div></div>' +
-        '<button type="button" class="btn mini primary" data-buy-place="' + it.id + '"' + (afford ? '' : ' disabled') + '>' + (afford ? fmtWon(it.price) + ' · 배치' : '자산 부족') + '</button></div>';
+        '<button type="button" class="btn mini primary" data-buy-place="' + it.id + '"' + (afford ? '' : ' disabled') + '>' + (afford ? fmtWon(it.price) + ' · 배치' : '여유 자금 부족') + '</button></div>';
     }).join('');
     $('slotModalBody').innerHTML = html;
     $('slotModal').hidden = false;
@@ -5402,15 +5957,18 @@
     var it = PERSONAL_MAP[id];
     if (!it || !state) return false;
     if (isVehicleId(id)) return buyVehicle(id);
-    if (state.ownedItems.indexOf(id) >= 0) { toast('이미 장착 중인 용품이에요.'); return false; }
-    if (state.netWorth < it.price) { toast('순자산이 부족해요. (필요 ' + fmtWon(it.price) + ')'); return false; }
+    var ownedIdx = state.ownedItems.indexOf(id);
+    var replacing = ownedIdx >= 0;
+    if (replacing && !isWornId(state, id)) { toast('이미 장착 중인 용품이에요.'); return false; }
+    if (spendableCash(state) < it.price) { toast('여유 자금이 부족해요. (필요 ' + fmtWon(it.price) + ')'); return false; }
     state.netWorth -= it.price;
     state.totalSpent += it.price;
-    state.ownedItems.push(id);
+    if (!replacing) state.ownedItems.push(id);
     state.wear[id] = 0;
+    if (state.wornAge) delete state.wornAge[id];
     addEffect(state, it.effect, 1);
-    state.purchaseLog.push({ year: turnYear(state.turn), half: turnHalfShort(state.turn), turn: state.turn, kind: 'item', id: id, name: it.name, icon: it.icon, price: it.price });
-    toast('「' + it.name + '」 구매·장착 완료!');
+    state.purchaseLog.push({ year: turnYear(state.turn), half: turnHalfShort(state.turn), turn: state.turn, kind: 'item', id: id, name: (replacing ? '새 제품 교체: ' : '') + it.name, icon: it.icon, price: it.price });
+    toast(replacing ? '「' + it.name + '」 새 제품으로 교체 완료!' : '「' + it.name + '」 구매·장착 완료!');
     refreshAll();
     return true;
   }
@@ -5436,7 +5994,7 @@
     var it = VEHICLE_MAP[id];
     if (!it || !state) return false;
     if (state.ownedItems.indexOf(id) >= 0) { toast('이미 보유·계약 중인 차량이에요.'); return false; }
-    if (state.netWorth < it.price) {
+    if (spendableCash(state) < it.price) {
       toast((it.kind === 'lease' ? '보증금' : '구매 자금') + '이 부족해요. (필요 ' + fmtWon(it.price) + ')');
       return false;
     }
@@ -5498,7 +6056,7 @@
       (wornTotal
         ? '<div class="wear-row"><span class="eff-chip worn">🔧 노후·고장 ' + wornTotal + '개 (효과 상실)</span><span class="eff-chip wear">월 유지·수리비 ' + fmtShort(wp.total) + '원</span></div>'
         : '') +
-      '<div class="is-chips"><span class="eff-chip alt">👔 정장·💻 노트북·📱 태블릿 → 연봉 협상·이직·승진 확률 보정</span><span class="eff-chip alt">💻 노트북 → AI 부업 보너스 · 1인 창업 지식 조건 완화</span><span class="eff-chip alt">🚗 차량 → 매달 렌트·보험·유지비가 HUD 고정지출에 별도 반영</span><span class="eff-chip wear">🔧 가구·용품·차량은 턴이 지나면 노후화 — 수리·교체로 복구</span></div>';
+      '<div class="is-chips"><span class="eff-chip alt">👔 정장·💻 노트북·📱 태블릿 → 연봉 협상·이직·승진 확률 보정</span><span class="eff-chip alt">💻 노트북 → AI 부업 보너스 · 1인 창업 지식 조건 완화</span><span class="eff-chip alt">🚗 차량 → 매달 렌트·보험·유지비가 HUD 고정지출에 별도 반영</span><span class="eff-chip wear">🛠 가구·용품은 턴이 지나면 노후화 → 일정 턴 뒤 수명 다해 폐기 · 상점에서 새 제품 구매로 교체</span></div>';
 
     /* ---- 내 차고 ---- */
     $('vehiclesOwnedMeta').textContent = vc.count ? '· ' + vc.count + '대 보유 · 월 차량비 ' + fmtWon(vc.total) + (wornVeh ? ' · 🔧 노후 ' + wornVeh + '대' : '') : '· 아직 차량 없음';
@@ -5530,7 +6088,7 @@
 
     $('vehiclesShop').innerHTML = VEHICLES.map(function (it) {
       var has = state.ownedItems.indexOf(it.id) >= 0;
-      var afford = state.netWorth >= it.price;
+      var afford = spendableCash(state) >= it.price;
       var verb = it.kind === 'lease' ? '렌트 계약' : '구매';
       var vw = VEHICLE_WEAR[it.id] || {};
       var wornS = has && isWornId(state, it.id);
@@ -5552,41 +6110,41 @@
         '</div></div>';
     }).join('');
 
-    /* ---- 개인용품 ---- */
+    /* ---- 개인용품·생활용품 (v3.5: 수리 없음 — 새로 구매 / 수명 다하면 폐기) ---- */
     $('itemsOwned').innerHTML = owned.length
       ? owned.map(function (it) {
           var age = wearAgeOf(state, it.id), life = personalLife(it);
           var wornP = isWornId(state, it.id);
           return '<div class="shop-item owned' + (wornP ? ' worn' : '') + '" data-personal-owned="' + it.id + '"><span class="si-ico" aria-hidden="true">' + it.icon + '</span>' +
-            '<div class="si-main"><div class="si-name">' + escapeHtml(it.name) + '</div>' +
-            '<div class="wear-row">' + wearBarHtml(age, life, wornP, age >= life - 1) + '<span class="wear-txt' + (wornP ? ' worn' : '') + '">' + (wornP ? '⚠️ 노후·고장 — 효과 상실, 수리·교체 필요 (월 유지비 ' + fmtWon(personalWornFee(it)) + ')' : '내구도 ' + age + '/' + life + '턴') + '</span></div>' +
-            '<div class="si-chips">' + (wornP ? '<span class="eff-chip worn">🔧 노후·고장 (효과 상실)</span>' : '') + effectChipsHtml(it.effect) + (it.chance ? '<span class="eff-chip alt">협상·이직 +' + Math.round(it.chance.nego * 100) + '%p</span>' : '') + '</div>' +
+            '<div class="si-main"><div class="si-name">' + escapeHtml(it.name) + (it.grade ? '<span class="veh-badge buy">' + escapeHtml(it.grade) + '</span>' : '') + '</div>' +
+            '<div class="wear-row">' + wearBarHtml(age, life, wornP, age >= life - 1) + '<span class="wear-txt' + (wornP ? ' worn' : '') + '">' + (wornP ? '⚠️ 노후·고장 — 효과 상실 · 새 제품 구매 필요 (월 유지비 ' + fmtWon(personalWornFee(it)) + ')' : '내구도 ' + age + '/' + life + '턴') + '</span></div>' +
+            '<div class="si-chips">' + (wornP ? '<span class="eff-chip worn">🔧 노후·고장 (효과 상실)</span><span class="eff-chip dispose">🗑️ ' + turnsToDisposeOf(state, it.id) + '턴 뒤 수명 다해 폐기</span>' : '') + effectChipsHtml(it.effect) + (it.chance ? '<span class="eff-chip alt">협상·이직 +' + Math.round(it.chance.nego * 100) + '%p</span>' : '') + '</div>' +
             (it.perk ? '<div class="si-perk">💡 ' + escapeHtml(it.perk) + '</div>' : '') + '</div>' +
             '<div class="si-buy">' + (wornP
-              ? '<span class="si-owned off">🔧 노후</span><button type="button" class="btn mini repair" data-repair-item="' + it.id + '">🔧 수리·교체 ' + fmtShort(personalRepairCost(it)) + '원</button>'
+              ? '<span class="si-owned off">🔧 노후</span><span class="eff-chip dispose">상점에서 새로 구매</span>'
               : '<span class="si-owned">장착 중</span>') + '</div></div>';
         }).join('')
       : '<div class="tray-empty">아직 보유한 개인용품이 없어요.<br>아래 상점에서 첫 용품을 장만해 보세요.</div>';
 
     $('itemsShop').innerHTML = PERSONAL.map(function (it) {
       var has = state.ownedItems.indexOf(it.id) >= 0;
-      var afford = state.netWorth >= it.price;
+      var afford = spendableCash(state) >= it.price;
       var wornS = has && isWornId(state, it.id);
       var lifeS = personalLife(it);
       return '<div class="shop-item' + (has ? ' owned' : '') + (wornS ? ' worn' : '') + '" data-personal-item="' + it.id + '">' +
         '<span class="si-ico" aria-hidden="true">' + it.icon + '</span>' +
         '<div class="si-main">' +
-          '<div class="si-name">' + escapeHtml(it.name) + '</div>' +
+          '<div class="si-name">' + escapeHtml(it.name) + (it.grade ? '<span class="veh-badge buy">' + escapeHtml(it.grade) + '</span>' : '') + '</div>' +
           '<div class="si-desc">' + escapeHtml(it.desc) + '</div>' +
           '<div class="si-chips">' + effectChipsHtml(it.effect) + (it.chance ? '<span class="eff-chip alt">협상·이직 +' + Math.round(it.chance.nego * 100) + '%p</span>' : '') +
-            '<span class="eff-chip ' + (wornS ? 'worn' : 'wear') + '">' + (wornS ? '🔧 노후·고장 (효과 상실)' : (has ? '🛠 내구도 ' + wearAgeOf(state, it.id) + '/' + lifeS + '턴' : '🛠 수명 ' + lifeS + '턴')) + '</span></div>' +
+            '<span class="eff-chip ' + (wornS ? 'worn' : 'wear') + '">' + (wornS ? '🔧 노후·고장 (효과 상실) · 🗑️ ' + turnsToDisposeOf(state, it.id) + '턴 뒤 폐기' : (has ? '🛠 내구도 ' + wearAgeOf(state, it.id) + '/' + lifeS + '턴' : '🛠 수명 ' + lifeS + '턴')) + '</span></div>' +
           (it.perk ? '<div class="si-perk">💡 ' + escapeHtml(it.perk) + '</div>' : '') +
         '</div>' +
         '<div class="si-buy">' + (has
           ? (wornS
-              ? '<span class="si-owned off">🔧 노후</span><button type="button" class="btn mini repair" data-repair-item="' + it.id + '">🔧 수리·교체 ' + fmtShort(personalRepairCost(it)) + '원</button>'
+              ? '<span class="si-owned off">🔧 노후</span><button type="button" class="btn mini rebuy" data-buy-item="' + it.id + '"' + (afford ? '' : ' disabled') + '>🛒 새로 구매 ' + fmtShort(it.price) + '원</button>'
               : '<span class="si-owned">장착 중</span>')
-          : '<span class="si-price">' + fmtWon(it.price) + '</span><button type="button" class="btn mini primary" data-buy-item="' + it.id + '"' + (afford ? '' : ' disabled') + '>' + (afford ? '구매' : '자산 부족') + '</button>') +
+          : '<span class="si-price">' + fmtWon(it.price) + '</span><button type="button" class="btn mini primary" data-buy-item="' + it.id + '"' + (afford ? '' : ' disabled') + '>' + (afford ? '구매' : '여유 자금 부족') + '</button>') +
         '</div></div>';
     }).join('');
   }
@@ -5645,12 +6203,18 @@
         var wears = (state.wearLog || []).filter(function (p) { return p.year === year; });
         if (wears.length) {
           html += wears.map(function (wr) {
-            return '<div class="yrow trial wear"><span class="yhalf h2">🔧</span><span class="yrow-txt">' + wr.icon + ' ' + escapeHtml(wr.summary) + '</span></div>';
+            return '<div class="yrow trial wear"><span class="yhalf h2">' + (wr.icon === '🗑️' ? '🗑️' : '🔧') + '</span><span class="yrow-txt">' + wr.icon + ' ' + escapeHtml(wr.summary) + '</span></div>';
+          }).join('');
+        }
+        var loanRows = (state.loanLog || []).filter(function (p) { return p.year === year; });
+        if (loanRows.length) {
+          html += loanRows.map(function (lr) {
+            return '<div class="yrow trial wear"><span class="yhalf h2">🏦</span><span class="yrow-txt">' + lr.icon + ' ' + escapeHtml(lr.text) + '</span></div>';
           }).join('');
         }
         if (buys.length || careers.length) {
           html += '<div class="yitems">' + buys.map(function (p) {
-            return '<span class="yitem' + (p.kind === 'item' ? ' gear' : (p.kind === 'vehicle' ? ' veh' : '')) + '">' + p.icon + ' ' + escapeHtml(p.name) + '</span>';
+            return '<span class="yitem' + (p.kind === 'item' ? ' gear' : ((p.kind === 'vehicle' || p.kind === 'house') ? ' veh' : '')) + '">' + p.icon + ' ' + escapeHtml(p.name) + '</span>';
           }).join('') + careers.map(function (c) {
             return '<span class="yitem job">💼 ' + escapeHtml(String(c.text).replace(/<[^>]+>/g, '').slice(0, 34)) + '</span>';
           }).join('') + '</div>';
@@ -5816,13 +6380,15 @@
     nwEl.textContent = fmtWon(s.netWorth);
     nwEl.className = 'final-nw' + (s.netWorth < 0 ? ' neg' : '');
     var j = JOBS[s.jobId];
-    $('finalNWSub').textContent = '월 순저축 ' + fmtSigned(s.cashflow) + ' (월급 ' + fmtShort(s.salary) + ' − 고정지출 ' + fmtShort(s.fixedTotal) + ') · ' + j.name + ' Lv.' + s.jobLevel + ' · ' + (START_YEAR + TOTAL_TURNS / 2 - 1) + '년 기준';
+    $('finalNWSub').textContent = '월 순저축 ' + fmtSigned(s.cashflow) + ' (월급 ' + fmtShort(s.salary) + ' − 고정지출 ' + fmtShort(s.fixedTotal) + ') · ' + j.name + ' Lv.' + s.jobLevel + ' · ' + (START_YEAR + TOTAL_TURNS / 2 - 1) + '년 기준' +
+      ((homeValueOf(s) || loanBalanceOf(s)) ? ' · 순자산 = 현금·투자 ' + fmtShort(spendableCash(s)) + ' + 부동산 ' + fmtShort(homeValueOf(s)) + ' − 대출 ' + fmtShort(loanBalanceOf(s)) : '');
     $('finalHome').textContent = housingCfg(s.housing).emoji + ' ' + s.housing;
     $('finalKnowledge').textContent = s.knowledge;
     $('finalMental').textContent = s.mental;
     $('finalLuck').textContent = s.luck;
     var pers = persOf(s);
-    $('finalHomeSummary').innerHTML = '🏠 최종 거주: <b>' + escapeHtml(housingCfg(s.housing).emoji + ' ' + s.housing) + '</b> · 💼 직업: <b>' + escapeHtml(j.emoji + ' ' + j.name + ' Lv.' + s.jobLevel) + '</b> · 🎭 성격: <b>' + escapeHtml(pers.emoji + ' ' + pers.name) + '</b><br>🧾 월 고정지출 <b>' + escapeHtml(fmtShort(s.fixedTotal) + '원') + '</b> (' + escapeHtml(fixedEmShort(s)) + ')<br>🛋️ 인테리어 <b>' + decorScore() + '점</b> (배치 가구 ' + placedCount() + '개 · 개인용품 ' + s.ownedItems.filter(function (id) { return !isVehicleId(id); }).length + '개 · 🚗 차량 ' + vehicleCostOf(s).count + '대 · 🧱 벽지 ' + ((s.interior && s.interior.wall != null) ? s.interior.wall : 100) + '% · 🧶 장판 ' + ((s.interior && s.interior.floor != null) ? s.interior.floor : 100) + '%) · 🔧 노후·정비 지출 ' + fmtShort(s.wearSpend || 0) + '원 · 🛍️ 쇼핑 지출 ' + fmtWon(s.totalSpent);
+    var loanLine = (loanOf(s) || (s.totalLoanInterest || 0) > 0 || homeValueOf(s)) ? '<br>🏦 부동산 가치 <b>' + escapeHtml(fmtShort(homeValueOf(s)) + '원') + '</b> · 주거 대출 잔액 <b>' + escapeHtml(fmtShort(loanBalanceOf(s)) + '원') + '</b> · 누적 대출 이자 ' + escapeHtml(fmtShort(s.totalLoanInterest || 0) + '원') : '';
+    $('finalHomeSummary').innerHTML = '🏠 최종 거주: <b>' + escapeHtml(housingCfg(s.housing).emoji + ' ' + s.housing) + '</b> · 💼 직업: <b>' + escapeHtml(j.emoji + ' ' + j.name + ' Lv.' + s.jobLevel) + '</b> · 🎭 성격: <b>' + escapeHtml(pers.emoji + ' ' + pers.name) + '</b><br>🧾 월 고정지출 <b>' + escapeHtml(fmtShort(s.fixedTotal) + '원') + '</b> (' + escapeHtml(fixedEmShort(s)) + ')' + loanLine + '<br>🛋️ 인테리어 <b>' + decorScore() + '점</b> (배치 가구 ' + placedCount() + '개 · 개인용품 ' + s.ownedItems.filter(function (id) { return !isVehicleId(id); }).length + '개 · 🚗 차량 ' + vehicleCostOf(s).count + '대 · 🧱 벽지 ' + ((s.interior && s.interior.wall != null) ? s.interior.wall : 100) + '% · 🧶 장판 ' + ((s.interior && s.interior.floor != null) ? s.interior.floor : 100) + '%) · 🔧 노후·정비 지출 ' + fmtShort(s.wearSpend || 0) + '원 · 🛍️ 쇼핑 지출 ' + fmtWon(s.totalSpent);
 
     renderChart(e.accent);
 
@@ -5847,6 +6413,8 @@
       '<div class="sum-item"><span>🔧 노후·정비 지출</span><b>' + escapeHtml(fmtShort(s.wearSpend || 0) + '원') + '</b></div>' +
       '<div class="sum-item"><span>🧱 인테리어(벽지·장판)</span><b>벽지 ' + ((s.interior && s.interior.wall != null) ? s.interior.wall : 100) + '% · 장판 ' + ((s.interior && s.interior.floor != null) ? s.interior.floor : 100) + '%</b></div>' +
       '<div class="sum-item"><span>💥 해고·권고사직</span><b>' + (s.firedCount || 0) + '회</b></div>' +
+      '<div class="sum-item"><span>🏦 주거 대출 잔액</span><b>' + escapeHtml(fmtShort(loanBalanceOf(s)) + '원' + (loanOf(s) ? ' · 연 ' + loanOf(s).rate.toFixed(2) + '%' : '')) + '</b></div>' +
+      '<div class="sum-item"><span>🏦 누적 대출 이자</span><b>' + escapeHtml(fmtShort(s.totalLoanInterest || 0) + '원') + '</b></div>' +
       '<div class="sum-item"><span>선택 성향</span><b>' + escapeHtml(tend.label) + '</b></div>' +
       '<div class="sum-item" style="grid-column:1/-1"><span>가장 많이 고른 선택</span><b>' + escapeHtml(tend.summary) + '</b></div>';
 
@@ -5886,6 +6454,7 @@
       '💸 월 순저축: ' + fmtSigned(s.cashflow) + ' (월급 ' + fmtShort(s.salary) + ' − 고정지출 ' + fmtShort(s.fixedTotal) + ')',
       '💼 직업: ' + j.emoji + ' ' + j.name + ' Lv.' + s.jobLevel + ' · 🎭 성격: ' + persOf(s).emoji + ' ' + persOf(s).name,
       '🏠 주거: ' + s.housing + ' · 인테리어 ' + decorScore() + '점 (가구 ' + placedCount() + '개 · 개인용품 ' + s.ownedItems.filter(function (id) { return !isVehicleId(id); }).length + '개' + (vehicleCostOf(s).count ? ' · 차량 ' + vehicleCostOf(s).count + '대' : '') + ')',
+      (homeValueOf(s) || loanBalanceOf(s) || (s.totalLoanInterest || 0)) ? '🏦 부동산 가치 ' + fmtShort(homeValueOf(s)) + '원 · 주거 대출 잔액 ' + fmtShort(loanBalanceOf(s)) + '원 · 누적 대출 이자 ' + fmtShort(s.totalLoanInterest || 0) + '원' : null,
       (vehicleCostOf(s).count ? '🚗 차량: ' + vehicleCostOf(s).items.map(function (it) { return it.name; }).join(', ') + ' (월 렌트·보험·유지 ' + fmtShort(vehicleCostOf(s).total) + '원)' : null),
       '📊 금융지식 ' + s.knowledge + ' · 멘탈 ' + s.mental + ' · 운 ' + s.luck,
       '🧱 인테리어: 벽지 ' + ((s.interior && s.interior.wall != null) ? s.interior.wall : 100) + '% · 장판 ' + ((s.interior && s.interior.floor != null) ? s.interior.floor : 100) + '% · 🔧 노후·정비 지출 ' + fmtShort(s.wearSpend || 0) + '원',
@@ -6231,11 +6800,37 @@
     $('slotModal').addEventListener('click', function (ev) {
       if (ev.target && ev.target.getAttribute && ev.target.getAttribute('data-slot-close') === '1') closeSlotModal();
     });
+    /* v3.5: move / loan modal */
+    $('btnMoveClose').addEventListener('click', closeMoveModal);
+    $('moveModal').addEventListener('click', function (ev) {
+      if (ev.target && ev.target.getAttribute && ev.target.getAttribute('data-move-close') === '1') closeMoveModal();
+    });
+    $('moveModalBody').addEventListener('click', function (ev) {
+      if (!state) return;
+      if (ev.target && ev.target.closest && ev.target.closest('#btnMoveConfirm')) { confirmMove(); return; }
+      if (ev.target && ev.target.closest && ev.target.closest('#btnMoveCash')) { confirmMoveCash(); return; }
+    });
     document.addEventListener('keydown', function (ev) {
       if (ev.key !== 'Escape') return;
       if (!$('trialModal').hidden) closeTrialModal();
+      else if (!$('moveModal').hidden) closeMoveModal();
       else if (!$('slotModal').hidden) closeSlotModal();
       else if (!$('modal').hidden) closeCollection();
+    });
+    /* v3.5: 집 탭 — 주거 대출 중도 상환 · 이사/매수 버튼 */
+    $('houseLoan').addEventListener('click', function (ev) {
+      if (!state) return;
+      var rb = ev.target.closest ? ev.target.closest('[data-loan-repay]') : null;
+      if (!rb || rb.disabled) return;
+      var v = rb.getAttribute('data-loan-repay');
+      repayLoan(v === 'all' ? 'all' : Number(v));
+    });
+    $('houseMove').addEventListener('click', function (ev) {
+      if (!state || state.finished) return;
+      var lb = ev.target.closest ? ev.target.closest('[data-move-loan]') : null;
+      if (lb && !lb.disabled) { openMoveModal(lb.getAttribute('data-move-loan')); return; }
+      var cb = ev.target.closest ? ev.target.closest('[data-move-cash]') : null;
+      if (cb && !cb.disabled) { doMove(cb.getAttribute('data-move-cash'), 0); return; }
     });
 
     /* start job select */
@@ -6320,15 +6915,13 @@
       toast('「' + FURN_MAP[id].name + '」' + (placedSlotOf(id) ? '을(를) 옮길' : '을(를) 놓을') + ' 자리를 누르세요.');
       refreshAll();
     });
-    /* decor: shop buy / worn furniture repair */
+    /* decor: shop buy (v3.5: 노후 가구도 버튼 없이 새로 구매로 교체) */
     $('decorShop').addEventListener('click', function (ev) {
       if (!state) return;
-      var rb = ev.target.closest ? ev.target.closest('[data-repair-furn]') : null;
-      if (rb) { repairFurniture(rb.getAttribute('data-repair-furn')); return; }
       var b = ev.target.closest ? ev.target.closest('[data-buy-furn]') : null;
       if (!b || b.disabled) return;
       var id = b.getAttribute('data-buy-furn');
-      if (buyFurniture(id)) { ui.placing = id; refreshAll(); }
+      if (buyFurniture(id)) { if (!placedSlotOf(id)) ui.placing = id; refreshAll(); }
     });
     /* house: interior (wallpaper / flooring) repair */
     $('houseInterior').addEventListener('click', function (ev) {
@@ -6378,17 +6971,14 @@
         return;
       }
     });
-    /* items: buy / worn item repair */
-    var onItemRepair = function (ev) {
+    /* items: buy / worn item 새로 구매 (v3.5: 수리 버튼 없음) */
+    var onItemBuy = function (ev) {
       if (!state) return;
-      var rb = ev.target.closest ? ev.target.closest('[data-repair-item]') : null;
-      if (rb) { repairPersonalItem(rb.getAttribute('data-repair-item')); return; }
       var b = ev.target.closest ? ev.target.closest('[data-buy-item]') : null;
       if (!b || b.disabled) return;
       buyPersonalItem(b.getAttribute('data-buy-item'));
     };
-    $('itemsShop').addEventListener('click', onItemRepair);
-    $('itemsOwned').addEventListener('click', onItemRepair);
+    $('itemsShop').addEventListener('click', onItemBuy);
     /* vehicles: buy / lease / repair / dispose / sell */
     $('vehiclesShop').addEventListener('click', function (ev) {
       if (!state) return;
@@ -6564,12 +7154,16 @@
       trialCount: s.trialCount || 0, trialTypes: (s.trialLog || []).map(function (x) { return x.type; }),
       firedCount: s.firedCount || 0, wearSpend: Math.round(s.wearSpend || 0),
       interiorWall: (s.interior && s.interior.wall != null) ? s.interior.wall : 100,
-      interiorFloor: (s.interior && s.interior.floor != null) ? s.interior.floor : 100
+      interiorFloor: (s.interior && s.interior.floor != null) ? s.interior.floor : 100,
+      homeValue: Math.round(homeValueOf(s)), loanBalance: Math.round(loanBalanceOf(s)),
+      hadLoan: !!(loanOf(s) || (s.totalLoanInterest || 0) > 0 || (s.totalLoanRepay || 0) > 0),
+      totalLoanInterest: Math.round(s.totalLoanInterest || 0), totalLoanRepay: Math.round(s.totalLoanRepay || 0)
     };
   }
   function simBatch(n, opts) {
     var res = { n: n, policy: (opts && opts.policy) || 'random', endings: {}, neg: 0, penthouse: 0, nws: [], samples: [],
-      trials: {}, trialRuns: 0, totalTrials: 0, firedRuns: 0, firedJobs: {}, totalWearSpend: 0 };
+      trials: {}, trialRuns: 0, totalTrials: 0, firedRuns: 0, firedJobs: {}, totalWearSpend: 0,
+      loanRuns: 0, totalLoanBalance: 0, totalLoanInterest: 0, totalHomeValue: 0, totalFixedEnd: 0 };
     for (var i = 0; i < n; i++) {
       var r = simRun(opts);
       res.endings[r.endingId] = (res.endings[r.endingId] || 0) + 1;
@@ -6582,8 +7176,17 @@
       res.totalWearSpend += r.wearSpend || 0;
       (r.trialTypes || []).forEach(function (tp) { res.trials[tp] = (res.trials[tp] || 0) + 1; });
       if (r.firedCount > 0) { res.firedRuns++; res.firedJobs[r.jobId] = (res.firedJobs[r.jobId] || 0) + 1; }
+      if (r.hadLoan) res.loanRuns++;
+      res.totalLoanBalance += r.loanBalance || 0;
+      res.totalLoanInterest += r.totalLoanInterest || 0;
+      res.totalHomeValue += r.homeValue || 0;
+      res.totalFixedEnd += r.fixedTotal || 0;
     }
     res.avgWearSpend = Math.round(res.totalWearSpend / n);
+    res.avgLoanBalance = Math.round(res.totalLoanBalance / n);
+    res.avgLoanInterest = Math.round(res.totalLoanInterest / n);
+    res.avgHomeValue = Math.round(res.totalHomeValue / n);
+    res.avgFixedEnd = Math.round(res.totalFixedEnd / n);
     res.nws.sort(function (a, b) { return a - b; });
     res.minNW = res.nws[0];
     res.maxNW = res.nws[res.nws.length - 1];
@@ -6614,7 +7217,7 @@
       var trType = maybeTriggerTrial(s, t);
       if (trType) applyTrial(s, trType);
       settleAfterTurn(s);
-      rows.push({ turn: t, year: turnYear(t), half: turnHalfShort(t), pick: choice.id, label: choice.label, trial: trType || null, nw: Math.round(s.netWorth), salary: s.salary, side: s.sideIncome, fixed: s.fixedTotal, cf: Math.round(s.cashflow), job: s.jobId + ' Lv.' + s.jobLevel, house: s.housing, k: s.knowledge, m: s.mental, l: s.luck, extraRate: +(s.extraRate * 100).toFixed(2), rate: s.history.length ? +(s.history[s.history.length - 1].rate * 100).toFixed(2) : null });
+      rows.push({ turn: t, year: turnYear(t), half: turnHalfShort(t), pick: choice.id, label: choice.label, trial: trType || null, nw: Math.round(s.netWorth), salary: s.salary, side: s.sideIncome, fixed: s.fixedTotal, cf: Math.round(s.cashflow), job: s.jobId + ' Lv.' + s.jobLevel, house: s.housing, k: s.knowledge, m: s.mental, l: s.luck, extraRate: +(s.extraRate * 100).toFixed(2), rate: s.history.length ? +(s.history[s.history.length - 1].rate * 100).toFixed(2) : null, loan: Math.round(loanBalanceOf(s)), homeValue: Math.round(homeValueOf(s)) });
       s.jobTenure = (s.jobTenure || 0) + 1;
     }
     s.endingId = evaluateEnding(s);
@@ -6682,6 +7285,8 @@
     openCollection: openCollection,
     closeCollection: closeCollection,
     TURNS: TURNS,
+    simPickChoice: simPickChoice,
+    applyChoice: applyChoice,
     ENDINGS: ENDINGS,
     ENDING_ORDER: ENDING_ORDER,
     PRODUCTS: PRODUCTS,
@@ -6723,6 +7328,9 @@
     addFixed: addFixed,
     cutFixed: cutFixed,
     flowFmt: flowFmt,
+    fmtWon: fmtWon,
+    fmtShort: fmtShort,
+    fmtSigned: fmtSigned,
     fixedEmShort: fixedEmShort,
     persInitialFixed: persInitialFixed,
     persOf: persOf,
@@ -6788,23 +7396,58 @@
     interiorPenalty: interiorPenalty,
     interiorRepairCost: interiorRepairCost,
     repairInterior: repairInterior,
-    repairFurniture: repairFurniture,
-    repairPersonalItem: repairPersonalItem,
     repairVehicle: repairVehicle,
     disposeVehicle: disposeVehicle,
+    disposeItem: disposeItem,
     tickWear: tickWear,
     furnLife: furnLife,
-    furnRepairCost: furnRepairCost,
     personalLife: personalLife,
-    personalRepairCost: personalRepairCost,
     personalWornFee: personalWornFee,
+    disposeAfterOf: disposeAfterOf,
+    wornAgeOf: wornAgeOf,
+    turnsToDisposeOf: turnsToDisposeOf,
+    DISPOSE_AFTER_DEFAULT: DISPOSE_AFTER_DEFAULT,
     handleTrialAction: handleTrialAction,
     JOB_TRIALS: JOB_TRIALS,
     VEHICLE_WEAR: VEHICLE_WEAR,
     PERSONAL_WEAR: PERSONAL_WEAR,
     FURN_LIFE: FURN_LIFE,
     INT_COSTS: INT_COSTS,
-    TRIAL_MAX_RANDOM: TRIAL_MAX_RANDOM
+    TRIAL_MAX_RANDOM: TRIAL_MAX_RANDOM,
+    /* v3.5 주거 대출 */
+    homeValueOf: homeValueOf,
+    loanOf: loanOf,
+    loanBalanceOf: loanBalanceOf,
+    spendableCash: spendableCash,
+    loanProductFor: loanProductFor,
+    loanRateFor: loanRateFor,
+    loanLimitFor: loanLimitFor,
+    annuityPayment: annuityPayment,
+    makeLoan: makeLoan,
+    loanMonthlyOf: loanMonthlyOf,
+    moveQuote: moveQuote,
+    canAffordMove: canAffordMove,
+    executeMove: executeMove,
+    moveInWithLoan: moveInWithLoan,
+    repayLoan: repayLoan,
+    applyLoanMonths: applyLoanMonths,
+    openMoveModal: openMoveModal,
+    closeMoveModal: closeMoveModal,
+    updateMovePreview: updateMovePreview,
+    doMove: doMove,
+    confirmMove: confirmMove,
+    confirmMoveCash: confirmMoveCash,
+    debugSetLoanRate: function (rate) {
+      if (!state || !state.housingLoan) return false;
+      state.housingLoan.rate = clamp(Math.round(rate * 100) / 100, 3.8, 6.8);
+      recalcLoanPayment(state.housingLoan);
+      recalc(state); refreshAll();
+      return state.housingLoan.rate;
+    },
+    LOAN_JOB_RATE: LOAN_JOB_RATE,
+    LOAN_JOB_MULT: LOAN_JOB_MULT,
+    LOAN_PERS_RATE: LOAN_PERS_RATE,
+    LOAN_PERS_MULT: LOAN_PERS_MULT
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
