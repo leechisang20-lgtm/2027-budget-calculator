@@ -216,8 +216,8 @@
         <div class="f">
           <label>귀속연도</label>
           <div class="seg" id="yearSeg">
-            <button data-year="2026" aria-pressed="true">2026년 (2027년 초 정산)</button>
-            <button data-year="2027" aria-pressed="false">2027년</button>
+            <button data-year="2026" aria-pressed="true">2026년 귀속</button>
+            <button data-year="2027" aria-pressed="false">2027년 귀속</button>
           </div>
         </div>
         <div class="f">
@@ -229,6 +229,7 @@
         </div>
       </div>
 
+      <p class="pnote">2026년 귀속은 2027년 1~2월에 정산하는 연말정산이고, 2027년 귀속은 2028년 초에 정산합니다. 청년 월세 17%는 2027~2029년에 낸 월세가 대상입니다.</p>
       <p class="pnote">카드 소득공제는 총급여의 25%를 넘는 금액부터 시작하고, 자녀 수에 따라 한도가 늘어납니다. 자녀세액공제는 <span id="kidAgeNote">9세 이상</span> 자녀부터 적용되고, 카드 한도는 20세 이하 자녀까지 세므로 영유아가 있으면 실제 한도가 더 클 수 있습니다.</p>
       <p class="pnote">전통시장·대중교통(40%), 보장성보험료·의료비·교육비·기부금 공제는 넣지 않았습니다. 넣으면 환급액은 더 커집니다.</p>
     </div>
@@ -238,6 +239,7 @@
       <h2>예상 환급액</h2>
       <p class="sub" id="outSub">총급여 42,000,000원 · 2026년 귀속 기준</p>
 
+      <p id="refundLabel" style="margin:0 0 2px;font-size:12px;font-weight:800;letter-spacing:.01em;color:#0f766e">예상 환급</p>
       <div class="big accent" id="refundMain">—</div>
       <p class="sub" id="refundSub" style="margin:2px 0 12px">—</p>
 
@@ -640,20 +642,27 @@
       : '총급여를 입력해 주세요';
 
     if (gross <= 0) {
+      $('refundLabel').textContent = '예상 환급';
+      $('refundLabel').style.color = '#0f766e';
       $('refundMain').textContent = '—';
       $('refundMain').className = 'big accent';
+      $('refundMain').style.color = '';
       $('refundSub').textContent = '총급여를 입력하면 계산됩니다.';
     } else if (refund >= 0) {
+      $('refundLabel').textContent = '예상 환급 (소득세 기준)';
+      $('refundLabel').style.color = '#0f766e';
       $('refundMain').textContent = '+' + won(refund);
       $('refundMain').className = 'big accent';
+      $('refundMain').style.color = '';
       $('refundSub').textContent = '지방소득세까지 더하면 약 ' + won(refund * 1.1) + ' 환급 예상';
     } else {
-      $('refundMain').textContent = '-' + won(-refund);
+      $('refundLabel').textContent = '예상 추가 납부 (소득세 기준)';
+      $('refundLabel').style.color = '#b91c1c';
+      $('refundMain').textContent = '−' + won(-refund);
       $('refundMain').className = 'big';
       $('refundMain').style.color = '#b91c1c';
-      $('refundSub').textContent = '추가 납부 예상 (지방소득세 포함 시 약 ' + won(-refund * 1.1) + ')';
+      $('refundSub').textContent = '지방소득세까지 더하면 약 ' + won(-refund * 1.1) + ' 추가 납부 예상';
     }
-    if (gross > 0 && refund >= 0) $('refundMain').style.color = '';
 
     $('kpiDed').textContent = won(dedTotal);
     $('kpiDedN').textContent = '총급여의 ' + pct(gross > 0 ? dedTotal / gross : 0);

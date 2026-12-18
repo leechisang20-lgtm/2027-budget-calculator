@@ -656,7 +656,7 @@
     // 경비율 대상 여부 안내
     if (income > 0) {
       if (prev >= SIMPLE_PREV_LIMIT && state.mode === 'simple') {
-        box += '<div class="mid">직전 연도 수입이 ' + won(prev) + '로 3,600만 원을 넘습니다. 인적용역은 이 경우 <b>단순경비율을 쓸 수 없어</b> 기준경비율(주요경비 증빙) 또는 장부 신고 대상입니다. 위에서 방식을 바꿔 다시 계산해 보세요.</div>';
+        box += '<div class="mid">직전 연도 수입 ' + won(prev) + ' — 3,600만 원 기준을 넘었습니다. 인적용역은 이 경우 <b>단순경비율을 쓸 수 없어</b> 기준경비율(주요경비 증빙) 또는 장부 신고 대상입니다. 위에서 방식을 바꿔 다시 계산해 보세요.</div>';
       }
       if (income >= SIMPLE_YEAR_LIMIT && state.mode === 'simple') {
         box += '<div class="mid">올해 수입이 7,500만 원 이상이라 단순경비율 대상에서 빠질 수 있습니다. 실제 신고 전 홈택스 신고도움 서비스에서 유형을 확인해 주세요.</div>';
@@ -670,7 +670,7 @@
     var eff = income > 0 ? (determined + localDetermined) / income : 0;
     $('effNote').textContent = income > 0
       ? '연 수입 ' + won(income) + ' 대비 실제 부담 세금(국세+지방소득세)은 ' + won(determined + localDetermined) + ' · 수입의 ' + pct(eff) +
-        ' 입니다. 여기에 지역가입자 건강보험료가 별도로 붙습니다.'
+        '입니다. 여기에 지역가입자 건강보험료가 별도로 붙습니다.'
       : '—';
   }
 
