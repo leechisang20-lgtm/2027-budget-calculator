@@ -165,6 +165,12 @@
   .money-val{font-size:clamp(15px,4.4vw,18px); font-weight:900; letter-spacing:-.03em; line-height:1.35; font-variant-numeric:tabular-nums; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
   .money-val.pos{color:#0f766e}
   .money-val.neg{color:#dc2626}
+  /* v3.6.1: 여유 자금(현금·투자) — 상점 결제에 쓰이는 돈. 순자산과 별도로 항상 표시 */
+  .hud-cash{display:flex; align-items:center; flex-wrap:wrap; gap:2px 8px; margin-top:6px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:5px 10px 6px; font-size:11px; font-weight:800; color:var(--muted); line-height:1.4}
+  .hud-cash b{color:#0f766e; font-size:13px; font-weight:900; letter-spacing:-.02em; font-variant-numeric:tabular-nums}
+  .hud-cash b.zero{color:#dc2626}
+  .hud-cash em{font-style:normal; font-weight:700; color:#64748b; flex-basis:100%; font-size:10.5px}
+  .shop-head .shop-cash{font-weight:900; color:#0f766e; font-variant-numeric:tabular-nums}
   .hud-stats{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:8px}
   .mini-stat{min-width:0}
   .mini-stat .ms-top{display:flex; justify-content:space-between; align-items:baseline; font-size:10.5px; font-weight:800; color:var(--muted); line-height:1.4}
@@ -817,6 +823,7 @@
         <div class="money-cell"><div class="money-label">순자산</div><div class="money-val" id="hudNetWorth">1,000,000원</div></div>
         <button class="money-cell money-btn" id="hudFlowBtn" type="button" aria-expanded="false" aria-controls="hudFixedPanel"><div class="money-label">월 순저축 <span class="mf-toggle">내역 ▾</span></div><div class="money-val pos" id="hudCashflow">+750,000원</div></button>
       </div>
+      <div class="hud-cash" id="hudCashLine"><span>💵 여유 자금(현금·투자)</span><b id="hudSpendable">1,000,000원</b><em id="hudSpendableNote"></em></div>
       <button class="hud-flow" id="hudFlow" type="button" aria-expanded="false" aria-controls="hudFixedPanel" aria-label="월급·고정지출·월 순저축 내역 펼치기">
         <span class="hf-item"><i>💼 월급</i><b id="hudSalary">0원</b></span>
         <span class="hf-item"><i>🧾 고정지출</i><b class="neg" id="hudFixed">0원</b></span>
@@ -912,7 +919,7 @@
         <div id="decorScene"></div>
         <div class="tray-head">🪑 내가 가진 가구 <span id="decorOwnedMeta"></span></div>
         <div class="tray-grid" id="decorOwnedTray"></div>
-        <div class="shop-head">🛍️ 가구 상점 <span>여유 자금(현금·투자)에서 결제 · 새 가구로 교체</span></div>
+        <div class="shop-head">🛍️ 가구 상점 <span>여유 자금(현금·투자) <b class="shop-cash js-cash">0원</b>에서 결제 · 새 가구로 교체</span></div>
         <div class="shop-list" id="decorShop"></div>
       </section>
 
@@ -929,11 +936,11 @@
         <div class="items-summary" id="itemsSummary"></div>
         <div class="tray-head">🚗 내 차고 <span id="vehiclesOwnedMeta"></span></div>
         <div class="shop-list" id="vehiclesOwned"></div>
-        <div class="shop-head">🚗 차량 구매·렌트 <span>일시불 구매 / 장기렌트 · 매달 렌트·보험·유지비 발생</span></div>
+        <div class="shop-head">🚗 차량 구매·렌트 <span>여유 자금(현금·투자) <b class="shop-cash js-cash">0원</b> · 일시불 구매 / 장기렌트 · 매달 렌트·보험·유지비 발생</span></div>
         <div class="shop-list" id="vehiclesShop"></div>
         <div class="tray-head">🎒 보유·장착 중인 용품</div>
         <div class="shop-list" id="itemsOwned"></div>
-        <div class="shop-head">🛍️ 개인용품·생활용품 상점 <span>여유 자금(현금·투자)에서 결제 · 16종</span></div>
+        <div class="shop-head">🛍️ 개인용품·생활용품 상점 <span>여유 자금(현금·투자) <b class="shop-cash js-cash">0원</b>에서 결제 · 16종</span></div>
         <div class="shop-list" id="itemsShop"></div>
       </section>
 
@@ -3472,7 +3479,7 @@
       var prevLoanBal = prevLoan ? prevLoan.balance : 0;
       var prevHomeVal = homeValueOf(s);
       var isOwner = (h === '자가' || h === '펜트하우스') && prevHomeVal >= 100000000; /* v3.5: 매수자가 경매를 당한 경우 */
-      var homeLabel = (h === '자가') ? '내 집(자가)' : h;
+      var homeLabel = (h === '자가') ? '내 집' : h;
       var myLoanNote = prevLoanBal > 0 ? ' 🏦 주거 대출 잔액 ' + fmtShort(prevLoanBal) + '원은 정산 상환됐다.' : '';
       s.netWorth -= (bondLoss + moveCost); mLoss(s, 5);
       /* v3.5: 경매 — 부동산 가치 소멸, 주거 대출은 낙찰대금·보증금 정산으로 상환(부족분은 손실에 포함) */
@@ -3486,13 +3493,13 @@
       s.housingLoan = null;
       recalc(s);
       out.icon = '🏚️'; out.kicker = '돌발 시련 · 집 경매 위기';
-      out.title = (tier2 > 0 && newHome !== h) ? (homeLabel + (isOwner ? '이(가) 경매로 넘어갔다' : '가 경매로 넘어갔다')) : '집주인 빚으로 보증금이 묶였다';
+      out.title = (tier2 > 0 && newHome !== h) ? (homeLabel + josaI(homeLabel) + ' 경매로 넘어갔다') : '집주인 빚으로 보증금이 묶였다';
       if (isOwner) {
-        out.text = '집값이 급락하고 대출 부담이 겹치며 ' + homeLabel + '이(가) 경매에 넘어갔다. 급락한 값에 넘기며 손실 ' + fmtShort(bondLoss) + '원과 이사비 ' + fmtShort(moveCost) + '원을 썼다.' + myLoanNote + ((tier2 > 0 && newHome !== h) ? ' 그날 밤 바로 ' + newHome + '(으)로 짐을 옮겼다.' : ' 당장 갈 곳이 없어 겨우 방을 구했다.');
-        out.summary = '돌발 시련: ' + homeLabel + '이(가) 경매로 넘어가 손실 ' + fmtShort(bondLoss) + '원을 입었다.' + ((newHome !== h) ? ' ' + h + ' → ' + newHome + '(으)로 강제 이사했다.' : '');
+        out.text = '집값이 급락하고 대출 부담이 겹치며 ' + homeLabel + josaI(homeLabel) + ' 경매에 넘어갔다. 급락한 값에 넘기며 손실 ' + fmtShort(bondLoss) + '원과 이사비 ' + fmtShort(moveCost) + '원을 썼다.' + myLoanNote + ((tier2 > 0 && newHome !== h) ? ' 그날 밤 바로 ' + newHome + josaRo(newHome) + ' 짐을 옮겼다.' : ' 당장 갈 곳이 없어 겨우 방을 구했다.');
+        out.summary = '돌발 시련: ' + homeLabel + josaI(homeLabel) + ' 경매로 넘어가 손실 ' + fmtShort(bondLoss) + '원을 입었다.' + ((newHome !== h) ? ' ' + h + ' → ' + newHome + josaRo(newHome) + ' 강제 이사했다.' : '');
       } else {
-        out.text = '집주인이 빚을 못 갚아 살던 집이 경매에 나왔다. 보증금 ' + fmtShort(bondLoss) + '원을 날리고 이사비 ' + fmtShort(moveCost) + '원까지 썼다.' + myLoanNote + ((tier2 > 0 && newHome !== h) ? ' 그날 밤 바로 ' + newHome + '(으)로 짐을 옮겼다.' : ' 당장 갈 곳이 없어 겨우 방을 구했다.');
-        out.summary = '돌발 시련: 집이 경매로 넘어가 보증금 ' + fmtShort(bondLoss) + '원을 잃었다.' + ((newHome !== h) ? ' ' + h + ' → ' + newHome + '(으)로 강제 이사했다.' : ' ' + h + '에서 근근이 버텼다.');
+        out.text = '집주인이 빚을 못 갚아 살던 집이 경매에 나왔다. 보증금 ' + fmtShort(bondLoss) + '원을 날리고 이사비 ' + fmtShort(moveCost) + '원까지 썼다.' + myLoanNote + ((tier2 > 0 && newHome !== h) ? ' 그날 밤 바로 ' + newHome + josaRo(newHome) + ' 짐을 옮겼다.' : ' 당장 갈 곳이 없어 겨우 방을 구했다.');
+        out.summary = '돌발 시련: 집이 경매로 넘어가 보증금 ' + fmtShort(bondLoss) + '원을 잃었다.' + ((newHome !== h) ? ' ' + h + ' → ' + newHome + josaRo(newHome) + ' 강제 이사했다.' : ' ' + h + '에서 근근이 버텼다.');
       }
       out.tag = '🏚️ 돌발 시련 · 집 경매 위기';
     } else if (type === 'vehmaint') {
@@ -3526,6 +3533,7 @@
       }
     }
     if (!out.title) return null;
+    absorbShortfall(s); /* v3.6.1: 시련·병원비 등으로 여유 자금이 음수가 되지 않게 */
     s.trialCount = (s.trialCount || 0) + 1;
     if (type !== 'vehmaint') s.lastTrialTurn = s.turn;
     if (out.fired) {
@@ -3638,6 +3646,7 @@
     var cond = state.interior[which];
     if (cond >= 95) { toast(which === 'wall' ? '벽지가 아직 깨끗해요.' : '장판이 아직 멀쩡해요.'); return false; }
     var cost = interiorRepairCost(state, which);
+    if (spendableCash(state) < cost) { toast('여유 자금이 부족해요. (필요 ' + fmtWon(cost) + ' · 여유 자금 ' + fmtWon(Math.max(0, spendableCash(state))) + ')'); return false; }
     state.netWorth -= cost; state.totalSpent += cost; state.wearSpend = (state.wearSpend || 0) + cost;
     state.interior[which] = 100;
     var nm = which === 'wall' ? '벽지 도배' : '장판 교체';
@@ -3652,6 +3661,7 @@
     if (!isWornId(state, id)) { toast('아직 정상 상태예요.'); return false; }
     var vw = VEHICLE_WEAR[id] || {};
     var cost = Math.round((vw.severeCost || 1000000) * inflationFactor(state) / 10000) * 10000;
+    if (spendableCash(state) < cost) { toast('여유 자금이 부족해요. (필요 ' + fmtWon(cost) + ' · 여유 자금 ' + fmtWon(Math.max(0, spendableCash(state))) + ')'); return false; }
     state.netWorth -= cost; state.totalSpent += cost; state.wearSpend = (state.wearSpend || 0) + cost;
     state.wear[id] = 0;
     if (state.vehMaintAge) state.vehMaintAge[id] = 0; /* v3.5 fix: 수리 후 소모품 정비 주기 초기화 */
@@ -3831,7 +3841,31 @@
   function homeValueOf(s) { return (s && s.homeValue) ? Math.max(0, s.homeValue) : 0; }
   function loanOf(s) { return (s && s.housingLoan && s.housingLoan.balance > 0) ? s.housingLoan : null; }
   function loanBalanceOf(s) { var L = loanOf(s); return L ? L.balance : 0; }
+  /* v3.6.1: 여유 자금(현금·투자) = 순자산 − 부동산 가치 + 대출 잔액. 가게·차량·인테리어·대출 상환 판정이 모두 이 값 하나만 사용한다. */
   function spendableCash(s) { return s ? Math.round((s.netWorth || 0) - homeValueOf(s) + loanBalanceOf(s)) : 0; }
+  /* v3.6.1: 부동산(보증금)은 있는데 여유 자금만 음수로 꺼져 모든 구매가 막히던 상태를 막는다 — absorbShortfall 참고 */
+  /* v3.6.1: 현금 지출·손실이 '여유 자금'을 음수로 끌어내리지 않게 한다 — 부족분은 부동산 가치(보증금·자기자본)에서 잠식.
+     순자산 = 현금 + 부동산 − 대출 항등식은 그대로 유지되고, 부동산이 남아 있는 한 여유 자금은 0에서 멈춘다.
+     부동산 가치까지 모두 소진된 뒤의 음수는 v3.5와 같은 '파산(broke)' 상태로 그대로 둔다. */
+  function absorbShortfall(s) {
+    if (!s) return 0;
+    var hv = homeValueOf(s), lb = loanBalanceOf(s);
+    var sp = Math.round((s.netWorth || 0) - hv + lb);
+    if (sp < 0 && hv > 0) {
+      var take = Math.min(hv, -sp);
+      s.homeValue = hv - take;
+      sp += take;
+    }
+    return sp;
+  }
+  /* 받침에 맞는 조사 '이/가' */
+  function josaI(word) {
+    var str = String(word || '');
+    if (!str) return '가';
+    var c = str.charCodeAt(str.length - 1);
+    if (c < 0xAC00 || c > 0xD7A3) return '가';
+    return ((c - 0xAC00) % 28 === 0) ? '가' : '이';
+  }
   function loanProductFor(homeName) {
     var h = housingCfg(homeName);
     if (h.loanKind === 'mortgage') {
@@ -6072,6 +6106,19 @@
     $('hudFlowMore').textContent = open ? '내역 ▴' : '내역 ▾';
     var mf = document.querySelector('.mf-toggle');
     if (mf) mf.textContent = open ? '내역 ▴' : '내역 ▾';
+    /* v3.6.1: 화면에 보이는 '여유 자금(현금·투자)' = 상점 구매 판정에 쓰는 spendableCash와 같은 값 */
+    var spCash = spendableCash(state);
+    var spEl = $('hudSpendable');
+    if (spEl) { spEl.textContent = fmtWon(spCash); spEl.className = spCash > 0 ? '' : 'zero'; }
+    var spNote = $('hudSpendableNote');
+    if (spNote) {
+      var hvNow = homeValueOf(state), lbNow = loanBalanceOf(state);
+      spNote.textContent = (hvNow || lbNow)
+        ? ('가게에서 쓸 수 있는 돈 · 🏠 부동산 ' + fmtShort(hvNow) + '원' + (lbNow ? ' − 🏦 대출 ' + fmtShort(lbNow) + '원' : '') + ' 제외')
+        : '지금 가진 현금 전액 — 가게에서 그대로 결제';
+    }
+    var cashEls = document.querySelectorAll('.js-cash');
+    for (var ce = 0; ce < cashEls.length; ce++) cashEls[ce].textContent = fmtWon(spCash);
     updateFixedPanel();
   }
 
@@ -6201,6 +6248,7 @@
     };
     var res = { deltas: [], comment: '', summary: '', tag: '' };
     choice.apply(s, res);
+    absorbShortfall(s); /* v3.6.1: 이벤트 지출로 여유 자금이 음수가 되지 않게 — 부족분은 부동산 가치에서 잠식 */
     trimPlacementsForHousing(s);
     s.knowledge = clamp(Math.round(s.knowledge), 0, 100);
     s.mental = clamp(Math.round(s.mental), 0, 100);
@@ -6257,6 +6305,8 @@
       out.overdue = fee; out.overdueRate = L.rate;
       logLoan(s, '⚠️', '대출 연체 — 연체이자 ' + fmtShort(fee) + '원 · 금리 ' + L.rate.toFixed(2) + '%로 가산');
     }
+    /* v3.6.1: 반기 적자·연체이자로 여유 자금이 음수가 되면 부족분만큼 부동산 가치를 잠식해 현금은 0에서 멈춘다 */
+    absorbShortfall(s);
     if (!out.isYearEnd) {
       s.halfSaving = saving;
       out.halfEndNW = s.netWorth;
@@ -6579,10 +6629,11 @@
       var cls = cond < 30 ? ' bad' : (cond < 55 ? ' warn' : '');
       var status = cond < 30 ? '곰팡이·찢어짐 위험' : (cond < 55 ? '노후 시작 · 수리 필요' : (cond < 80 ? '조금 낡음' : '깨끗함'));
       var cost = interiorRepairCost(state, which);
+      var intAfford = spendableCash(state) >= cost;
       return '<div class="int-row' + cls + '"><span class="int-ico" aria-hidden="true">' + ico + '</span>' +
         '<div class="int-main"><div class="int-name">' + nm + ' 노후도 <span class="wear-txt">' + cond + '%</span><em>' + status + '</em></div>' +
         '<div class="int-bar"><i style="width:' + cond + '%"></i></div></div>' +
-        (cond >= 95 ? '<span class="si-owned">깨끗</span>' : '<button type="button" class="btn mini ' + (cond < 55 ? 'primary' : 'ghost') + '" data-repair-interior="' + which + '">' + (which === 'wall' ? '🧱 도배' : '🧶 장판 교체') + ' ' + fmtShort(cost) + '원</button>') + '</div>';
+        (cond >= 95 ? '<span class="si-owned">깨끗</span>' : '<button type="button" class="btn mini ' + (cond < 55 ? 'primary' : 'ghost') + '" data-repair-interior="' + which + '"' + (intAfford ? '' : ' disabled title="여유 자금 부족 — 필요 ' + fmtWon(cost) + '"') + '>' + (which === 'wall' ? '🧱 도배' : '🧶 장판 교체') + ' ' + fmtShort(cost) + '원' + (intAfford ? '' : ' · 여유 자금 부족') + '</button>') + '</div>';
     };
     $('houseInterior').innerHTML =
       '<div class="int-head"><b>🏠 집 인테리어 상태</b><span>낡을수록 멘탈·주거 점수 ↓ · 방치하면 시련 위험 ↑</span></div>' +
@@ -6656,7 +6707,7 @@
     var curTier = housingCfg(s.housing).tier || 0;
     var cands = HOUSING_ORDER.filter(function (name) { return (HOUSING[name].tier || 0) > curTier; });
     var html = '<div class="int-head"><b>🏘️ 이사 · 매수 (상위 주거)</b><span>전액 현금 또는 전세자금·주택담보대출</span></div>' +
-      '<p class="mv-lead">현재 집을 정산하면 가용 자금은 <b>순자산 ' + fmtShort(s.netWorth) + '원</b>. 필요 자금(보증금·전세금·매매가)과 이사·취득 비용을 대출 한도 안에서 마련해 옮길 수 있어요.</p>';
+      '<p class="mv-lead">현재 집을 정산하면 가용 자금은 <b>순자산 ' + fmtShort(s.netWorth) + '원</b> (지금 바로 쓸 수 있는 <b>여유 자금 ' + fmtShort(spendableCash(s)) + '원</b>). 필요 자금(보증금·전세금·매매가)과 이사·취득 비용을 대출 한도 안에서 마련해 옮길 수 있어요.</p>';
     if (!cands.length) {
       html += '<p class="loan-note">최고 등급 주거(펜트하우스)에 살고 있어요.</p>';
       $('houseMove').innerHTML = html;
@@ -6688,6 +6739,29 @@
         '</div>' +
       '</div>';
     }).join('');
+    /* v3.6.1: 하향 이사 · 보증금 회수 — 부동산 가치에 묶인 돈을 다시 여유 자금으로 돌려받는 길 */
+    var lower = HOUSING_ORDER.filter(function (name) { return (HOUSING[name].tier || 0) < curTier; });
+    if (lower.length) {
+      html += '<div class="int-head" style="margin-top:14px"><b>🔽 하향 이사 · 보증금 회수</b><span>낮은 집으로 옮기면 차액이 여유 자금으로 돌아와요</span></div>' +
+        '<p class="loan-note">보증금·자기자본은 그대로 있는 내 돈이지만 사는 동안은 묶여 있어요. 더 낮은 집으로 이사하면 이사비를 빼고 남은 차액이 <b>여유 자금(현금·투자)</b>으로 즉시 풍립니다.</p>';
+      html += lower.map(function (name) {
+        var h = HOUSING[name];
+        var q = moveQuote(s, name);
+        var after = Math.round((s.netWorth || 0) - q.fee - q.price);
+        var canDown = after >= 0;
+        var priceLabel = (name === '전세 아파트') ? '전세금' : (h.loanKind === 'mortgage' ? '매매가' : '보증금');
+        return '<div class="mv-card' + (canDown ? ' affordable' : ' denied') + '" data-move-down="' + name + '">' +
+          '<div class="mv-head"><span class="mv-emoji">' + h.emoji + '</span><b>' + escapeHtml(name) + ' <span class="eff-chip wear">하향·현금 회수</span></b><em>' + escapeHtml(h.pyeong + ' · ' + h.type) + '</em></div>' +
+          '<div class="mv-chips">' +
+            '<span class="mv-chip">' + priceLabel + ' ' + fmtShort(q.price) + '원</span>' +
+            '<span class="mv-chip">이사비 ' + fmtShort(q.fee) + '원</span>' +
+            '<span class="mv-chip warn">' + escapeHtml(h.rentLabel) + ' ' + fmtShort(h.rent) + ' · 관리비 ' + fmtShort(h.maint) + '</span>' +
+            '<span class="mv-chip ' + (canDown ? 'ok' : 'warn') + '">' + (canDown ? '💵 이사 후 여유 자금 +' + fmtShort(after) + '원 확보' : '이사비·차액 부족 ' + fmtShort(-after) + '원') + '</span>' +
+          '</div>' +
+          '<div class="mv-actions"><button type="button" class="btn mini ghost" data-move-cash="' + name + '"' + (canDown ? '' : ' disabled') + '>' + (canDown ? '🔽 ' + name + josaRo(name) + ' 하향 이사' : '여유 자금 부족') + '</button></div>' +
+        '</div>';
+      }).join('');
+    }
     $('houseMove').innerHTML = html;
   }
 
@@ -6706,6 +6780,7 @@
     body += '<div class="modal-row"><span>필요 자금 (' + priceLabel + ')</span><b>' + fmtWon(q.price) + '</b></div>';
     body += '<div class="modal-row"><span>이사·취득 비용</span><b>' + fmtWon(q.fee) + '</b></div>';
     body += '<div class="modal-row"><span>현재 순자산 (정산 후 가용)</span><b>' + fmtWon(q.nw) + '</b></div>';
+    body += '<div class="modal-row"><span>💵 현재 여유 자금(현금·투자)</span><b>' + fmtWon(Math.max(0, spendableCash(state))) + '</b></div>';
     body += '<div class="modal-row"><span>대출 상품 · 금리</span><b>' + escapeHtml(q.product.name) + ' · 연 ' + q.rate.toFixed(2) + '%</b></div>';
     body += '<div class="modal-row"><span>대출 한도</span><b>' + fmtWon(q.maxLoan) + '</b></div>';
     body += '<p class="loan-note">한도 산출: 담보 인정비율(LTV) ' + Math.round(q.ltv * 100) + '% · 소득·신용·자산 기준 (직업 ' + escapeHtml(JOBS[state.jobId].name) + ' · ' + escapeHtml(persName(state)) + ')</p>';
@@ -6808,7 +6883,7 @@
     if (!it || !state) return false;
     var owned = state.ownedFurn.indexOf(id) >= 0;
     if (owned && !isWornId(state, id)) { toast('이미 보유한 가구예요.'); return false; }
-    if (spendableCash(state) < it.price) { toast('여유 자금이 부족해요. (필요 ' + fmtWon(it.price) + ')'); return false; }
+    if (spendableCash(state) < it.price) { toast('여유 자금이 부족해요. (필요 ' + fmtWon(it.price) + ' · 여유 자금 ' + fmtWon(Math.max(0, spendableCash(state))) + ')'); return false; }
     state.netWorth -= it.price;
     state.totalSpent += it.price;
     if (!owned) state.ownedFurn.push(id);
@@ -6970,7 +7045,7 @@
     var ownedIdx = state.ownedItems.indexOf(id);
     var replacing = ownedIdx >= 0;
     if (replacing && !isWornId(state, id)) { toast('이미 장착 중인 용품이에요.'); return false; }
-    if (spendableCash(state) < it.price) { toast('여유 자금이 부족해요. (필요 ' + fmtWon(it.price) + ')'); return false; }
+    if (spendableCash(state) < it.price) { toast('여유 자금이 부족해요. (필요 ' + fmtWon(it.price) + ' · 여유 자금 ' + fmtWon(Math.max(0, spendableCash(state))) + ')'); return false; }
     state.netWorth -= it.price;
     state.totalSpent += it.price;
     if (!replacing) state.ownedItems.push(id);
@@ -7005,7 +7080,7 @@
     if (!it || !state) return false;
     if (state.ownedItems.indexOf(id) >= 0) { toast('이미 보유·계약 중인 차량이에요.'); return false; }
     if (spendableCash(state) < it.price) {
-      toast((it.kind === 'lease' ? '보증금' : '구매 자금') + '이 부족해요. (필요 ' + fmtWon(it.price) + ')');
+      toast((it.kind === 'lease' ? '렌트 보증금' : '차량 구매 자금') + '이 부족해요. (필요 ' + fmtWon(it.price) + ' · 여유 자금 ' + fmtWon(Math.max(0, spendableCash(state))) + ')');
       return false;
     }
     state.netWorth -= it.price;
@@ -7089,7 +7164,7 @@
               '<div class="si-perk">💡 ' + escapeHtml(it.perk) + '</div></div>' +
             '<div class="si-buy"><span class="veh-own-flag' + (it.kind === 'lease' ? ' lease' : '') + '">' + (wornV ? '🔧 정비 필요' : (it.kind === 'lease' ? '렌트 중' : '보유 중')) + '</span>' +
               (wornV
-                ? '<button type="button" class="btn mini repair" data-repair-vehicle="' + it.id + '">🔧 ' + escapeHtml(vw.repairLabel || '큰 수리') + ' ' + fmtShort(repairCost) + '원</button>' +
+                ? '<button type="button" class="btn mini repair" data-repair-vehicle="' + it.id + '"' + (spendableCash(state) >= repairCost ? '' : ' disabled title="여유 자금 부족"') + '>🔧 ' + escapeHtml(vw.repairLabel || '큰 수리') + ' ' + fmtShort(repairCost) + '원' + (spendableCash(state) >= repairCost ? '' : ' · 여유 자금 부족') + '</button>' +
                   '<button type="button" class="btn mini ghost2" data-dispose-vehicle="' + it.id + '">♻️ ' + escapeHtml(vw.disposeLabel || '폐차') + ' 후 교체</button>'
                 : '<button type="button" class="btn mini sell" data-sell-vehicle="' + it.id + '">' + (it.kind === 'lease' ? '렌트 해지' : '매각') + '</button>') +
             '</div></div>';
@@ -7102,6 +7177,7 @@
       var verb = it.kind === 'lease' ? '렌트 계약' : '구매';
       var vw = VEHICLE_WEAR[it.id] || {};
       var wornS = has && isWornId(state, it.id);
+      var affordRep = spendableCash(state) >= Math.round((vw.severeCost || 0) * inflationFactor(state) / 10000) * 10000;
       return '<div class="shop-item' + (has ? ' owned' : '') + (wornS ? ' worn' : '') + '" data-vehicle-item="' + it.id + '">' +
         '<span class="si-ico" aria-hidden="true">' + it.icon + '</span>' +
         '<div class="si-main">' +
@@ -7114,7 +7190,7 @@
         '</div>' +
         '<div class="si-buy">' + (has
           ? (wornS
-              ? '<span class="si-owned off">🔧 노후</span><button type="button" class="btn mini repair" data-repair-vehicle="' + it.id + '">🔧 ' + escapeHtml(vw.repairLabel || '큰 수리') + ' ' + fmtShort(Math.round((vw.severeCost || 0) * inflationFactor(state) / 10000) * 10000) + '원</button>'
+              ? '<span class="si-owned off">🔧 노후</span><button type="button" class="btn mini repair" data-repair-vehicle="' + it.id + '"' + (affordRep ? '' : ' disabled title="여유 자금 부족"') + '>🔧 ' + escapeHtml(vw.repairLabel || '큰 수리') + ' ' + fmtShort(Math.round((vw.severeCost || 0) * inflationFactor(state) / 10000) * 10000) + '원' + (affordRep ? '' : ' · 여유 자금 부족') + '</button>'
               : '<span class="si-owned">' + (it.kind === 'lease' ? '렌트 중' : '보유 중') + '</span>')
           : '<span class="si-price">' + (it.kind === 'lease' ? '보증금 ' : '') + fmtWon(it.price) + '</span><button type="button" class="btn mini primary" data-buy-vehicle="' + it.id + '"' + (afford ? '' : ' disabled') + '>' + (afford ? verb : '자산 부족') + '</button>') +
         '</div></div>';
@@ -8019,7 +8095,7 @@
      ========================================================= */
   function simBuyItem(s, id) {
     var it = PERSONAL_MAP[id];
-    if (!it || s.ownedItems.indexOf(id) >= 0 || s.netWorth < it.price) return false;
+    if (!it || s.ownedItems.indexOf(id) >= 0 || spendableCash(s) < it.price) return false;
     s.netWorth -= it.price; s.totalSpent += it.price; s.ownedItems.push(id);
     addEffect(s, it.effect, 1);
     return true;
@@ -8471,6 +8547,9 @@
     loanOf: loanOf,
     loanBalanceOf: loanBalanceOf,
     spendableCash: spendableCash,
+    absorbShortfall: absorbShortfall,
+    josaI: josaI,
+    josaRo: josaRo,
     loanProductFor: loanProductFor,
     loanRateFor: loanRateFor,
     loanLimitFor: loanLimitFor,
