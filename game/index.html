@@ -2009,13 +2009,20 @@
             var win = Math.random() < switchChance(s);
             if (win) {
               var prevJob = s.jobId;
+              var prevSal = s.salary;
               var target = switchJobNext(s);
               var note = '';
               if (!target) { var d = Math.round(s.salary * 0.20 / 10000) * 10000; raiseSalary(s, d); note = '이직 대신 사내 처우 개선으로 월급이 ' + fmtShort(d) + '원 올랐다.'; }
+              else {
+                /* 연봉 점프: 새 직업 Lv.1 월급이 기존 월급의 1.2배보다 낮으면 1.2배로 올려 반영한다 */
+                var jump = Math.round(prevSal * 1.20 / 10000) * 10000;
+                if (s.salary < jump) { s.salary = jump; recalc(s); }
+                note = '월급이 ' + fmtShort(prevSal) + '원에서 ' + fmtShort(s.salary) + '원으로 올랐다.';
+              }
               kGain(s, 2); mLoss(s, 5);
               r.tag = '💼 이직 성공!';
-              r.comment = target ? ('직장은 계단이다. ' + JOBS[prevJob].name + '에서 ' + JOBS[target].name + '(으)로 한 칸 올라가자 다른 풍경이 보인다.') : ('더 높은 자리가 없어 오히려 회사가 조건을 내걸었다. ' + note);
-              r.summary = target ? ('더 나은 조건의 ' + JOBS[target].name + '(으)로 이직하며 커리어를 끌어올렸다.') : '이직 협상 끝에 연봉을 크게 올렸다.';
+              r.comment = target ? ('직장은 계단이다. ' + JOBS[prevJob].name + '에서 ' + JOBS[target].name + josaRo(JOBS[target].name) + ' 한 칸 올라가자 다른 풍경이 보인다. ' + note) : ('더 높은 자리가 없어 오히려 회사가 조건을 내걸었다. ' + note);
+              r.summary = target ? ('더 나은 조건의 ' + JOBS[target].name + josaRo(JOBS[target].name) + ' 이직하며 커리어를 끌어올렸다.') : '이직 협상 끝에 연봉을 크게 올렸다.';
             } else { mLoss(s, 6);
               r.tag = '💼 이직 불발…';
               r.comment = '마지막 면접에서 고개를 저었다. 다음 기회를 노려야 한다.';
@@ -4725,9 +4732,9 @@
      PRODUCTS / CTA — v2와 동일한 13개 URL · 고지 유지
      ========================================================= */
   var PRODUCTS = {
-    sample: { type: 'free', badge: '무료 샘플 · $0+', ico: '📥', name: '2027 가계부 무료 샘플', desc: '본편 맛보기. 1월 예시 데이터로 5분 만에 세팅해 보세요.', url: 'https://leechi40.gumroad.com/l/2027-budget-sample', rel: 'noopener' },
-    planner: { type: 'paid', badge: '$7.99 · 평생 소장', ico: '📘', name: '2027 가계부 올인원 플래너', desc: '오프라인 HTML 앱 + 엑셀·구글시트 + 5분 가이드. 구독·계정 없음.', url: 'https://leechi40.gumroad.com/l/2027-budget-planner', rel: 'noopener' },
-    ai: { type: 'paid', badge: '얼리버드 $24 · 정가 $29', ico: '🤖', name: 'AI 업무 자동화 실전 팩', desc: '반복 업무를 프롬프트·템플릿으로 줄이는 실전 묶음.', url: 'https://leechi40.gumroad.com/l/ai-automation-pack', rel: 'noopener' },
+    sample: { type: 'free', badge: '무료 샘플 · $0+', ico: '📥', name: '2027 가계부 무료 샘플', desc: '본편 맛보기. 1월 예시 데이터로 5분 만에 세팅해 보세요.', url: 'https://leechi40.gumroad.com/l/2027-budget-sample?utm_source=game&utm_medium=cta&utm_campaign=2027_newyear&utm_content=free_sample', rel: 'noopener' },
+    planner: { type: 'paid', badge: '$7.99 · 평생 소장', ico: '📘', name: '2027 가계부 올인원 플래너', desc: '오프라인 HTML 앱 + 엑셀·구글시트 + 5분 가이드. 구독·계정 없음.', url: 'https://leechi40.gumroad.com/l/2027-budget-planner?utm_source=game&utm_medium=cta&utm_campaign=2027_newyear', rel: 'noopener' },
+    ai: { type: 'paid', badge: '얼리버드 $24 · 정가 $29', ico: '🤖', name: 'AI 업무 자동화 실전 팩', desc: '반복 업무를 프롬프트·템플릿으로 줄이는 실전 묶음.', url: 'https://leechi40.gumroad.com/l/ai-automation-pack?utm_source=game&utm_medium=cta&utm_campaign=2027_newyear', rel: 'noopener' },
     calcBudget: { type: 'free', badge: '무료 계산기', ico: '🧮', name: '50/30/20 가계부 계산기', desc: '월급을 필수지출·여가·저축으로 5초 만에 나눠 보기.', url: CALC_BASE, rel: 'noopener' },
     calcSalary: { type: 'free', badge: '무료 계산기', ico: '💵', name: '연봉 실수령 계산기', desc: '연봉 계약서의 숫자가 통장에 얼마로 찍히는지 확인.', url: CALC_BASE + 'salary/', rel: 'noopener' },
     calcTax: { type: 'free', badge: '무료 계산기', ico: '🧾', name: '연말정산 계산기', desc: '돌려받을 세금, 더 낼 세금을 미리 가늠해 보기.', url: CALC_BASE + 'year-end-tax/', rel: 'noopener' },
@@ -4872,6 +4879,15 @@
     var target = JOB_CHAIN[idx + 1];
     setJob(s, target, 1);
     return target;
+  }
+  /* 받침에 맞는 조사 '로/으로' (받침 없음·ㄹ받침은 '로', 그 외 '으로') */
+  function josaRo(word) {
+    var str = String(word || '');
+    if (!str) return '로';
+    var c = str.charCodeAt(str.length - 1);
+    if (c < 0xAC00 || c > 0xD7A3) return '로';
+    var jong = (c - 0xAC00) % 28;
+    return (jong === 0 || jong === 8) ? '로' : '으로';
   }
   function moveHousing(s, name) {
     if (!HOUSING[name] || s.housing === name) return;
@@ -6334,7 +6350,7 @@
       '</div>' +
       '<section class="inflearn-block" aria-label="인프런 파트너스 강의 안내">' +
         '<div class="affiliate-disclosure">' +
-          '<p class="disc-first">[이 링크를 통해 구매하시면 제가 수익을 받을 수 있어요. 🤗]</p>' +
+          '<p class="disc-first">이 링크를 통해 구매하시면 제가 수익을 받을 수 있어요. 🤗</p>' +
           '<p class="disc-legal">이 링크를 통해 구매가 이루어지면 일정 수수료를 지급받습니다.</p>' +
         '</div>' +
         '<div class="inf-kicker">📚 인프런 파트너스 강의 <span>(유료)</span></div>' +
