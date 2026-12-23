@@ -812,7 +812,7 @@
   }
   function sync() {
     if (!el.classList.contains('show')) return;
-    document.documentElement.style.setProperty('--yetb-h', el.offsetHeight + 'px');
+    document.documentElement.style.setProperty('--yetb-h', Math.ceil(el.getBoundingClientRect().height) + 'px');
   }
   function show() {
     el.classList.add('show');
