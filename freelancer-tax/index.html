@@ -113,6 +113,19 @@
   .src table{font-size:12px}
   .src td{vertical-align:top}
   footer{margin-top:30px;text-align:center;color:var(--muted);font-size:11.5px;line-height:1.8}
+  .raction{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+  .rab{display:flex;gap:8px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--ink);
+    font-weight:700;font-size:12.5px;padding:9px 13px;border-radius:10px;cursor:pointer;font-family:inherit;min-height:40px}
+  .btn:hover{border-color:#cbd5e1;background:#f8fafc}
+  .btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+  .btn.primary:hover{background:var(--brand-dk)}
+  .btn:focus-visible{outline:2px solid var(--brand-soft);outline-offset:1px}
+  .racl{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:700;color:var(--brand-dk);text-decoration:none;line-height:1.45}
+  .racl:hover{text-decoration:underline}
+  .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;
+    padding:10px 16px;border-radius:12px;font-size:13px;font-weight:700;opacity:0;transition:.25s;pointer-events:none;z-index:60;max-width:calc(100vw - 32px);text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(-6px)}
   @media (max-width:860px){
     .grid{grid-template-columns:1fr}
     .cal{grid-template-columns:1fr}
@@ -358,6 +371,16 @@
       </div>
     </div>
     <p class="pnote" id="effNote">—</p>
+
+    <!-- 결과 복사 · 공유 · 체크리스트 링크 -->
+    <div class="raction" id="resultActions">
+      <div class="rab">
+        <button type="button" class="btn primary" id="copyResultBtn">📋 결과 복사</button>
+        <button type="button" class="btn" id="shareBtn">🔗 공유하기</button>
+      </div>
+      <p class="pnote" id="shareNote" hidden style="margin-top:8px"></p>
+      <a class="racl" href="https://leechi40.gumroad.com/l/year-end-tax-checklist" target="_blank" rel="noopener">📄 연말정산 30분 마감 체크리스트 무료 받기 (가격 칸 0 입력) →</a>
+    </div>
   </div>
 
   <!-- 신고 달력 -->
@@ -471,6 +494,8 @@
   </footer>
 </div>
 
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
 (function () {
   'use strict';
@@ -502,6 +527,7 @@
   }
 
   var state = { mode: 'simple', gov: true };
+  var lastResult = null;
   var EXCESS_BASE = 40000000;   // 인적용역 단순경비율 초과율 적용 기준
   var SIMPLE_PREV_LIMIT = 36000000;   // 인적용역 단순경비율: 직전 연도 수입 기준
   var SIMPLE_YEAR_LIMIT = 75000000;   // 인적용역 단순경비율: 당해 수입 기준
@@ -713,6 +739,12 @@
       ? '연 수입 ' + won(income) + ' 대비 실제 부담 세금(국세+지방소득세)은 ' + won(determined + localDetermined) + ' · 수입의 ' + pct(eff) +
         '입니다. 여기에 지역가입자 건강보험료가 별도로 붙습니다.'
       : '—';
+
+    lastResult = monthly > 0 ? {
+      mNet: mNet, mDed: mDed, yNet: yNet, months: months,
+      determined: determined, paid: paid,
+      refundAll: refundAll, refundNat: refundNat, refundLocal: refundLocal
+    } : null;
   }
 
   // ── 입력 배선 ─────────────────────────────────────────────
@@ -772,6 +804,90 @@
     });
     syncKidsLabel();
     compute();
+  });
+
+  // ── 결과 복사 · 공유 ─────────────────────────────────────────
+  var PAGE_URL = 'https://leechisang20-lgtm.github.io/2027-budget-calculator/freelancer-tax/';
+  var toastT;
+  function toast(msg) {
+    var el = $('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastT);
+    toastT = setTimeout(function () { el.classList.remove('show'); }, 2600);
+  }
+  function summaryLines(withUrl) {
+    if (!lastResult) return null;
+    var r = lastResult;
+    var lines = [
+      '프리랜서 3.3% 원천징수·종합소득세 계산 — 2027 예산 계산기',
+      '· ' + $('outSub').textContent.trim(),
+      '· 월 실수령액: ' + won(r.mNet) + ' (월 원천징수 ' + won(r.mDed) + ')',
+      '· 연 실수령액: ' + won(r.yNet) + ' (' + r.months + '개월)',
+      '· 5월 ' + (r.refundAll >= 0
+        ? '예상 환급: ' + won(r.refundAll) + ' (국세 ' + won(Math.max(0, r.refundNat)) + ' + 지방소득세 ' + won(Math.max(0, r.refundLocal)) + ')'
+        : '예상 추가 납부: ' + won(-r.refundAll) + ' (국세 ' + won(Math.max(0, -r.refundNat)) + ' + 지방소득세 ' + won(Math.max(0, -r.refundLocal)) + ')'),
+      '· 결정세액(국세): ' + won(r.determined) + ' · 기납부 소득세: ' + won(r.paid)
+    ];
+    if (withUrl) lines.push('→ ' + PAGE_URL);
+    return lines.join('\n');
+  }
+  function legacyCopy(text, okMsg) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select(); ta.setSelectionRange(0, ta.value.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      toast(ok ? (okMsg || '복사됐어요') : '복사에 실패했어요. 결과를 길게 눌러 직접 복사해 주세요.');
+      return ok;
+    } catch (e) {
+      toast('복사에 실패했어요. 결과를 길게 눌러 직접 복사해 주세요.');
+      return false;
+    }
+  }
+  function copyText(text, okMsg) {
+    var done = function () { toast(okMsg || '복사됐어요'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { legacyCopy(text, okMsg); });
+    } else {
+      legacyCopy(text, okMsg);
+    }
+  }
+  function flashBtn(btn, label) {
+    var orig = btn.getAttribute('data-label') || btn.textContent;
+    btn.setAttribute('data-label', orig);
+    btn.textContent = label;
+    clearTimeout(btn._flashT);
+    btn._flashT = setTimeout(function () { btn.textContent = orig; }, 1800);
+  }
+  $('copyResultBtn').addEventListener('click', function () {
+    var text = summaryLines(true);
+    if (!text) { toast('먼저 월 수입을 입력해 주세요.'); return; }
+    copyText(text, '복사됐어요');
+    flashBtn(this, '복사됐어요 ✓');
+  });
+  $('shareBtn').addEventListener('click', function () {
+    var body = summaryLines(false);
+    if (!body) { toast('먼저 월 수입을 입력해 주세요.'); return; }
+    var note = $('shareNote');
+    var fallbackNote = '이 브라우저는 공유 기능을 지원하지 않아 결과와 링크를 복사했습니다. 붙여넣기(Ctrl+V)로 공유해 보세요.';
+    function fallback(msg) {
+      copyText(body + '\n→ ' + PAGE_URL, msg);
+      if (note) { note.textContent = fallbackNote; note.hidden = false; }
+    }
+    if (navigator.share) {
+      navigator.share({ title: document.title, text: body, url: PAGE_URL }).then(function () {}, function (err) {
+        if (err && err.name === 'AbortError') return;
+        fallback('공유 창을 열 수 없어 결과를 복사했어요');
+      });
+    } else {
+      fallback('공유 기능이 없는 브라우저라 결과를 복사했어요');
+    }
   });
 
   syncModeFields();
